@@ -18,6 +18,10 @@ INSTALLED_APPS = [
     'daphne',
     'channels',
 
+    'app_chat',
+    'app_users',
+    'app_main',
+
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
