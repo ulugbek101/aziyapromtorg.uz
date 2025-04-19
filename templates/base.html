@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n static %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -13,15 +13,29 @@
     <!-- Fontawesome icons CDN link -->
     <script src="https://kit.fontawesome.com/2bd40b5115.js" crossorigin="anonymous"></script>
 
+    <!-- Material icons CDN link -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- Google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Tektur:wght@400..900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+
     <title>{% block title %} {% endblock title %}</title>
 </head>
-<body>
+<body class="font-inter">
 
     {% if not base_page %}
         {% include 'components/_nav.html' %}
+        {% include 'components/_main_header.html' %}
     {% endif %}
 
     {% block content %} {% endblock content %}
 
+    <script src="{% static 'js/slider.js' %}"></script>
 </body>
 </html>
