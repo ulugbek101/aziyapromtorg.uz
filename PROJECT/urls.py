@@ -11,6 +11,7 @@ urlpatterns = [
 
 urlpatterns += i18n_patterns(
     path('', include('app_main.urls')),
+    path('users/', include('app_users.urls')),
 )
 
 if settings.DEBUG:
