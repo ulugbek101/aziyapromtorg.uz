@@ -19,9 +19,11 @@
     <!-- Google fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Tektur:wght@400..900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Tektur:wght@400..900&display=swap"
+          rel="stylesheet">
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/index.css' %}">
 
@@ -29,14 +31,20 @@
 </head>
 <body class="font-inter">
 
-    {% if not base_page %}
-        {% include 'components/_nav.html' %}
-        {% include 'components/_main_header.html' %}
-    {% endif %}
+{% if not base_page %}
+    {% include 'components/_nav.html' %}
+    {% include 'components/_main_header.html' %}
+{% endif %}
 
-    {% block content %} {% endblock content %}
 
-    <script src="{% static 'js/slider.js' %}"></script>
-    <script src="{% static 'js/faq.js' %}"></script>
+{% block content %} {% endblock content %}
+
+<div class="fixed bottom-4 left-4 z-50">
+    {% include 'components/_chat.html' %}
+</div>
+
+<script src="{% static 'js/slider.js' %}"></script>
+<script src="{% static 'js/faq.js' %}"></script>
+<script src="{% static 'js/WebSocket.js' %}"></script>
 </body>
 </html>
