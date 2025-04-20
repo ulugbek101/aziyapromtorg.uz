@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 
 from django.utils.translation import gettext_lazy as _
+from django.urls import reverse_lazy
 
 from environs import Env
 
@@ -136,5 +137,5 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_REDIRECT_URL = 'app_users/login.html'
-LOGOUT_REDIRECT_URL = 'app_main/index.html'
+LOGIN_REDIRECT_URL = reverse_lazy('chat_list')
+LOGOUT_REDIRECT_URL = reverse_lazy('index')
