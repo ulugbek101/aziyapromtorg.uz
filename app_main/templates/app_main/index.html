@@ -25,7 +25,7 @@
                 <p class="text-xl">Наше оборудование поможет вам достичь новых высот!</p>
             </div>
         </div>
-        
+
         <!-- Main Hero Text -->
         <div class="flex flex-col justify-start gap-10">
             <h2 class="text-4xl md:text-5xl lg:text-7xl font-bold mb-4 leading-tight main-title font-tektur">
@@ -35,7 +35,7 @@
                     ОБОРУДОВАНИЯ
                 </span>
             </h2>
-            
+
             <div class="flex flex-row mt-8 gap-6">
                 <div>
                     <img src="{% static 'images/image1.webp' %}" alt="" class="w-30 h-30">
@@ -45,7 +45,7 @@
                     Добро пожаловать! Мы предлагаем широкий выбор высококачественного промышленного оборудования для различных отраслей. С нами вы повысите эффективность производства, снизите затраты и обеспечите стабильную работу предприятия. Готовы к модернизации?
                 </p>
             </div>
-            
+
             <!-- CTA Button -->
             <div class="mt-10 font-tektur">
                 <a href="#" class="inline-block bg-red-600 hover:bg-red-700 text-white font-bold py-6 px-20 rounded-full text-2xl transition-colors duration-300">
@@ -252,5 +252,154 @@
             </div>
         </div>
     </section>
+
+    <section class="py-30 bg-[#f1f1f1]">
+        <div class="flex flex-col gap-5 container m-auto">
+            <div class="flex items-center">
+                <span class="h-1 w-1/4 bg-red-500"></span>
+                <h2 class="text-center font-tektur text-4xl font-bold col-span-3 w-1/2">{% trans 'Наши лицензии и сертификаты' %}</h2>
+                <span class="h-1 w-1/4 bg-red-500"></span>
+            </div>
+            <div id="certificates-wrapper" class="overflow-hidden w-full relative">
+                <div id="certificates-scroll-track" class="flex gap-5 transition-all duration-500 ease-in-out">
+                    <img class="h-120" src="{% static 'images/certificates/1.webp' %}" alt="">
+                    <img class="h-120" src="{% static 'images/certificates/2.webp' %}" alt="">
+                    <img class="h-120" src="{% static 'images/certificates/3.webp' %}" alt="">
+                    <img class="h-120" src="{% static 'images/certificates/4.webp' %}" alt="">
+                    <img class="h-120" src="{% static 'images/certificates/5.webp' %}" alt="">
+                    <img class="h-120" src="{% static 'images/certificates/6.webp' %}" alt="">
+                    <img class="h-120" src="{% static 'images/certificates/1.webp' %}" alt="">
+                    <img class="h-120" src="{% static 'images/certificates/2.webp' %}" alt="">
+                    <img class="h-120" src="{% static 'images/certificates/3.webp' %}" alt="">
+                    <img class="h-120" src="{% static 'images/certificates/4.webp' %}" alt="">
+                    <img class="h-120" src="{% static 'images/certificates/5.webp' %}" alt="">
+                    <img class="h-120" src="{% static 'images/certificates/6.webp' %}" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-30 bg-[#f1f1f1]">
+        <div class="container m-auto flex flex-row items-start gap-10 justify-between">
+            <div class="flex flex-col gap-12 w-full">
+                <h2 class="font-tektur text-6xl font-semibold uppercase">{% trans 'часто задаваемые вопросы' %}</h2>
+                <p class="font-light">
+                    {% trans 'Остались вопросы ? Здесь вы найдете ответы на самые частые вопросы наших клиентов. Если вы не нашли нужную информацию, свяжитесь с нами, и мы с удовольствием вам поможем!' %}
+                </p>
+                <div class="flex flex-col gap-4" id="faq-wrapper">
+                    <div id="faq-item" class="flex flex-row items-center justify-between group rounded-full py-4 px-6 bg-white relative">
+                        <h2 class="font-semibold text-3xl group-hover:cursor-pointer">{% trans 'Как выбрать подходящее промышленное оборудование ?' %}</h2>
+                        <div class="rounded-full flex items-center transition p-3 border border-slate-400 text-black group-hover:cursor-pointer group-hover:bg-red-500 group-hover:text-white group-hover:border-red-500">
+                            <span class="material-icons">keyboard_arrow_down</span>
+                        </div>
+                        <div class="transition-all duration-500 ease-in-out w-full opacity-0 invisible absolute bottom-[-115%] left-0 bg-white rounded-3xl py-4 px-6">
+                            Да, мы осуществляем доставку оборудования по всей стране. Сроки и стоимость доставки зависят от региона и габаритов груза. Мы работаем с надежными транспортными компаниями и гарантируем своевременную доставку.
+                        </div>
+                    </div>
+                    <div id="faq-item" class="flex flex-row items-center justify-between group rounded-full py-4 px-6 bg-white relative">
+                        <h2 class="font-semibold text-3xl group-hover:cursor-pointer">{% trans 'Как выбрать подходящее промышленное оборудование ?' %}</h2>
+                        <div class="rounded-full flex items-center transition p-3 border border-slate-400 text-black group-hover:cursor-pointer group-hover:bg-red-500 group-hover:text-white group-hover:border-red-500">
+                            <span class="material-icons">keyboard_arrow_down</span>
+                        </div>
+                        <div class="transition-all duration-500 ease-in-out w-full opacity-0 invisible absolute bottom-[-115%] left-0 bg-white rounded-3xl py-4 px-6">
+                            Да, мы осуществляем доставку оборудования по всей стране. Сроки и стоимость доставки зависят от региона и габаритов груза. Мы работаем с надежными транспортными компаниями и гарантируем своевременную доставку.
+                        </div>
+                    </div>
+                    <div id="faq-item" class="flex flex-row items-center justify-between group rounded-full py-4 px-6 bg-white relative">
+                        <h2 class="font-semibold text-3xl group-hover:cursor-pointer">{% trans 'Как выбрать подходящее промышленное оборудование ?' %}</h2>
+                        <div class="rounded-full flex items-center transition p-3 border border-slate-400 text-black group-hover:cursor-pointer group-hover:bg-red-500 group-hover:text-white group-hover:border-red-500">
+                            <span class="material-icons">keyboard_arrow_down</span>
+                        </div>
+                        <div class="transition-all duration-500 ease-in-out w-full opacity-0 invisible absolute bottom-[-115%] left-0 bg-white rounded-3xl py-4 px-6">
+                            Да, мы осуществляем доставку оборудования по всей стране. Сроки и стоимость доставки зависят от региона и габаритов груза. Мы работаем с надежными транспортными компаниями и гарантируем своевременную доставку.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full">
+                <form action="" method="post" class="w-full rounded-2xl bg-white p-10 flex flex-col gap-8">
+                    <h2 class="font-tektur font-semibold text-4xl">
+                        {% trans 'Остались вопросы ? Свяжитесь с Нами !' %}
+                    </h2>
+                    <div class="flex flex-row items-center gap-2">
+                        <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Ваше имя:' %}" />
+                        <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans '+998 99 693 73 08' %}" />
+                    </div>
+                    <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Email: ' %}" />
+                    <div class="flex flex-row items-center gap-4 px-5">
+                        <input type="checkbox" id="agree-term">
+                        <label for="agree-term" class="font-light">
+                            Я согласен(а) с обработкой персональных данных
+                        </label>
+                    </div>
+
+                    <button class="hover:cursor-pointer shadow-lg max-w-max block rounded-full bg-red-500 text-white font-semibold font-tektur text-3xl text-center py-5 px-10 hover:scale-95 transition duration-500">{% trans 'Отправить' %}</button>
+
+                    <div class="flex flex-row items-center justify-between">
+                        <div class="flex flex-row items-center gap-2">
+                            <a href="tel:+998996937308" class="w-12 h-12 rounded-full border-2 border-red-500 text-red-500 bg-white flex items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
+                                <span class="material-icons !text-2xl">
+                                    call
+                                </span>
+                            </a>
+                            <div class="flex flex-col">
+                                <p class="text-xl text-gray-600">{% trans 'Телефон' %}:</p>
+                                <a href="tel:+998996937308" class="font-semibold text-xl font-tektur">+998 (99) 693-73-08</a>
+                            </div>
+                        </div>
+                        <span class="h-[60px] w-[1px] bg-slate-500 block"></span>
+                        <div class="flex flex-row items-center gap-2">
+                            <a href="mailto:thedevu101@gmail.com" class="w-12 h-12 rounded-full border-2 border-red-500 text-red-500 bg-white flex items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
+                                <span class="material-icons !text-2xl">
+                                    mail
+                                </span>
+                            </a>
+                            <div class="flex flex-col">
+                                <p class="text-xl text-gray-600">{% trans 'Наша почта' %}:</p>
+                                <a href="mailto:thedevu101@gmail.com" class="font-semibold text-xl font-tektur">thedevu101@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-30 bg-[#f1f1f1]">
+        <div class="container m-auto flex flex-row items-center gap-2">
+            <div class="flex flex-col gap-5 w-2/3">
+                <h2 class="font-tektur text-7xl font-semibold uppercase">{% trans 'отзывы' %}</h2>
+                <div id="testimonial-wrapper" class="overflow-hidden w-full relative">
+                    <div id="testimonial-track" class="flex gap-5 transition-all duration-500 ease-in-out">
+                        <div class="rounded-3xl p-4 flex flex-col gap-4 bg-white w-1/2 relative shrink-0">
+                            <p class="font-light">
+                                Мы полностью довольны сотрудничеством! Быстро обработали заказ, доставили все в срок и помогли с установкой. Оборудование работает отлично, полностью соответствует нашим требованиям. Отдельное спасибо менеджерам за профессионализм и оперативность. Планируем и дальше обращаться к вам.
+                            </p>
+                            <div class="py-2 px-4 rounded-full bg-gray-100 flex flex-row items-center gap-4 max-w-max">
+                                <span class="w-8 h-[2px] bg-orange-500"></span>
+                                <span class="font-semibold text-xl">Максим Матвеев</span>
+                            </div>
+                            <img class="absolute bottom-4 right-4 opacity-10 w-30" src="{% static 'images/reviews/quote.webp' %}" alt="">
+                        </div>
+                        <div class="rounded-3xl p-4 flex flex-col gap-4 bg-white w-1/2 relative shrink-0">
+                            <p class="font-light">
+                                Мы полностью довольны сотрудничеством! Быстро обработали заказ, доставили все в срок и помогли с установкой. Оборудование работает отлично, полностью соответствует нашим требованиям. Отдельное спасибо менеджерам за профессионализм и оперативность. Планируем и дальше обращаться к вам.
+                            </p>
+                            <div class="py-2 px-4 rounded-full bg-gray-100 flex flex-row items-center gap-4 max-w-max">
+                                <span class="w-8 h-[2px] bg-orange-500"></span>
+                                <span class="font-semibold text-xl">Максим Матвеев</span>
+                            </div>
+                            <img class="absolute bottom-4 right-4 opacity-10 w-30" src="{% static 'images/reviews/quote.webp' %}" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/3">
+                <img src="{% static 'images/reviews/main.webp' %}" alt="{% trans 'отзывы' %}">
+            </div>
+        </div>
+    </section>
 </main>
+
+{% include 'components/_footer.html' %}
 {% endblock content %}
