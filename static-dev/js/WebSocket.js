@@ -9,6 +9,11 @@ const adminStatusContainerOnline = document.getElementById("adminStatusContainer
 const adminStatusContainerOffline = document.getElementById("adminStatusContainer2");
 
 
+function scrollUserChatToBottom() {
+    const chatMessagesContainer = document.getElementById("chatMessagesContainer").parentElement;
+    chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+}
+
 function handleCloseChatModal(e) {
     e.preventDefault();
     toggleChatMemberFullNameError(true);
@@ -27,6 +32,8 @@ function handleOpenChatModal(e) {
 
     chatModalPingEffect.classList.remove("block");
     chatModalPingEffect.classList.add("hidden");
+
+    scrollUserChatToBottom()
 }
 
 function handleCloseUserDataFormAndOpenChat() {
@@ -107,8 +114,7 @@ async function sendUserData(fullName) {
         // Close user data form and start web socket connection
         handleCloseUserDataFormAndOpenChat()
         initiateSocketConnection();
-    }
-    else {
+    } else {
         console.log("Error while initiating user", response.json())
         window.location.reload()
     }
@@ -143,12 +149,12 @@ function initiateSocketConnection() {
 
     sendMessageToSocketBtn.addEventListener("click", (e) => {
         const socketMessage = document.getElementById("socketMessage");
-        
+
         if (socketMessage.value.trim().length > 0) {
             sendMessage(socketMessage.value)
         }
     })
-    
+
     // When the WebSocket connection is opened
     socket.onopen = function (e) {
         console.log("Websocket connection is open");
@@ -179,6 +185,7 @@ function initiateSocketConnection() {
         }
 
         if (type === "chat_message") {
+
             chatMessagesContainer.innerHTML += `
                 <div class="flex flex-row justify-${data.sender !== fullName ? 'start' : 'end'}">
                     <div class="rounded-xl bg-${data.sender !== fullName ? 'blue' : 'green'}-500 py-2 px-4 flex flex-col items-end">
@@ -187,6 +194,7 @@ function initiateSocketConnection() {
                     </div>
                 </div>
             `
+            scrollUserChatToBottom()
         }
 
         // Listen for admin's online/offline status
@@ -213,9 +221,9 @@ function initiateSocketConnection() {
             fullName: fullName,
             message: message
         }));
-        socketMessage.value = "";
+        document.getElementById("socketMessage").value = "";
     }
-    
+
     // Close the socket when done
     function closeConnection() {
         socket.close();

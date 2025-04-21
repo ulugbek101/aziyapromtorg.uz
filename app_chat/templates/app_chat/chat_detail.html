@@ -32,7 +32,7 @@
                         </div>
                     </div>
                 </div>
-                <div class=" flex flex-col gap-2 overflow-y-auto">
+                <div id="adminChatBox" class=" flex flex-col gap-2 overflow-y-auto">
                     {% for message in chat_data.messages %}
                         <div class="flex flex-col rounded-xl {% if request.user.username == message.sender %} bg-blue-500 ms-auto {% else %} bg-slate-700 {% endif %} py-2 px-4 max-w-max text-white font-semibold">
                             <p>{{ message.content }}</p>

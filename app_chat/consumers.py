@@ -98,21 +98,10 @@ class ChatConsumer(AsyncWebsocketConsumer):
         message = text_data_json['message']
         full_name = text_data_json['fullName']
         ip = text_data_json['ip']
+        reply = text_data_json.get('reply')
 
         # Save the received message to the database
         chat_message = await sync_to_async(self.create_chat_message)(message=message, sender=full_name)
-
-        # Broadcast the message to the group
-        await self.channel_layer.group_send(
-            self.room_group_name,
-            {
-                'type': 'chat_message',
-                'ip': chat_message.session.ip,
-                'message': chat_message.content,
-                'sender': chat_message.sender,
-                'created': chat_message.created.strftime('%Y-%m-%d %H:%M:%S')
-            }
-        )
 
         if not self.is_admin:
             await self.channel_layer.group_send(
@@ -136,6 +125,15 @@ class ChatConsumer(AsyncWebsocketConsumer):
                     'created': chat_message.created.strftime('%Y-%m-%d %H:%M:%S')
                 }
             )
+
+        if not reply:
+            await self.send(text_data=json.dumps({
+                'type': 'chat_message',
+                'ip': chat_message.session.ip,
+                'message': chat_message.content,
+                'sender': chat_message.sender,
+                'created': chat_message.created.strftime('%Y-%m-%d %H:%M:%S')
+            }))
 
     async def chat_message(self, event):
         # Send the message to WebSocket

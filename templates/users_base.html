@@ -44,11 +44,19 @@
         }
     }
 
+    function scrollChatToBottom() {
+        const adminChatBox = document.getElementById("adminChatBox");
+        adminChatBox.scrollTop = adminChatBox.scrollHeight;
+    }
+
     async function initiateSocketConnection() {
         const ipAddress = await getUserIPAddress()
         const socketURL = "ws://" + window.location.host + "/ws/chat"
         const socket = new WebSocket(`${socketURL}/chat_${ipAddress}/`);
         const adminChatBtn = document.getElementById("adminChatBtn");
+        const adminChatBox = document.getElementById("adminChatBox");
+
+        scrollChatToBottom()
 
         adminChatBtn.addEventListener("click", (e) => {
             const adminChatInput = document.getElementById("adminChatInput");
@@ -76,6 +84,15 @@
                 userItem.querySelector("#unreadMessageIndicator").classList.remove("hidden", "py-1", "px-2.5");
                 userItem.querySelector("#unreadMessageIndicator").classList.add("p-2");
                 userItem.querySelector("#unreadMessageIndicator").textContent = "";
+
+                adminChatBox.innerHTML += `
+                    <div class="flex flex-col rounded-xl {% if request.user.username == message.sender %} bg-blue-500 ms-auto {% else %} bg-slate-700 {% endif %} py-2 px-4 max-w-max text-white font-semibold">
+                        <p>${data.message}</p>
+                        <p class="text-xs text-end text-light text-gray-100">{{ data.created }}</p>
+                    </div>
+                `
+                document.getElementById("adminChatInput").value = "";
+                scrollChatToBottom()
             }
         };
 
