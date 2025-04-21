@@ -49,7 +49,7 @@ class ChatMessage(models.Model):
     )
 
     def __str__(self):
-        return f"{self.sender} - {self.session.fullname or self.session.anon_id} - {self.created}"
+        return f"{self.sender} - {self.content} - {self.created}"
 
     class Meta:
         ordering = ["created"]
