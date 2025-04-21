@@ -5,6 +5,8 @@ const chatModal = document.getElementById("chatModal");
 const initiateChatBtn = document.getElementById("initiateChatBtn");
 const chatMemberFullNameError = document.getElementById("chatMemberFullNameError");
 const chatModalPingEffect = document.getElementById("chatWindowPing");
+const adminStatusContainerOnline = document.getElementById("adminStatusContainer1");
+const adminStatusContainerOffline = document.getElementById("adminStatusContainer2");
 
 
 function handleCloseChatModal(e) {
@@ -137,7 +139,7 @@ function initiateSocketConnection() {
     }
 
     const socketURL = "ws://" + window.location.host + "/ws/chat"
-    const socket = new WebSocket(`${socketURL}/chat_${ipAddress}_${fullName}/`);
+    const socket = new WebSocket(`${socketURL}/chat_${ipAddress}/`);
 
     sendMessageToSocketBtn.addEventListener("click", (e) => {
         const socketMessage = document.getElementById("socketMessage");
@@ -159,17 +161,21 @@ function initiateSocketConnection() {
         const prevMessages = data?.messages;
         const type = data?.type;
 
-        if (prevMessages && prevMessages.length > 0) {
-            prevMessages.forEach(message => {
-                chatMessagesContainer.innerHTML += `
-                    <div class="flex flex-row justify-${message.ip !== ipAddress ? 'start' : 'end'}">
-                        <div class="rounded-xl bg-${message.ip !== ipAddress ? 'blue' : 'green'}-500 py-2 px-4 flex flex-col items-end">
-                            <p class="text-sm font-sembold">${message.content}</p>
-                            <span class="text-xs">${message.created}</span>
+        if (type === 'initialConnection') {
+            const adminStatus = data?.admin_status
+            if (prevMessages && prevMessages.length > 0) {
+                prevMessages.forEach(message => {
+                    chatMessagesContainer.innerHTML += `
+                        <div class="flex flex-row justify-${message.ip !== ipAddress ? 'start' : 'end'}">
+                            <div class="rounded-xl bg-${message.ip !== ipAddress ? 'blue' : 'green'}-500 py-2 px-4 flex flex-col items-end">
+                                <p class="text-sm font-sembold">${message.content}</p>
+                                <span class="text-xs">${message.created}</span>
+                            </div>
                         </div>
-                    </div>
-                `
-            })
+                    `
+                })
+            }
+            changeAdminStatus(adminStatus)
         }
 
         if (type === "chat_message") {
@@ -182,8 +188,24 @@ function initiateSocketConnection() {
                 </div>
             `
         }
+
+        // Listen for admin's online/offline status
+        if (data?.type === "admin_status") {
+            const adminStatus = data?.status;
+            changeAdminStatus(adminStatus);
+        }
     };
-    
+
+    function changeAdminStatus(adminStatus) {
+        if (adminStatus === "online") {
+            adminStatusContainerOnline.classList.remove("hidden");
+            adminStatusContainerOffline.classList.add("hidden");
+        } else if (adminStatus === "offline") {
+            adminStatusContainerOnline.classList.add("hidden");
+            adminStatusContainerOffline.classList.remove("hidden");
+        }
+    }
+
     // Send a new message
     function sendMessage(message) {
         socket.send(JSON.stringify({

@@ -1,17 +1,26 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.http import JsonResponse
 from django.utils import timezone
+from django.contrib.auth.decorators import login_required
+
 
 from app_chat.models import ChatSession, ChatMessage, UnreadMessage
 
 
+@login_required(login_url="login")
 def chat_list(request):
+    if not request.user.is_staff or not request.user.is_superuser:
+        return redirect("index")
     return render(request, 'app_chat/chat_list.html')
 
 
+@login_required(login_url="login")
 def chat_detail(request, ip: str):
+    if not request.user.is_staff or not request.user.is_superuser:
+        return redirect("index")
+
     session = get_object_or_404(ChatSession, ip=ip)
-    
+
     # session.unread_messages.all().delete()
     # session.save()
 
@@ -45,7 +54,7 @@ def initiate_user(request):
     full_name = request.GET.get("fullName")
 
     if not ip or not full_name:
-        return JsonResponse({"status": 400, "detail": "insufficient data"})
+        return JsonResponse({"status": 400, "detail": "Insufficient data"})
 
     session, created = ChatSession.objects.get_or_create(ip=ip)
     session.fullname = full_name

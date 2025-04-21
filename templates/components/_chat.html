@@ -13,9 +13,13 @@
             </div>
             <div class="flex flex-col">
                 <p class="text-sm font-semibold uppercase">{% trans 'Админ' %}</p>
-                <div class="flex flex-row items-center gap-1">
+                <div id="adminStatusContainer1" class="hidden flex flex-row items-center gap-1">
                     <p class="text-green-500 text-sm">Online</p>
                     <span class="animate-ping p-1 bg-green-500 rounded-full"></span>
+                </div>
+                <div id="adminStatusContainer2" class="flex flex-row items-center gap-1">
+                    <p class="text-red-500 text-sm">Offline</p>
+                    <span class="p-1 bg-red-500 rounded-full"></span>
                 </div>
             </div>
         </div>

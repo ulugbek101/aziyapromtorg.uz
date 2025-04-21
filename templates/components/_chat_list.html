@@ -1,14 +1,17 @@
+{% load i18n %}
+
 {% for fullname, data in chat_data_list.items %}
     <a href="{% url 'chat_detail' ip=data.ip %}" class="p-4 border-2 {% if data.ip == chat_data.ip %} bg-gray-200 border-gray-200 {% else %} border-gray-800 {% endif %} hover:bg-gray-200 hover:border-gray-200 hover:cursor-pointer transition rounded-2xl active:scale-95">
         <div class="flex flex-row items-center gap-4">
             <div class="flex items-center text-gray-800 rounded-full p-2 border-2 border-gray-800">
                 <span class="material-icons">person</span>
             </div>
-            <div class="w-full flex flex-row items-center justify-between">
-                <span class="font-semibold text-gray-800">{{ fullname|upper }}</span>
-                {% if data.unread_messages_count > 0 %}
-                    <span class="py-1 px-2.5 rounded-full bg-green-500 text-white font-bold">{{ data.unread_messages_count }}</span>
-                {% endif %}
+            <div id="{{ data.ip }}" class="w-full flex flex-row items-center gap-4 justify-between">
+                <div class="flex flex-row items-center justify-between w-full">
+                    <span class="font-semibold text-gray-800">{{ fullname|upper }}</span>
+                    <span class="text-xs text-gray-800">{{ data.last_online|timesince  }} {% trans 'назад' %}</span>
+                </div>
+                <span id="unreadMessageIndicator" class="{% if not data.unread_messages_count > 0 %} hidden {% endif %} py-1 px-2.5 rounded-full bg-green-500 text-white font-bold">{{ data.unread_messages_count }}</span>
             </div>
         </div>
     </a>
