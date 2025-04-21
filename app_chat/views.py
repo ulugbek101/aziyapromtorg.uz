@@ -1,12 +1,43 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.http import JsonResponse
 from django.utils import timezone
 
-from app_chat.models import ChatSession
+from app_chat.models import ChatSession, ChatMessage, UnreadMessage
 
 
 def chat_list(request):
     return render(request, 'app_chat/chat_list.html')
+
+
+def chat_detail(request, ip: str):
+    session = get_object_or_404(ChatSession, ip=ip)
+    
+    # session.unread_messages.all().delete()
+    session.save()
+
+    all_messages = ChatMessage.objects.filter(session=session)
+    read_messages = all_messages.filter(is_read=True)
+    # breakpoint()
+
+    for message in all_messages:
+        unread_message, created = UnreadMessage.objects.get_or_create(session=message.session, message=message)
+        message.is_read = True
+
+        unread_message.save()
+        message.save()
+
+    chat_data = {
+        "ip": session.ip,
+        "fullname": session.fullname,
+        "last_online": session.last_online,
+        "messages": all_messages,
+        "unread_messages": session.unread_messages.all(),
+    }
+
+    context = {
+        "chat_data": chat_data,
+    }
+    return render(request, 'app_chat/chat_detail.html', context)
 
 
 def initiate_user(request):

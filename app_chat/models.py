@@ -43,6 +43,7 @@ class ChatMessage(models.Model):
     content = models.TextField(
         verbose_name="Сообщение"
     )
+    is_read = models.BooleanField(default=False)
     created = models.DateTimeField(
         verbose_name="Время создания",
         auto_now_add=True
@@ -55,3 +56,9 @@ class ChatMessage(models.Model):
         ordering = ["created"]
         verbose_name = "Сообщение"
         verbose_name_plural = "Сообщения"
+
+
+class UnreadMessage(models.Model):
+    session = models.ForeignKey(to=ChatSession, on_delete=models.CASCADE, related_name='unread_messages')
+    message = models.ForeignKey(to=ChatMessage, on_delete=models.CASCADE)
+

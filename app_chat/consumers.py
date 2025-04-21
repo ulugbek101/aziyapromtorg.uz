@@ -8,7 +8,7 @@ from django.utils.translation import gettext_lazy as _
 class ChatConsumer(AsyncWebsocketConsumer):
     async def connect(self):
         # Get fullname and IP from the query parameters or scope
-        self.ip = self.scope['client'][0]  # Client IP address
+        self.ip = self.scope.get('url_route').get('kwargs').get('room_name').split("_")[1] or self.scope['client'][0]  # Client IP address
 
         # Retrieve or create a ChatSession based on ip and fullname
         self.chat_session = await sync_to_async(self.get_or_create_chat_session)()
@@ -56,7 +56,8 @@ class ChatConsumer(AsyncWebsocketConsumer):
             self.room_group_name,
             {
                 'type': 'chat_message',
-                'message': message,
+                'ip': chat_message.session.ip,
+                'message': chat_message.content,
                 'sender': chat_message.sender,
                 'created': chat_message.created.strftime('%Y-%m-%d %H:%M:%S')
             }
@@ -66,6 +67,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
         # Send the message to WebSocket
         await self.send(text_data=json.dumps({
             'type': 'chat_message',
+            'ip': event['ip'],
             'message': event['message'],
             'sender': event['sender'],
             'created': event['created']
@@ -79,6 +81,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
         messages = ChatMessage.objects.filter(session=self.chat_session).order_by('created')
         return [
             {
+                'ip': msg.session.ip,
                 'sender': msg.sender,
                 'content': msg.content,
                 'created': msg.created.strftime('%Y-%m-%d %H:%M:%S')

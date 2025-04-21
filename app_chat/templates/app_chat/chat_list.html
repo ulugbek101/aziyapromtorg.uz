@@ -12,45 +12,10 @@
         </div>
         <div class="flex flex-row h-full">
             <div class="h-full w-1/4 border-r-2 border-gray-800 flex flex-col p-4 gap-2 overflow-y-auto">
-                <div class="p-4 bg-gray-100 hover:bg-gray-200 hover:cursor-pointer transition rounded-2xl active:scale-95">
-                    <div class="flex flex-row items-center gap-4">
-                        <div class="flex items-center text-gray-800 rounded-full p-2 border-2 border-gray-800">
-                            <span class="material-icons">person</span>
-                        </div>
-                        <div class="w-full flex flex-row items-center justify-between">
-                            <span class="font-semibold text-gray-800">Ulugbek Umaraliev</span>
-                            <span class="py-1 px-2.5 rounded-full bg-green-500 text-white font-bold">2</span>
-                        </div>
-                    </div>
-                </div>
+                {% include 'components/_chat_list.html' %}
             </div>
             <div class="h-full w-3/4 p-4 text-gray-800 flex flex-col">
-                <div class="flex flex-row items-center gap-4 p-4 max-h-1/5 w-full border-b-2 border-b-gray-800">
-                    <div class="flex items-center text-gray-800 rounded-full p-2 border-2 border-gray-800">
-                        <span class="material-icons">person</span>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-semibold text-gray-800">Ulugbek Umaraliev</span>
-                        <div class="flex flex-row items-center gap-2">
-                            <span class="text-sm font-semibold text-green-500">Online</span>
-                            <span class="animate-ping p-1 bg-green-500 rounded-full"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="h-full min-h-3/5 py-4">
-                    <div class="flex flex-col rounded-xl bg-slate-700 py-2 px-4 max-w-max text-white font-semibold">
-                        <p>Assalomu alaykum !</p>
-                        <p class="text-xs text-end text-light text-gray-100">20.04.2025 16:15</p>
-                    </div>
-                    <div class="ms-auto flex flex-col rounded-xl bg-blue-500 py-2 px-4 max-w-max text-white font-semibold">
-                        <p>Vaalaykum assalom, salomatmisiz ?</p>
-                        <p class="text-xs text-end text-light text-gray-100">20.04.2025 16:16</p>
-                    </div>
-                </div>
-                <div class="w-full max-h-1/5 flex flex-row items-center gap-2">
-                    <textarea rows="3" type="text" class="resize-none border-2 border-gray-800 w-full rounded-2xl outline-none text-gray-800 py-2 px-4 font-semibold" placeholder="{% trans 'Сообщение' %}"></textarea>
-                    <button class="hover:cursor-pointer active:scale-95 transition py-2 px-4 rounded-xl bg-blue-500 hover:bg-blue-600 transition text-white font-semibold">Отправить</button>
-                </div>
+                <!-- Chat details appear here -->
             </div>
         </div>
     </div>
