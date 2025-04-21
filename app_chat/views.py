@@ -13,10 +13,10 @@ def chat_detail(request, ip: str):
     session = get_object_or_404(ChatSession, ip=ip)
     
     # session.unread_messages.all().delete()
-    session.save()
+    # session.save()
 
     all_messages = ChatMessage.objects.filter(session=session)
-    read_messages = all_messages.filter(is_read=True)
+    # read_messages = all_messages.filter(is_read=True)
     # breakpoint()
 
     for message in all_messages:

@@ -50,7 +50,7 @@ class ChatMessage(models.Model):
     )
 
     def __str__(self):
-        return f"{self.sender} - {self.content} - {self.created}"
+        return f"{self.sender} - {self.content} - {self.created} - {self.is_read}"
 
     class Meta:
         ordering = ["created"]

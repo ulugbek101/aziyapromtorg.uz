@@ -39,19 +39,6 @@
                             <p class="text-xs text-end text-light text-gray-100">{{ message.created }}</p>
                         </div>
                     {% endfor %}
-                    
-                    {% if chat_data.unread_messages.count > 0 %}
-                        <div class="w-full py-2 bg-gray-200 text-gray-800 font-bold font-semibold text-center rounded-xl my-4">
-                            {% trans 'Новые сообщения' %}
-                        </div>
-                        {% for unread_message_obj in chat_data.unread_messages %}
-                            <div class="flex flex-col rounded-xl {% if request.user.username == message.sender %} bg-blue-500 ms-auto {% else %} bg-slate-700 {% endif %} py-2 px-4 max-w-max text-white font-semibold">
-                                <p>{{ unread_message_obj.message.content }}</p>
-                                <p class="text-xs text-end text-light text-gray-100">{{ unread_message_obj.message.created }}</p>
-                            </div>
-                        {% endfor %}
-                    {% endif %}
-
                 </div>
                 <div class="w-full max-h-1/5 flex flex-row items-center gap-2">
                     <textarea rows="3" type="text" class="resize-none border-2 border-gray-800 w-full rounded-2xl outline-none text-gray-800 py-2 px-4 font-semibold" placeholder="{% trans 'Сообщение' %}"></textarea>
