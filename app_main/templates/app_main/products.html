@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block content %}
+<section class="py-30 bg-[#f1f1f1]">
+        <div class="container mx-auto flex flex-col gap-10">
+            <div class="flex flex-row items-center gap-2">
+                <a href="/" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+                <span class="font-semibold">/</span>
+                <a href="#!" class="text-lg font-semibold text-gray-800">{% trans 'Продукция' %}</a>
+            </div>
+            <h2 class="font-tektur font-semibold text-7xl">{% trans 'Продукция' %}</h2>
+            <div class="grid grid-cols-4 gap-32">
+                Здесь будет информация о Продукции компании
+            </div>
+        </div>
+    </div>
+</section>
+{% include 'components/_footer.html' %}
+{% endblock content %}

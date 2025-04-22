@@ -1,3 +1,4 @@
+{% load i18n %}
 <header class="bg-white shadow-sm px-10 py-2.5" id="nav">
     <div class="mx-auto px-4 py-3">
         <div class="grid grid-cols-4 flex flex-col md:flex-row justify-between items-center">
@@ -11,38 +12,51 @@
                     <p class="text-gray-600">Промышленное оборудование</p>
                 </div>
             </div>
-            
+
             <!-- Navigation -->
             <nav class="hidden lg:col-span-2 lg:flex lg:flex-row lg:justify-center items-center space-x-6 text-gray-700">
-                <a href="#" class="font-medium text-gray-900 hover:text-red-500">Главная</a>
-                <a href="#" class="font-medium hover:text-red-500 flex items-center">
-                    О нас
+                <a href="/" class="font-medium text-gray-900 hover:text-red-500">Главная</a>
+                <div class="font-medium hover:cursor-pointer hover:text-red-500 flex items-center group relative">
+                    <a href="">О нас</a>
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                     </svg>
-                </a>
-                <a href="#" class="font-medium hover:text-red-500 flex items-center">
-                    Услуги
+                    <div class="absolute top-[250%] left-1/2 text-gray-900 -translate-x-1/2 -translate-y-1/2 rounded-xl transition hidden group-hover:flex group-hover:z-50 py-1 px-2">
+                        <div class="shadow-2xl flex flex-col gap-3 bg-[#f1f1f1] mt-5 py-2 px-3 rounded-xl">
+                            <a href="/requisites/" class="hover:text-red-800 transition">{% trans 'Реквизиты' %}</a>
+                            <a href="/reviews/" class="hover:text-red-800 transition">{% trans 'Отзывы' %}</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="font-medium hover:cursor-pointer hover:text-red-500 flex items-center group relative">
+                    <a href="">{% trans 'Услуги' %}</a>
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                     </svg>
-                </a>
-                <a href="#" class="font-medium hover:text-red-500">Контакты</a>
-                <a href="#" class="font-medium hover:text-red-500">Вопросы и ответы</a>
-                <a href="#" class="font-medium hover:text-red-500">Галерея</a>
-                <a href="#" class="font-medium hover:text-red-500">Продукция</a>
-                <a href="#" class="font-medium hover:text-red-500">Цены</a>
+                    <div class="absolute w-72 top-[500%] left-1/2 text-gray-900 -translate-x-1/2 -translate-y-1/2 rounded-xl transition hidden group-hover:flex group-hover:z-50 py-1 px-2">
+                        <div class="shadow-2xl flex flex-col gap-3 bg-[#f1f1f1] mt-5 py-2 px-3 rounded-xl">
+                            <a href="{% url 'service_detail' 1 %}" class="text-center hover:text-red-800 transition">{% trans 'Установка и демонтаж оборудования' %}</a>
+                            <a href="{% url 'service_detail' 2 %}" class="text-center hover:text-red-800 transition">{% trans 'Установка и демонтаж оборудования' %}</a>
+                            <a href="{% url 'service_detail' 3 %}" class="text-center hover:text-red-800 transition">{% trans 'Покрытия из высокпрочных материалов' %}</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="/contacts/" class="font-medium hover:text-red-500">Контакты</a>
+                <a href="/faq/" class="font-medium hover:text-red-500">Вопросы и ответы</a>
+                <a href="/gallery/" class="font-medium hover:text-red-500">Галерея</a>
+                <a href="/products/" class="font-medium hover:text-red-500">Продукция</a>
+                <a href="/prices/" class="font-medium hover:text-red-500">Цены</a>
                 <!-- <a href="#" class="font-medium hover:text-red-500">Статьи</a> -->
                 <!-- <a href="#" class="font-medium hover:text-red-500">Новости</a> -->
             </nav>
-            
+
             <!-- Mobile Menu Button -->
             <button class="lg:hidden bg-gray-100 p-2 rounded-md">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
             </button>
-            
+
             <!-- Phone -->
             <a href="tel:+998996937308" class="hidden md:col-span-1 md:flex md:flex-row md:justify-end items-center">
                 <div class="w-16 h-16 rounded-full bg-red-500 flex items-center justify-center mr-3">

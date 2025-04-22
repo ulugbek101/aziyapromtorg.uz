@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block content %}
+<section class="py-30 bg-[#f1f1f1]">
+        <div class="container mx-auto flex flex-col gap-10">
+            <div class="flex flex-row items-center gap-2">
+                <a href="/" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+                <span class="font-semibold">/</span>
+                <a href="#1" class="text-lg font-semibold text-orange-500">{% trans 'О нас' %}</a>
+                <span class="font-semibold">/</span>
+                <a href="#!" class="text-lg font-semibold text-gray-800">{% trans 'Вопросы и ответы' %}</a>
+            </div>
+            <h2 class="font-tektur font-semibold text-7xl">{% trans 'Вопросы и ответы' %}</h2>
+            <br><br>
+            <div class="flex flex-col gap-5 w-full">
+                <h3 class="font-tektur text-gray-900 text-5xl font-bold">Какой порядок работы, чтобы начать с вами работать ?</h3>
+                <hr>
+                <p class="max-w-3/4">
+                    После размещения заказа вы получите уведомление с номером отслеживания. С помощью этого номера вы можете отслеживать статус вашего заказа в любой момент времени на нашем сайте. Если у вас возникнут вопросы, наша служба поддержки клиентов с удовольствием поможет вам.
+                </p>
+            </div>
+            <div class="flex flex-col gap-5 w-full">
+                <h3 class="font-tektur text-gray-900 text-5xl font-bold">Как я смогу отследить статус моего заказа ?</h3>
+                <hr>
+                <p class="max-w-3/4">
+                    Мы созваниваемся с вами, определяем состав заказа;
+                    Высылаем на E-Mail договор и коммерческое предложение;
+                    Согласуем детали, ждем подписания документов и оплату;
+                    В течение 3-7 дней - реализуем первый этап и отправляем вам;
+                    Если будут нужны корректировки - осуществляем их;
+                    Подписываем акт выполненных работ.
+                </p>
+            </div>
+            <div class="flex flex-col gap-5 w-full">
+                <h3 class="font-tektur text-gray-900 text-5xl font-bold">Как я могу оплатить мой заказ?</h3>
+                <hr>
+                <p class="max-w-3/4">
+                    Мы принимаем оплату картой, наличными, банковским переводом и другими способами в зависимости от вашей страны проживания. Выберите тот способ оплаты, который наиболее удобен для вас, и мы будем рады принять ваш заказ.
+                </p>
+            </div>
+            <div class="flex flex-col gap-5 w-full">
+                <h3 class="font-tektur text-gray-900 text-5xl font-bold">Что входит в гарантийное обслуживание ?</h3>
+                <hr>
+                <p class="max-w-3/4">
+                    Гарантийное обслуживание включает бесплатный ремонт или замену неисправных деталей в соответствии с условиями гарантии. Условия гарантии различаются в зависимости от типа товара или услуги.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% include 'components/_footer.html' %}
+{% endblock content %}

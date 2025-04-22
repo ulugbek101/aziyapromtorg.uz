@@ -144,7 +144,8 @@ function initiateSocketConnection() {
         userChatWindow.classList.add("block");
     }
 
-    const socketURL = "ws://" + window.location.host + "/ws/chat"
+    const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws'
+    const socketURL = protocol + "://" + window.location.host + "/ws/chat"
     const socket = new WebSocket(`${socketURL}/chat_${ipAddress}/`);
 
     sendMessageToSocketBtn.addEventListener("click", (e) => {

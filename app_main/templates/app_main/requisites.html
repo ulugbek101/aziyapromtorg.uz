@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block content %}
+<section class="py-30 bg-[#f1f1f1]">
+        <div class="container mx-auto flex flex-col gap-10">
+            <div class="flex flex-row items-center gap-2">
+                <a href="/" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+                <span class="font-semibold">/</span>
+                <a href="#!" class="text-lg font-semibold text-orange-500">{% trans 'О нас' %}</a>
+                <span class="font-semibold">/</span>
+                <a href="#!" class="text-lg font-semibold text-gray-800">{% trans 'Реквизиты' %}</a>
+            </div>
+            <h2 class="font-tektur font-semibold text-7xl">{% trans 'Реквизиты' %}</h2>
+            <div class="flex flex-col gap-8 w-1/2">
+                <h3 class="text-4xl font-semibold">ООО Компания "Название кампании"</h3>
+                <div class="flex flex-col gap-3">
+                    <div class="flex flex-row items-center justify-between w-full">
+                        <p class="text-lg">Юридический адрес:</p>
+                        <p class="text-lg">г. Ташкент, ул. Бухара, дом 1, корп 4, офис 2</p>
+                    </div>
+                    <div class="flex flex-row items-center justify-between w-full">
+                        <p class="text-lg">ИНН:</p>
+                        <p class="text-lg">0000000000</p>
+                    </div>
+                    <div class="flex flex-row items-center justify-between w-full">
+                        <p class="text-lg">ОРГН:</p>
+                        <p class="text-lg">0000000000000</p>
+                    </div>
+                    <div class="flex flex-row items-center justify-between w-full">
+                        <p class="text-lg">КПП:</p>
+                        <p class="text-lg">000000000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% include 'components/_footer.html' %}
+{% endblock content %}

@@ -46,27 +46,31 @@
 
     function scrollChatToBottom() {
         const adminChatBox = document.getElementById("adminChatBox");
-        adminChatBox.scrollTop = adminChatBox.scrollHeight;
+
+        if (adminChatBox) adminChatBox.scrollTop = adminChatBox.scrollHeight;
     }
 
     async function initiateSocketConnection() {
         const ipAddress = await getUserIPAddress()
-        const socketURL = "ws://" + window.location.host + "/ws/chat"
+        const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws'
+        const socketURL = protocol + "://" + window.location.host + "/ws/chat"
         const socket = new WebSocket(`${socketURL}/chat_${ipAddress}/`);
         const adminChatBtn = document.getElementById("adminChatBtn");
         const adminChatBox = document.getElementById("adminChatBox");
 
         scrollChatToBottom()
 
-        adminChatBtn.addEventListener("click", (e) => {
-            const adminChatInput = document.getElementById("adminChatInput");
+        if (adminChatBox) {
+            adminChatBtn.addEventListener("click", (e) => {
+                const adminChatInput = document.getElementById("adminChatInput");
 
-            // Cancel action if input is empty
-            if (adminChatInput.value.trim().length < 1) return;
+                // Cancel action if input is empty
+                if (adminChatInput.value.trim().length < 1) return;
 
-            // Send admin message to user
-            sendMessage(adminChatInput.value);
-        })
+                // Send admin message to user
+                sendMessage(adminChatInput.value);
+            })
+        }
 
         // When the WebSocket connection is opened
         socket.onopen = function (e) {
@@ -78,6 +82,7 @@
         socket.onmessage = function (e) {
             const data = JSON.parse(e.data);
             const type = data?.type;
+            console.log(data)
 
             if (type === "chat_message") {
                 const userItem = document.getElementById(data.ip);
@@ -85,14 +90,16 @@
                 userItem.querySelector("#unreadMessageIndicator").classList.add("p-2");
                 userItem.querySelector("#unreadMessageIndicator").textContent = "";
 
-                adminChatBox.innerHTML += `
-                    <div class="flex flex-col rounded-xl {% if request.user.username == message.sender %} bg-blue-500 ms-auto {% else %} bg-slate-700 {% endif %} py-2 px-4 max-w-max text-white font-semibold">
-                        <p>${data.message}</p>
-                        <p class="text-xs text-end text-light text-gray-100">{{ data.created }}</p>
-                    </div>
-                `
-                document.getElementById("adminChatInput").value = "";
-                scrollChatToBottom()
+                if (adminChatBox) {
+                    adminChatBox.innerHTML += `
+                        <div class="flex flex-col rounded-xl {% if request.user.username == message.sender %} bg-blue-500 ms-auto {% else %} bg-slate-700 {% endif %} py-2 px-4 max-w-max text-white font-semibold">
+                            <p>${data.message}</p>
+                            <p class="text-xs text-end text-light text-gray-100">{{ data.created }}</p>
+                        </div>
+                    `
+                    document.getElementById("adminChatInput").value = "";
+                    scrollChatToBottom()
+                }
             }
         };
 
@@ -101,7 +108,7 @@
             socket.send(JSON.stringify({
                 reply: true,
                 ip: ipAddress,
-                fullName: '{{ request.user.first_name|capfirst }} {{ request.user.last_name|capfirst }}',
+                fullName: '{{ request.user.username }}',
                 message: message
             }));
         }

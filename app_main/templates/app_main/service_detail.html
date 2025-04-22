@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block content %}
+<section class="py-30 bg-[#f1f1f1]">
+        <div class="container mx-auto flex flex-col gap-10">
+            <div class="flex flex-row items-center gap-2">
+                <a href="/" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+                <span class="font-semibold">/</span>
+                <a href="#!" class="text-lg font-semibold text-orange-500">{% trans 'Услуги' %}</a>
+                <span class="font-semibold">/</span>
+                <a href="#!" class="text-lg font-semibold text-gray-800">{% trans 'Услуга №' %}{{ service_id }}</a>
+            </div>
+            <h2 class="font-tektur font-semibold text-7xl">{{ service_name }}</h2>
+            <div class="grid grid-cols-3 gap-15 w-full">
+                <div class="flex flex-col gap-5 col-span-1">
+                    <img class="w-full max-h-100" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcGrqliLjdm9aXveWhcVNnAELzhFrkuPvcAQ&s" alt="">
+                    <img class="w-full" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcGrqliLjdm9aXveWhcVNnAELzhFrkuPvcAQ&s" alt="">
+                    <img class="w-full" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcGrqliLjdm9aXveWhcVNnAELzhFrkuPvcAQ&s" alt="">
+                </div>
+                <div class="col-span-2 text-gray-900 text-lg">
+                    В этом блоке мы рекомендуем разместить полный каталог с описанием Ваших товаров/услуг, рассказать о характеристиках предлагаемых товаров, создать любую удобную, соответствующую задачам вашего бизнеса, структуру каталога.
+                    <br><br>
+                    Примечание. Обращаем Ваше внимание, что текстовая информация на сайте должна быть индивидуальной, не скопированной с других интернет-ресурсов, о чем указано в рекомендациях Яндекса: «Мы стараемся не индексировать или не ранжировать высоко сайты, копирующие информацию с других ресурсов и не создающие оригинального контента или сервиса».
+                    <br><br>
+                    Пример заполнения страницы:
+                    <br><br>
+                    Основным направлением деятельности компании является изготовление и реализация … (Укажите направление деятельности Вашей компании). Продукция компании «...» (Введите название компании) находит обширное применение в сфере … (Укажите сферу деятельности). Мы способны удовлетворить запросы самого требовательного потребителя, ведь все предлагаемые товары имеют европейское качество, а широкий ассортимент продукции не оставит равнодушным никого.
+                    <br><br>
+                    Делая ставку на надежность и качество, наши цены остаются на приятно низком уровне. Вся продукция сертифицирована и отвечает требованиям безопасности/соответствует стандартам качества/ГОСТам.
+                    <br><br>
+                    Основным направлением деятельности компании является оказание услуг в сфере … (Укажите направление деятельности Вашей компании). Все работы осуществляются командой профессионалов, имеющих многолетний опыт в … (Укажите конкретные услуги, оказываемые Вашей компанией).
+                    <br><br>
+                    За столь низкие цены мы хотим предложить максимально короткие сроки, удобное для Вас время и несравненное качество!
+                    <br><br>
+                    <br><br>
+                    Цена:
+                    <br>
+                    <span class="font-tektur font-semibold text-3xl">13 200 000 so'm</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% include 'components/_footer.html' %}
+{% endblock content %}
