@@ -1,4 +1,5 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
 
 
 def index(request):
@@ -44,3 +45,17 @@ def products(request):
 
 def prices(request):
     return render(request, 'app_main/prices.html')
+
+
+def dealers(request):
+    return render(request, 'app_main/dealers.html')
+
+
+@login_required(login_url='login')
+def dealer_cabinet(request):
+    if not request.user.is_dealer:
+        return redirect('index')
+    context = {
+        'dealer_cabinet': True,
+    }
+    return render(request, 'app_main/dealer_cabinet.html', context)

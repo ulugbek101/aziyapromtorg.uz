@@ -12,4 +12,6 @@ urlpatterns = [
     path('gallery/', views.gallery, name='gallery'),
     path('products/', views.products, name='products'),
     path('prices/', views.prices, name='prices'),
+    path('dealers/', views.dealers, name='dealers'),
+    path('dealer-cabinet/', views.dealer_cabinet, name='dealer_cabinet'),
 ]

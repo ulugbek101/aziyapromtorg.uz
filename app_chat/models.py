@@ -43,7 +43,7 @@ class ChatMessage(models.Model):
     content = models.TextField(
         verbose_name="Сообщение"
     )
-    is_read = models.BooleanField(default=False)
+    is_read = models.BooleanField(default=False, verbose_name="Прочитано")
     created = models.DateTimeField(
         verbose_name="Время создания",
         auto_now_add=True

@@ -31,7 +31,7 @@
 </head>
 <body class="font-inter">
 
-{% if not base_page %}
+{% if not dealer_cabinet %}
     {% include 'components/_nav.html' %}
     {% include 'components/_main_header.html' %}
 {% endif %}
@@ -39,12 +39,14 @@
 
 {% block content %} {% endblock content %}
 
-<div class="fixed bottom-4 left-4 z-50">
-    {% include 'components/_chat.html' %}
-</div>
+{% if not dealer_cabinet %}
+    <div class="fixed bottom-4 left-4 z-50">
+        {% include 'components/_chat.html' %}
+    </div>
 
-<script src="{% static 'js/slider.js' %}"></script>
-<script src="{% static 'js/faq.js' %}"></script>
-<script src="{% static 'js/WebSocket.js' %}"></script>
+    <script src="{% static 'js/slider.js' %}"></script>
+    <script src="{% static 'js/faq.js' %}"></script>
+    <script src="{% static 'js/WebSocket.js' %}"></script>
+{% endif %}
 </body>
 </html>

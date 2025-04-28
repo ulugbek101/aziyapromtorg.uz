@@ -1,10 +1,31 @@
-from django.contrib.auth.views import LoginView, LogoutView
-from django.urls import reverse_lazy
+from django.contrib import messages
+from django.contrib.auth import authenticate, login
+from django.contrib.auth.views import LogoutView
+from django.shortcuts import redirect, render
+from django.urls import reverse_lazy, reverse
+from django.utils.translation import gettext_lazy as _
 
 
-class CustomLoginView(LoginView):
-    template_name = 'app_users/login.html'
-    success_url = reverse_lazy('chat_list')
+def get_redirect_url_for_user(user):
+    if getattr(user, 'is_dealer', False):
+        return reverse('dealer_cabinet')
+    else:
+        return reverse('chat_list')
+
+
+def user_login(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return redirect(get_redirect_url_for_user(user))
+        else:
+            messages.error(request, _('Неверный email или пароль'))
+
+    return render(request, 'app_users/login.html')
 
 
 class CustomLogoutView(LogoutView):

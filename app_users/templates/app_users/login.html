@@ -1,32 +1,19 @@
 {% load static i18n %}
-<!--  Tailwind CSS CDN link -->
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-<!-- Fontawesome icons CDN link -->
-<script src="https://kit.fontawesome.com/2bd40b5115.js" crossorigin="anonymous"></script>
-
-<!-- Material icons CDN link -->
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
-<!-- Google fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-      rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Tektur:wght@400..900&display=swap"
-      rel="stylesheet">
-
-<!-- Custom CSS -->
-<link rel="stylesheet" href="{% static 'css/index.css' %}">
+{% include 'components/_styles_and_fonts.html' %}
 
 <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center"
      style="background: url('{% static 'images/auth/login/main.jpg' %}'); background-repeat: repeat; background-position: center;">
-    <form action="" method="post" class="flex flex-col gap-4 w-1/4">
+    <form action="" method="post" class="flex flex-col gap-2 w-1/4">
         <h2 class="text-3xl text-center font-semibold">{% trans 'Вход в кабинет' %}</h2>
         {% csrf_token %}
         <input autofocus autocomplete="off" type="text" name="username" class="p-2 border-2 font-semibold border-gray-500 rounded-lg"
                placeholder="{% trans 'Имя пользователя' %}">
         <input autocomplete="off" type="password" name="password" class="p-2 border-2 font-semibold border-gray-500 rounded-lg" placeholder="{% trans 'Пароль' %}">
+        {% if messages %}
+            {% for message in messages %}
+                <p class="text-center font-semibold text-red-500">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
         <div class="w-full flex flex-row items-center justify-between">
             <div class="flex flex-row items-center gap-2 group">
                 <input type="checkbox" id="rememberPassword" class="w-5 h-5 group-hover:cursor-pointer">

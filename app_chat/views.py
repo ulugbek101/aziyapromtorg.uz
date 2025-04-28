@@ -37,7 +37,7 @@ def chat_detail(request, ip: str):
 
     chat_data = {
         "ip": session.ip,
-        "fullname": session.fullname,
+        "fullname": session.fullname if session.fullname else 'неизвестный пользователь',
         "last_online": session.last_online,
         "messages": all_messages,
         "unread_messages": session.unread_messages.all(),
