@@ -10,7 +10,7 @@
         <div class="w-1/3 flex flex-col gap-5 border-2 border-gray-300 rounded-lg p-4">
             <div class="flex flex-row items-center justify-between">
                 <span class="font-semibold text-gray-700">Название компании:</span>
-                <span>COMPANY NAME</span>
+                <span>{{ request.user.company.name }}</span>
             </div>
             <div class="flex flex-row items-center justify-between">
                 <span class="font-semibold text-gray-700">Логотип:</span>

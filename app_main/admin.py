@@ -29,18 +29,19 @@ class CompanyAdmin(ModelAdmin):
     # Customize the fields in the admin form
     fieldsets = (
         (None, {
-            'fields': ('name', 'short_description', 'phone_number', 'work_days')
+            'fields': ('owner', 'name', 'email', 'is_main_company', 'address', 'short_description', 'logo', 'established_date',
+                       'inn', 'phone_number', 'work_days')
         }),
-        (_('Time'), {
+        (_('Время'), {
             'fields': ('work_start_time', 'work_end_time'),
         }),
-        (_('Social Media'), {
+        (_('Соц. сети'), {
             'fields': ('telegram', 'instagram', 'whatsapp'),
         }),
-        (_('Additional Descriptions'), {
+        (_('Доп. информация'), {
             'fields': ('description_1', 'description_2', 'description_3')
         }),
-        (_('Employee Training'), {
+        (_('Обучение персонала'), {
             'fields': ('is_employee_study', 'employee_study_description')
         }),
     )

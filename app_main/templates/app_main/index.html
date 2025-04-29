@@ -28,12 +28,8 @@
 
         <!-- Main Hero Text -->
         <div class="flex flex-col justify-start gap-10">
-            <h2 class="text-4xl md:text-5xl lg:text-7xl font-bold mb-4 leading-tight main-title font-tektur">
-                <span class="font-semibold text-6xl">
-                    КОМПЛЕКСНЫЕ ПОСТАВКИ <br>
-                    ПРОМЫШЛЕННОГО<br>
-                    ОБОРУДОВАНИЯ
-                </span>
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight main-title font-tektur font-semibold max-w-1/3 break-words">
+                {{ company.short_description }}
             </h2>
 
             <div class="flex flex-row mt-8 gap-6">
@@ -42,13 +38,13 @@
                 </div>
                 <span class="w-[1px] bg-white"></span>
                 <p class="text-sm md:text-base max-w-lg">
-                    Добро пожаловать! Мы предлагаем широкий выбор высококачественного промышленного оборудования для различных отраслей. С нами вы повысите эффективность производства, снизите затраты и обеспечите стабильную работу предприятия. Готовы к модернизации?
+                    {{ company.description_1 }}
                 </p>
             </div>
 
             <!-- CTA Button -->
             <div class="mt-10 font-tektur">
-                <a href="#" class="inline-block bg-red-600 hover:bg-red-700 text-white font-bold py-6 px-20 rounded-full text-2xl transition-colors duration-300">
+                <a href="#contactForm" class="inline-block bg-red-600 hover:bg-red-700 text-white font-bold py-6 px-20 rounded-full text-2xl transition-colors duration-300">
                     ОСТАВИТЬ ЗАЯВКУ
                 </a>
             </div>
@@ -215,33 +211,33 @@
                 <div class="flex flex-col justify-center gap-4 col-span-1">
                     <h2 class="text-7xl uppercase font-tektur font-semibold">{% trans 'немного о нас' %}</h2>
                     <p class="font-light">
-                        {% blocktrans %}
-                            Наша компания является надежным поставщиком промышленного оборудования для различных отраслей. Мы предлагаем широкий ассортимент высококачественного оборудования от ведущих мировых производителей, помогая нашим клиентам модернизировать производство, повышать эффективность и достигать новых высот в бизнесе.
-                        {% endblocktrans %}
+                        {{ company.description_2 }}
                     </p>
-                    <div class="flex flex-row items-center gap-4 bg-[#f1f1f1] p-4 rounded-xl">
-                        <img class="h-12" src="{% static 'images/about/icon-1.webp' %}" alt="">
-                        <div class="flex flex-col gap-2">
-                            <h3 class="font-tektur font-semibold text-3xl">{% trans 'Обучение персонала' %}</h3>
-                            <p class="font-light">
-                                {% trans 'Наши специалисты научат ваших сотрудников правильно эксплуатировать и обслуживать оборудование, что позволит избежать ошибок и продлить срок его службы.' %}
-                            </p>
+                    {% if company.is_employee_study %}
+                        <div class="flex flex-row items-center gap-4 bg-[#f1f1f1] p-4 rounded-xl">
+                            <img class="h-12" src="{% static 'images/about/icon-1.webp' %}" alt="">
+                            <div class="flex flex-col gap-2">
+                                <h3 class="font-tektur font-semibold text-3xl">{% trans 'Обучение персонала' %}</h3>
+                                <p class="font-light">
+                                    {{ company.employee_study_description }}
+                                </p>
+                            </div>
                         </div>
-                    </div>
+                    {% endif %}
                     <p class="font-light">
-                        {% trans 'Мы стремимся предоставлять не только качественное оборудование, но и комплексный сервис, включая доставку, монтаж, пусконаладку и обучение персонала. Мы ценим доверие наших клиентов и делаем все возможное, чтобы превзойти их ожидания. Выбирая нас, вы инвестируете в надежность, качество и успех вашего бизнеса.' %}
+                        {{ company.description_3 }}
                     </p>
                     <div class="flex flex-row items-center gap-10">
                         <a href="" class="shadow-lg max-w-max block rounded-xl bg-red-500 text-white font-semibold text-3xl text-center py-4 px-8 hover:scale-95 transition duration-500">{% trans 'Подробнее' %}</a>
                         <div class="flex flex-row items-center gap-2">
-                            <a href="tel:+998996937308" class="w-16 h-16 rounded-full border-2 border-red-500 text-red-500 bg-white flex items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
+                            <a href="tel:{{ company.phone_number }}" class="w-16 h-16 rounded-full border-2 border-red-500 text-red-500 bg-white flex items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
                                 <span class="material-icons !text-3xl">
                                     call
                                 </span>
                             </a>
                             <div class="flex flex-col">
                                 <p class="text-xl text-gray-600">Телефон:</p>
-                                <a href="tel:+998996937308" class="font-semibold text-3xl font-tektur">+998 (99) 693-73-08</a>
+                                <a href="tel:+998996937308" class="font-semibold text-3xl font-tektur">{{ company.formatted_phone_number }}</a>
                             </div>
                         </div>
                     </div>
@@ -262,18 +258,12 @@
             </div>
             <div id="certificates-wrapper" class="overflow-hidden w-full relative">
                 <div id="certificates-scroll-track" class="flex gap-5 transition-all duration-500 ease-in-out">
-                    <img class="h-120" src="{% static 'images/certificates/1.webp' %}" alt="">
-                    <img class="h-120" src="{% static 'images/certificates/2.webp' %}" alt="">
-                    <img class="h-120" src="{% static 'images/certificates/3.webp' %}" alt="">
-                    <img class="h-120" src="{% static 'images/certificates/4.webp' %}" alt="">
-                    <img class="h-120" src="{% static 'images/certificates/5.webp' %}" alt="">
-                    <img class="h-120" src="{% static 'images/certificates/6.webp' %}" alt="">
-                    <img class="h-120" src="{% static 'images/certificates/1.webp' %}" alt="">
-                    <img class="h-120" src="{% static 'images/certificates/2.webp' %}" alt="">
-                    <img class="h-120" src="{% static 'images/certificates/3.webp' %}" alt="">
-                    <img class="h-120" src="{% static 'images/certificates/4.webp' %}" alt="">
-                    <img class="h-120" src="{% static 'images/certificates/5.webp' %}" alt="">
-                    <img class="h-120" src="{% static 'images/certificates/6.webp' %}" alt="">
+                    {% for certificate in company.certificates.all %}
+                        <img class="h-100" src="{{ certificate.image.url }}" alt="{{ company.name }} certificate">
+                    {% endfor %}
+                    {% for certificate in company.certificate_set.all %}
+                        <img class="h-100" src="{{ certificate.image.url }}" alt="{{ company.name }} certificate">
+                    {% endfor %}
                 </div>
             </div>
         </div>
@@ -317,20 +307,20 @@
                 </div>
             </div>
             <div class="w-full">
-                <form action="" method="post" class="w-full rounded-2xl bg-white p-10 flex flex-col gap-8">
+                <form id="contactForm" action="" method="post" class="w-full rounded-2xl bg-white p-10 flex flex-col gap-8">
                     {% csrf_token %}
                     <h2 class="font-tektur font-semibold text-4xl">
                         {% trans 'Остались вопросы ? Свяжитесь с Нами !' %}
                     </h2>
                     <div class="flex flex-row items-center gap-2">
-                        <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Ваше имя:' %}" />
-                        <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans '+998 99 693 73 08' %}" />
+                        <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Ваше имя' %}" />
+                        <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Ваш номер телефона' %}" />
                     </div>
-                    <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Email: ' %}" />
+                    <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Ваша электронаая почта адрес: example@example.com' %}" />
                     <div class="flex flex-row items-center gap-4 px-5">
                         <input type="checkbox" id="agree-term">
                         <label for="agree-term" class="font-light">
-                            Я согласен(а) с обработкой персональных данных
+                            {% trans 'Я согласен(а) с обработкой персональных данных' %}
                         </label>
                     </div>
 
@@ -345,19 +335,19 @@
                             </a>
                             <div class="flex flex-col">
                                 <p class="text-xl text-gray-600">{% trans 'Телефон' %}:</p>
-                                <a href="tel:+998996937308" class="font-semibold text-xl font-tektur">+998 (99) 693-73-08</a>
+                                <a href="tel:{{ company.phone_number }}" class="font-semibold text-xl font-tektur">{{ company.formatted_phone_number }}</a>
                             </div>
                         </div>
                         <span class="h-[60px] w-[1px] bg-slate-500 block"></span>
                         <div class="flex flex-row items-center gap-2">
-                            <a href="mailto:thedevu101@gmail.com" class="w-12 h-12 rounded-full border-2 border-red-500 text-red-500 bg-white flex items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
+                            <a href="mailto:{{ company.email }}" class="w-12 h-12 rounded-full border-2 border-red-500 text-red-500 bg-white flex items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
                                 <span class="material-icons !text-2xl">
                                     mail
                                 </span>
                             </a>
                             <div class="flex flex-col">
                                 <p class="text-xl text-gray-600">{% trans 'Наша почта' %}:</p>
-                                <a href="mailto:thedevu101@gmail.com" class="font-semibold text-xl font-tektur">thedevu101@gmail.com</a>
+                                <a href="mailto:{{ company.email }}" class="font-semibold text-xl font-tektur">{{ company.email }}</a>
                             </div>
                         </div>
                     </div>

@@ -42,3 +42,9 @@ class CustomCompanyCreateForm(forms.ModelForm):
                 field.widget.attrs.update({'class': default_checkbox_class})
             else:
                 field.widget.attrs.update({'class': default_input_class})
+
+
+class CompanyForm(forms.ModelForm):
+    class Meta:
+        model = Company
+        exclude = ['owner']

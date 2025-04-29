@@ -3,15 +3,15 @@
         <div class="col-span-1 flex flex-row items-center justify-start space-x-4 mb-2 md:mb-0">
             <span>Соц. сети:</span>
             <div class="flex flex-row items-center gap-3">
-                <a href="#" class="text-gray-400 hover:text-blue-500 text-2xl">
+                <a href="{{ company.telegram }}" class="text-gray-400 hover:text-blue-500 text-2xl">
                     <i class="fa-solid fa-paper-plane"></i>
                 </a>
                 <span class="w-1 h-1 rounded-full bg-black opacity-50"></span>
-                <a href="#" class="text-gray-400 hover:text-blue-600 text-2xl">
-                    <i class="fab fa-vk"></i>
+                <a href="{{ company.instagram }}" class="text-gray-400 hover:text-red-600 text-2xl">
+                    <i class="fab fa-instagram"></i>
                 </a>
                 <span class="w-1 h-1 rounded-full bg-black opacity-50"></span>
-                <a href="#" class="text-gray-400 hover:text-green-700 text-2xl">
+                <a href="{{ company.whatsapp }}" class="text-gray-400 hover:text-green-700 text-2xl">
                     <i class="fab fa-whatsapp"></i>
                 </a>
             </div>
@@ -19,12 +19,12 @@
         
         <div class="col-span-2 flex flex-row items-center justify-center mb-2 md:mb-0 gap-2">
             <i class="far fa-clock text-orange-500 text-2xl"></i>
-            <span>Пн - Пт, 08:00 - 20:00</span>
+            <span>{{ company.work_days }}, {{ company.work_start_time|time:"H:i" }} - {{ company.work_end_time|time:"H:i" }}</span>
         </div>
         
         <div class="col-span-1 flex flex-row items-center justify-end gap-2">
             <i class="fas fa-map-marker-alt text-red-500 text-2xl"></i>
-            <span>г. Ташкент, ул. Бухара, дом 1, корп 4, офис 2</span>
+            <span>{{ company.address }}</span>
         </div>
     </div>
 </div>
