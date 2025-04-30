@@ -228,7 +228,7 @@
                         {{ company.description_3 }}
                     </p>
                     <div class="flex flex-row items-center gap-10">
-                        <a href="" class="shadow-lg max-w-max block rounded-xl bg-red-500 text-white font-semibold text-3xl text-center py-4 px-8 hover:scale-95 transition duration-500">{% trans 'Подробнее' %}</a>
+                        <a href="{% url 'requisites' %}" class="shadow-lg max-w-max block rounded-xl bg-red-500 text-white font-semibold text-3xl text-center py-4 px-8 hover:scale-95 transition duration-500">{% trans 'Подробнее' %}</a>
                         <div class="flex flex-row items-center gap-2">
                             <a href="tel:{{ company.phone_number }}" class="w-16 h-16 rounded-full border-2 border-red-500 text-red-500 bg-white flex items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
                                 <span class="material-icons !text-3xl">
@@ -259,10 +259,10 @@
             <div id="certificates-wrapper" class="overflow-hidden w-full relative">
                 <div id="certificates-scroll-track" class="flex gap-5 transition-all duration-500 ease-in-out">
                     {% for certificate in company.certificates.all %}
-                        <img class="h-100" src="{{ certificate.image.url }}" alt="{{ company.name }} certificate">
+                        <img class="h-100 w-80" src="{{ certificate.image.url }}" alt="{{ company.name }} certificate">
                     {% endfor %}
                     {% for certificate in company.certificate_set.all %}
-                        <img class="h-100" src="{{ certificate.image.url }}" alt="{{ company.name }} certificate">
+                        <img class="h-100 w-80" src="{{ certificate.image.url }}" alt="{{ company.name }} certificate">
                     {% endfor %}
                 </div>
             </div>
@@ -277,33 +277,17 @@
                     {% trans 'Остались вопросы ? Здесь вы найдете ответы на самые частые вопросы наших клиентов. Если вы не нашли нужную информацию, свяжитесь с нами, и мы с удовольствием вам поможем!' %}
                 </p>
                 <div class="flex flex-col gap-4" id="faq-wrapper">
-                    <div id="faq-item" class="flex flex-row items-center justify-between group rounded-full py-4 px-6 bg-white relative">
-                        <h2 class="font-semibold text-3xl group-hover:cursor-pointer">{% trans 'Как выбрать подходящее промышленное оборудование ?' %}</h2>
+                    {% for faq in company.faq_set.all %}
+                        <div id="faq-item" class="flex flex-row items-center justify-between group rounded-full py-4 px-6 bg-white relative">
+                        <h2 class="font-semibold text-3xl group-hover:cursor-pointer">{{ faq.question }}</h2>
                         <div class="rounded-full flex items-center transition p-3 border border-slate-400 text-black group-hover:cursor-pointer group-hover:bg-red-500 group-hover:text-white group-hover:border-red-500">
                             <span class="material-icons">keyboard_arrow_down</span>
                         </div>
                         <div class="transition-all duration-500 ease-in-out w-full opacity-0 invisible absolute bottom-[-115%] left-0 bg-white rounded-3xl py-4 px-6">
-                            Да, мы осуществляем доставку оборудования по всей стране. Сроки и стоимость доставки зависят от региона и габаритов груза. Мы работаем с надежными транспортными компаниями и гарантируем своевременную доставку.
+                            {{ faq.answer }}
                         </div>
                     </div>
-                    <div id="faq-item" class="flex flex-row items-center justify-between group rounded-full py-4 px-6 bg-white relative">
-                        <h2 class="font-semibold text-3xl group-hover:cursor-pointer">{% trans 'Как выбрать подходящее промышленное оборудование ?' %}</h2>
-                        <div class="rounded-full flex items-center transition p-3 border border-slate-400 text-black group-hover:cursor-pointer group-hover:bg-red-500 group-hover:text-white group-hover:border-red-500">
-                            <span class="material-icons">keyboard_arrow_down</span>
-                        </div>
-                        <div class="transition-all duration-500 ease-in-out w-full opacity-0 invisible absolute bottom-[-115%] left-0 bg-white rounded-3xl py-4 px-6">
-                            Да, мы осуществляем доставку оборудования по всей стране. Сроки и стоимость доставки зависят от региона и габаритов груза. Мы работаем с надежными транспортными компаниями и гарантируем своевременную доставку.
-                        </div>
-                    </div>
-                    <div id="faq-item" class="flex flex-row items-center justify-between group rounded-full py-4 px-6 bg-white relative">
-                        <h2 class="font-semibold text-3xl group-hover:cursor-pointer">{% trans 'Как выбрать подходящее промышленное оборудование ?' %}</h2>
-                        <div class="rounded-full flex items-center transition p-3 border border-slate-400 text-black group-hover:cursor-pointer group-hover:bg-red-500 group-hover:text-white group-hover:border-red-500">
-                            <span class="material-icons">keyboard_arrow_down</span>
-                        </div>
-                        <div class="transition-all duration-500 ease-in-out w-full opacity-0 invisible absolute bottom-[-115%] left-0 bg-white rounded-3xl py-4 px-6">
-                            Да, мы осуществляем доставку оборудования по всей стране. Сроки и стоимость доставки зависят от региона и габаритов груза. Мы работаем с надежными транспортными компаниями и гарантируем своевременную доставку.
-                        </div>
-                    </div>
+                    {% endfor %}
                 </div>
             </div>
             <div class="w-full">
@@ -362,26 +346,20 @@
                 <h2 class="font-tektur text-7xl font-semibold uppercase">{% trans 'отзывы' %}</h2>
                 <div id="testimonial-wrapper" class="overflow-hidden w-full relative">
                     <div id="testimonial-track" class="flex gap-5 transition-all duration-500 ease-in-out">
-                        <div class="rounded-3xl p-4 flex flex-col gap-4 bg-white w-1/2 relative shrink-0">
-                            <p class="font-light">
-                                Мы полностью довольны сотрудничеством! Быстро обработали заказ, доставили все в срок и помогли с установкой. Оборудование работает отлично, полностью соответствует нашим требованиям. Отдельное спасибо менеджерам за профессионализм и оперативность. Планируем и дальше обращаться к вам.
-                            </p>
-                            <div class="py-2 px-4 rounded-full bg-gray-100 flex flex-row items-center gap-4 max-w-max">
-                                <span class="w-8 h-[2px] bg-orange-500"></span>
-                                <span class="font-semibold text-xl">Максим Матвеев</span>
-                            </div>
-                            <img class="absolute bottom-4 right-4 opacity-10 w-30" src="{% static 'images/reviews/quote.webp' %}" alt="">
-                        </div>
-                        <div class="rounded-3xl p-4 flex flex-col gap-4 bg-white w-1/2 relative shrink-0">
-                            <p class="font-light">
-                                Мы полностью довольны сотрудничеством! Быстро обработали заказ, доставили все в срок и помогли с установкой. Оборудование работает отлично, полностью соответствует нашим требованиям. Отдельное спасибо менеджерам за профессионализм и оперативность. Планируем и дальше обращаться к вам.
-                            </p>
-                            <div class="py-2 px-4 rounded-full bg-gray-100 flex flex-row items-center gap-4 max-w-max">
-                                <span class="w-8 h-[2px] bg-orange-500"></span>
-                                <span class="font-semibold text-xl">Максим Матвеев</span>
-                            </div>
-                            <img class="absolute bottom-4 right-4 opacity-10 w-30" src="{% static 'images/reviews/quote.webp' %}" alt="">
-                        </div>
+                        {% for feedback in company.companyfeedback_set.all %}
+                            {% if feedback.is_checked %}
+                                <div class="rounded-3xl p-4 flex flex-col gap-4 bg-white w-1/2 relative shrink-0">
+                                    <p class="font-light">
+                                        {{ feedback.text|truncatechars:"200" }}
+                                    </p>
+                                    <div class="py-2 px-4 rounded-full bg-gray-100 flex flex-row items-center gap-4 max-w-max">
+                                        <span class="w-8 h-[2px] bg-orange-500"></span>
+                                        <span class="font-semibold text-xl">{{ feedback.fullname }}</span>
+                                    </div>
+                                    <img class="absolute bottom-4 right-4 opacity-10 w-30" src="{% static 'images/reviews/quote.webp' %}" alt="">
+                                </div>
+                            {% endif %}
+                        {% endfor %}
                     </div>
                 </div>
             </div>

@@ -10,8 +10,9 @@ urlpatterns = [
     path('contacts/', views.contacts, name='contacts'),
     path('faq/', views.faq, name='faq'),
     path('gallery/', views.gallery, name='gallery'),
+    path('categories/', views.categories, name='categories'),
     path('products/', views.products, name='products'),
-    path('prices/', views.prices, name='prices'),
+    path('product/<slug:slug>/', views.product, name='product'),
     path('dealers/', views.dealers, name='dealers'),
     path('dealer-cabinet/', views.dealer_cabinet, name='dealer_cabinet'),
 ]

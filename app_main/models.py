@@ -1,8 +1,26 @@
+import uuid
+import re
+
 from django.contrib.auth import get_user_model
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 User = get_user_model()
+
+
+def get_product_upload_path(instance, filename):
+    """
+    Generates unique product image name for uploaded product image
+
+    Args:
+        :param instance: the model itself
+        :param filename: uploading image
+    """
+
+    ext = filename.split('.')[-1]
+    filename = f"{uuid.uuid4().hex}.{ext}"  # e.g., 439ab34c8f.jpg
+    company = re.sub(r'[^\w-]', '_', instance.product.company.name)
+    return f"{company}/products/{filename}"
 
 
 class Company(models.Model):
@@ -38,9 +56,10 @@ class Company(models.Model):
 
     logo = models.ImageField(upload_to='companies/', verbose_name=_('Логотип'), help_text=_('Логотип компании'))
 
-    established_date = models.DateField(verbose_name=_('Дата основания'), help_text=_('Дата основания компании, например: 2019-11-04'))
+    established_date = models.DateField(verbose_name=_('Дата основания'),
+                                        help_text=_('Дата основания компании, например: 2019-11-04'))
 
-    inn = models.IntegerField(verbose_name=_('ИНН'), help_text=_('ИНН компании, например: 123456789098'))
+    inn = models.CharField(max_length=20, verbose_name=_('ИНН'), help_text=_('ИНН компании'))
 
     address = models.CharField(
         max_length=255,
@@ -171,3 +190,310 @@ class Certificate(models.Model):
 
     def __str__(self):
         return f"Сертификат компании {self.company.name}"
+
+
+class FAQ(models.Model):
+    company = models.ForeignKey(
+        to=Company,
+        verbose_name=_('Компания'),
+        help_text=_('Укажите, к какой компании относится данный вопрос'),
+        on_delete=models.CASCADE,
+    )
+    question = models.CharField(
+        max_length=250,
+        verbose_name=_('Заголовок вопроса'),
+        help_text=_('Краткий зашоловок вопросы, не более 250 символов'),
+    )
+    answer = models.TextField(
+        verbose_name=_('Ответ'),
+        help_text=_('Ответ на вопрос, ограничений на длину - нет'),
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.question} - {self.answer[:50]} {'...' if len(self.answer) > 50 else ''}"
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = 'Часто задаваемый вопрос'
+        verbose_name_plural = 'Часто задаваемые вопросы'
+
+
+class DeliveryType(models.Model):
+    name = models.CharField(
+        max_length=200,
+        verbose_name=_('Доставщик'),
+        help_text=_('Укажите тип доставки, или кто доставит'),
+    )
+    delivery_period_min = models.IntegerField(
+        default=3,
+        verbose_name=_('Срок минимальной доставки'),
+        help_text=_('Укажите срок минимальной доставки (дни), например: 3'),
+    )
+    delivery_period_max = models.IntegerField(
+        default=5,
+        verbose_name=_('Срок максимальной доставки'),
+        help_text=_('Укажите срок максимальной доставки (дни), например: 5'),
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = 'Тип доставки'
+        verbose_name_plural = 'Типы доставок'
+
+
+class Category(models.Model):
+    name = models.CharField(
+        max_length=100,
+        verbose_name=_('Название категории'),
+        help_text=_('Полное название категории для продукта/товара, не более 100 символов'),
+    )
+    image = models.ImageField(
+        upload_to='categories',
+        default='images/product-default.png',
+        verbose_name=_('Фото'),
+        help_text=_('Фотография для категории'),
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.name}"
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = 'Категория'
+        verbose_name_plural = 'Категории'
+
+
+class Product(models.Model):
+    class CurrencyChoices(models.TextChoices):
+        USD = "usd", "USD ($)"
+        UZS = "uzs", "UZS (so'm)"
+
+    company = models.ForeignKey(
+        to=Company,
+        verbose_name=_('Компания'),
+        help_text=_('Укажите, к какой компании относится данный продукт/товар'),
+        on_delete=models.CASCADE,
+    )
+    category = models.ForeignKey(
+        to=Category,
+        verbose_name=_('Категория'),
+        help_text=_('Укажите, к какой категории относится данный продукт/товар'),
+        on_delete=models.CASCADE,
+    )
+    name = models.CharField(
+        max_length=250,
+        verbose_name=_('Наименование продукта/товара'),
+        help_text=_('Полное наименование продукта/товара, не более 250 символов'),
+    )
+    description = models.TextField(
+        verbose_name=_('Описание продукта/товара'),
+        help_text=_('Описание продукта/товара, ограничений на длину - нет'),
+    )
+    in_stock = models.IntegerField(
+        verbose_name=_('В наличии'),
+        help_text=_('Укажите, сколько имеется этого товара в наличии')
+    )
+    is_discounted = models.BooleanField(
+        default=False,
+        verbose_name=_('На скидке/акции'),
+        help_text=_('Укажите, находится ли товар на скидке/акции, тогда будет показваться скидочная цена и '
+                    'основная цена будет зачёркнута')
+    )
+    price = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        verbose_name=_('Цена продукта/товара'),
+        help_text=_('Цена продукта/товара, не более 12 цифр, например: 999999999999.00'),
+    )
+    discount_price = models.DecimalField(
+        blank=True, null=True,
+        max_digits=12,
+        decimal_places=2,
+        verbose_name=_('Скидочная цена продукта/товара'),
+        help_text=_('Скидочная цена продукта/товара, не более 12 цифр, например: 999999999999.00'),
+    )
+    currency = models.CharField(
+        max_length=3,
+        choices=CurrencyChoices,
+        default=CurrencyChoices.USD,
+        verbose_name=_('Валюта'),
+        help_text=_('Валюта, на котором продается товар'),
+    )
+    has_installment = models.BooleanField(
+        default=False,
+        verbose_name=_('Имеется ли рассрочка для этого продукта/товара'),
+        help_text=_('Имеется ли рассрочка для этого продукт/товар')
+    )
+    installement_price = models.DecimalField(
+        blank=True, null=True,
+        max_digits=12,
+        decimal_places=2,
+        verbose_name=_('Цена рассрочки для продукта/товара за месяц'),
+        help_text=_(
+            'Цена рассрочки для продукта/товара, не более 12 цифр, только сумма, покажется как: 1 200 000 / мес'),
+    )
+    max_installment_period = models.IntegerField(
+        blank=True, null=True,
+        verbose_name=_('Период рассрочки для продукта/товара'),
+        help_text=_('Период рассрочки для продукта/товара, на какой период товар отдатся в рассрочку, например 12, '
+                    'покажется как 12 месяц'),
+    )
+    has_delivery = models.BooleanField(
+        default=False,
+        verbose_name=_('Имеется ли доставка для этого продукта/товара'),
+        help_text=_('Укажите, можно ли доставить этот продукт/товар до двери/махали')
+    )
+    delivery_type = models.ForeignKey(
+        to=DeliveryType,
+        null=True, blank=True,
+        on_delete=models.CASCADE,
+        verbose_name=_('Тип доставки'),
+        help_text=_('Укажите способ достакви')
+    )
+    delivery_free_range = models.IntegerField(
+        blank=True, null=True,
+        verbose_name=_('Расстояние до бесплатной доставки'),
+        help_text=_('Укажите расстояние до бесплатной доставки для этого товара')
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.company.name} - {self.name}"
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = 'Продукт/товар'
+        verbose_name_plural = 'Продукты/товары'
+
+
+class ProductProperty(models.Model):
+    product = models.ForeignKey(
+        to=Product,
+        on_delete=models.CASCADE,
+        verbose_name=_('Продукт/товар'),
+        help_text=_('Укажите, к какому продукту/товару отноится даноое свойство'),
+    )
+    key = models.CharField(
+        max_length=100,
+        verbose_name=_('Характеристка'),
+        help_text=_('Наименование характеристики, паример "Вес"'),
+    )
+    value = models.CharField(
+        max_length=250,
+        verbose_name=_('Значение'),
+        help_text=_('Значение характеристики, паример "50кг"'),
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.product.name} - {self.key} - {self.value}"
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = 'Свойство продукта/товара'
+        verbose_name_plural = 'Свойство продукта/товара'
+        constraints = [
+            models.UniqueConstraint(fields=['product', 'key'], name='unique_product_property')
+        ]
+
+
+class ProductPhoto(models.Model):
+    product = models.ForeignKey(
+        to=Product,
+        verbose_name=_('Продукт'),
+        help_text=_('Укажите, к какому продукту относится данное фото'),
+        on_delete=models.CASCADE,
+    )
+    image = models.ImageField(
+        upload_to=get_product_upload_path,
+        default='product-default.png',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.product.company.name}"
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = 'Фото продукта/товара'
+        verbose_name_plural = 'Фото продукта/товара'
+
+
+class ProductFeedback(models.Model):
+    product = models.ForeignKey(
+        to=Product,
+        verbose_name=_('Продукт'),
+        help_text=_('Укажите, к какому продукту относится данный отзыв'),
+        on_delete=models.CASCADE,
+    )
+    fullname = models.CharField(
+        max_length=250,
+        verbose_name=_('ФИО'),
+        help_text=_('Полное имя человека, оставивший отзыв, не более 250 символов'),
+    )
+    text = models.TextField(
+        verbose_name=_('Текст отзыва'),
+        help_text=_('Текст отзыва, ограничений на длину - нет'),
+    )
+    is_checked = models.BooleanField(
+        default=False,
+        verbose_name=_('Видимость'),
+        help_text=_('Укажите статус публикации, после публикации оно станет видным для всех, если хотите '
+                    'убрать отзыв - вместо того, что бы удалить отзыв, просто отключите эту галочку')
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.fullname} - {self.created_at}"
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = 'Отзыв для продукта'
+        verbose_name_plural = 'Отзывы для продукта'
+
+
+class CompanyFeedback(models.Model):
+    company = models.ForeignKey(
+        to=Company,
+        verbose_name=_('Компания'),
+        help_text=_('Укажите, к какой компании относится данный отзыв'),
+        on_delete=models.CASCADE,
+    )
+    fullname = models.CharField(
+        max_length=250,
+        verbose_name=_('ФИО'),
+        help_text=_('Полное имя человека, оставивший отзыв, не более 250 символов'),
+    )
+    text = models.TextField(
+        verbose_name=_('Текст отзыва'),
+        help_text=_('Текст отзыва, ограничений на длину - нет'),
+    )
+    is_checked = models.BooleanField(
+        default=False,
+        verbose_name=_('Видимость'),
+        help_text=_('Укажите статус публикации, после публикации оно станет видным для всех, если хотите '
+                    'убрать отзыв - вместо того, что бы удалить отзыв, просто отключите эту галочку')
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.fullname} - {self.created_at}"
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = 'Отзыв для компании'
+        verbose_name_plural = 'Отзывы для компании'

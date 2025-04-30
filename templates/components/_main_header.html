@@ -41,11 +41,10 @@
                         </div>
                     </div>
                 </div>
-                <a href="/contacts/" class="font-medium hover:text-red-500">Контакты</a>
-                <a href="/faq/" class="font-medium hover:text-red-500">Вопросы и ответы</a>
-                <a href="/gallery/" class="font-medium hover:text-red-500">Галерея</a>
-                <a href="/products/" class="font-medium hover:text-red-500">Продукция</a>
-                <a href="/prices/" class="font-medium hover:text-red-500">Цены</a>
+                <a href="{% url 'contacts' %}" class="font-medium hover:text-red-500">Контакты</a>
+                <a href="{% url 'faq' %}" class="font-medium hover:text-red-500">Вопросы и ответы</a>
+                <a href="{% url 'gallery' %}" class="font-medium hover:text-red-500">Галерея</a>
+                <a href="{% url 'categories' %}" class="font-medium hover:text-red-500">Продукция</a>
                  <a href="{% url 'dealers' %}" class="font-medium hover:text-red-500">Дилеры</a>
             </nav>
 

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block content %}
+<section class="py-30 bg-[#f1f1f1]">
+        <div class="container mx-auto flex flex-col gap-10">
+            <div class="flex flex-row items-center gap-2">
+                <a href="{% url 'index' %}" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+                <span class="font-semibold">/</span>
+                <a href="#!" class="text-lg font-semibold text-gray-800">{% trans 'Все категории' %}</a>
+            </div>
+            <h2 class="font-tektur font-semibold text-7xl">{% trans 'Продукция' %}</h2>
+            <div class="grid grid-cols-6 gap-5">
+                {% for category in categories %}
+                    <div class="flex flex-col gap-2 border border-gray-300 rounded-2xl overflow-hidden h-80 active:scale-100 hover:cursor-pointer hover:scale-105 transition">
+                        <img class="h-2/3" src="{{ category.image.url }}" alt="{{ category.name }}">
+                        <h2 class="h-1/3 text-center font-tektur font-semibold text-lg py-2 px-4">{{ category.name }}</h2>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% include 'components/_footer.html' %}
+{% endblock content %}

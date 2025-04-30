@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 
+from app_main.models import Category
+
 
 def index(request):
     return render(request, 'app_main/index.html')
@@ -39,12 +41,19 @@ def gallery(request):
     return render(request, 'app_main/gallery.html')
 
 
+def categories(request):
+    context = {
+        "categories": Category.objects.all()
+    }
+    return render(request, 'app_main/categories.html', context)
+
+
 def products(request):
     return render(request, 'app_main/products.html')
 
 
-def prices(request):
-    return render(request, 'app_main/prices.html')
+def product(request, slug):
+    return render(request, 'app_main/product.html')
 
 
 def dealers(request):
