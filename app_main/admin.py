@@ -80,6 +80,9 @@ class ServicePhotoInline(admin.TabularInline):
 @admin.register(Category)
 class CategoryAdmin(ModelAdmin):
     list_display = ('name', 'created_at')  # simplified
+    prepopulated_fields = {
+        'slug': ('name',)
+    }
     search_fields = ('name',)
     ordering = ('-created_at',)
     list_filter = ('created_at', 'updated_at')
@@ -89,6 +92,9 @@ class CategoryAdmin(ModelAdmin):
 class ProductAdmin(ModelAdmin):
     inlines = [ProductPropertyInline, ProductPhotoInline]
     autocomplete_fields = ('company', 'category')
+    prepopulated_fields = {
+        'slug': ('name',)
+    }
     list_display = ('name', 'get_image', 'created_at')  # simplified
     search_fields = ('name',)
     ordering = ('-created_at',)

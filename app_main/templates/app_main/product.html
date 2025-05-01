@@ -7,9 +7,13 @@
             <div class="flex flex-row items-center gap-2">
                 <a href="{% url 'index' %}" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
                 <span class="font-semibold">/</span>
-                <a href="#!" class="text-lg font-semibold text-gray-800">{% trans 'Цены' %}</a>
+                <a href="{% url 'categories' %}" class="text-lg font-semibold text-orange-500">{% trans 'Все категории' %}</a>
+                <span class="font-semibold">/</span>
+                <a href="{% url 'category_products' product.category.id  %}" class="text-lg font-semibold text-orange-500">{{ product.category.name }}</a>
+                <span class="font-semibold">/</span>
+                <a href="#!" class="text-lg font-semibold text-gray-800">{{ product.name|truncatechars:25 }}</a>
             </div>
-            <h2 class="font-tektur font-semibold text-7xl">{% trans 'Продукт' %}</h2>
+            <h2 class="font-tektur font-semibold text-7xl">{{ product.name }}</h2>
             <div class="grid grid-cols-4 gap-32">
                 Здесь будет информация о продукте
             </div>

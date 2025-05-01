@@ -260,6 +260,11 @@ class Category(models.Model):
         verbose_name=_('Название категории'),
         help_text=_('Полное название категории для продукта/товара, не более 100 символов'),
     )
+    slug = models.SlugField(
+        null=True,
+        verbose_name=_('Название категории (для WEB адреса)'),
+        help_text=_('Можете его не трогать, оно формируется автоматически')
+    )
     image = models.ImageField(
         upload_to='categories',
         default='images/product-default.png',
@@ -295,6 +300,11 @@ class Product(models.Model):
         max_length=250,
         verbose_name=_('Наименование продукта/товара'),
         help_text=_('Полное наименование продукта/товара, не более 250 символов'),
+    )
+    slug = models.SlugField(
+        null=True,
+        verbose_name=_('Наименование для продукта/товара (для WEB адреса)'),
+        help_text=_('Можете его не трогать, оно формируется автоматически')
     )
     description = models.TextField(
         verbose_name=_('Описание продукта/товара'),
@@ -514,7 +524,7 @@ class Service(models.Model):
         help_text=_('Полное наименование услуги, не более 250 символов'),
     )
     slug = models.SlugField(
-        verbose_name=_('Название для интернет адреса'),
+        verbose_name=_('Название для интернет адреса (для WEB адреса)'),
         help_text=_('Можете его не трогать, оно формируется автоматически')
     )
     description = models.TextField(

@@ -1,9 +1,9 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils.translation import gettext_lazy as _
 
-from app_main.models import Category, CompanyFeedback, Company
+from app_main.models import Category, CompanyFeedback, Company, Product
 
 
 def index(request):
@@ -68,12 +68,23 @@ def categories(request):
     return render(request, 'app_main/categories.html', context)
 
 
-def products(request):
-    return render(request, 'app_main/products.html')
+def category_products(request, id):
+    category = get_object_or_404(Category, id=id)
+    all_products = Product.objects.filter(category=category)
+
+    context = {
+        "products": all_products,
+        "category": category,
+    }
+    return render(request, 'app_main/category_products.html', context)
 
 
 def product(request, slug):
-    return render(request, 'app_main/product.html')
+    product_obj = get_object_or_404(Product, slug=slug)
+    context = {
+        "product": product_obj,
+    }
+    return render(request, 'app_main/product.html', context)
 
 
 def dealers(request):
