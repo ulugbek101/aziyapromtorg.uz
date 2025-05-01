@@ -1,7 +1,9 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.utils.translation import gettext_lazy as _
 
-from app_main.models import Category
+from app_main.models import Category, CompanyFeedback, Company
 
 
 def index(request):
@@ -13,6 +15,24 @@ def requisites(request):
 
 
 def reviews(request):
+    if request.method == "POST":
+        company_id = request.POST.get("company")
+        fullname = request.POST.get("fullname")
+        text = request.POST.get("text")
+        print(request.POST)
+        if company_id and fullname and text:
+            messages.success(request, _("Отзыв отправлен, благодарим вас за ваше мнение"))
+            feedback = CompanyFeedback.objects.create(
+                company=Company.objects.get(id=company_id),
+                fullname=fullname,
+                text=text
+            )
+            feedback.save()
+        else:
+            messages.error(request, _("Форма заполнена неверно"))
+
+        return redirect("reviews")
+
     return render(request, 'app_main/reviews.html')
 
 
@@ -57,7 +77,11 @@ def product(request, slug):
 
 
 def dealers(request):
-    return render(request, 'app_main/dealers.html')
+    all_dealers = Company.objects.all()
+    context = {
+        "dealers": all_dealers,
+    }
+    return render(request, 'app_main/dealers.html', context)
 
 
 @login_required(login_url='login')

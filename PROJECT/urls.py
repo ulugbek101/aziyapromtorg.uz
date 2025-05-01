@@ -3,6 +3,11 @@ from django.urls import path, include
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.conf import settings
+from django.utils.translation import gettext_lazy as _
+
+admin.site.site_header = 'Ваша админка'
+admin.site.site_title = 'Ваш админ портал'
+admin.site.index_title = _('Добро пожаловать на административный сайт компании "Allintorg"')
 
 urlpatterns = [
     path('i18n/', include('django.conf.urls.i18n')),

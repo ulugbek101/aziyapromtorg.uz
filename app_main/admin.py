@@ -1,10 +1,11 @@
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
+from django.utils.html import format_html
 from unfold.admin import ModelAdmin
 
 from .forms import CustomCompanyCreateForm
 from .models import Company, Certificate, Product, ProductFeedback, ProductPhoto, ProductProperty, FAQ, DeliveryType, \
-    CompanyFeedback, Category
+    CompanyFeedback, Category, ServicePhoto, Service
 
 
 class CertificateInline(admin.TabularInline):
@@ -67,20 +68,40 @@ class ProductPhotoInline(admin.TabularInline):
     classes = ['collapse']
 
 
+class ServicePhotoInline(admin.TabularInline):
+    model = ServicePhoto
+    extra = 1
+    fields = ('image',)
+    verbose_name = _('Фото услуги')
+    verbose_name_plural = _('Фото услуг')
+    classes = ['collapse']
+
+
 @admin.register(Category)
 class CategoryAdmin(ModelAdmin):
     list_display = ('name', 'created_at')  # simplified
     search_fields = ('name',)
     ordering = ('-created_at',)
+    list_filter = ('created_at', 'updated_at')
 
 
 @admin.register(Product)
 class ProductAdmin(ModelAdmin):
     inlines = [ProductPropertyInline, ProductPhotoInline]
     autocomplete_fields = ('company', 'category')
-    list_display = ('name', 'created_at')  # simplified
+    list_display = ('name', 'get_image', 'created_at')  # simplified
     search_fields = ('name',)
     ordering = ('-created_at',)
+    list_filter = ('created_at', 'updated_at')
+
+    def get_image(self, obj):
+        image_obj = obj.productphoto_set.first()
+        if image_obj and image_obj.image:
+            return format_html(f'<img src="{image_obj.image.url}" style="height: 40px;"/>', )
+        else:
+            return "-"
+
+    get_image.short_description = _('Изображение')
 
 
 @admin.register(ProductFeedback)
@@ -89,6 +110,7 @@ class ProductFeedbackAdmin(ModelAdmin):
     list_display = ('product', 'created_at')
     search_fields = ('product__name',)
     ordering = ('-created_at',)
+    list_filter = ('created_at', 'updated_at')
 
 
 @admin.register(ProductPhoto)
@@ -96,6 +118,7 @@ class ProductPhotoAdmin(ModelAdmin):
     list_display = ('product', 'created_at')
     search_fields = ('product__name',)
     ordering = ('-created_at',)
+    list_filter = ('created_at', 'updated_at')
 
 
 @admin.register(ProductProperty)
@@ -103,6 +126,7 @@ class ProductPropertyAdmin(ModelAdmin):
     list_display = ('product', 'key', 'value')
     search_fields = ('product__name', 'key', 'value')
     ordering = ('product',)
+    list_filter = ('created_at', 'updated_at')
 
 
 @admin.register(FAQ)
@@ -110,12 +134,14 @@ class FAQAdmin(ModelAdmin):
     autocomplete_fields = ('company',)
     list_display = ('question',)
     search_fields = ('question', 'answer')
+    list_filter = ('created_at', 'updated_at')
 
 
 @admin.register(DeliveryType)
 class DeliveryTypeAdmin(ModelAdmin):
     list_display = ('name',)
     search_fields = ('name',)
+    list_filter = ('created_at', 'updated_at')
 
 
 @admin.register(CompanyFeedback)
@@ -124,3 +150,22 @@ class CompanyFeedbackAdmin(ModelAdmin):
     list_display = ('company', 'is_checked', 'created_at')
     search_fields = ('company__name',)
     ordering = ('-created_at',)
+    list_filter = ('created_at', 'updated_at')
+
+
+@admin.register(Service)
+class ServiceAdmin(ModelAdmin):
+    prepopulated_fields = {
+        'slug': ('name',)
+    }
+    autocomplete_fields = ('company',)
+    list_display = ('get_company_name', 'name', 'created_at')
+    search_fields = ('company__name', 'name', 'description')
+    ordering = ('-created_at',)
+    list_filter = ('created_at', 'updated_at')
+
+    def get_company_name(self, obj):
+        return obj.company.name
+
+    get_company_name.short_description = 'Company'
+    get_company_name.admin_order_field = 'company__name'

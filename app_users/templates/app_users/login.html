@@ -3,12 +3,17 @@
 
 <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center"
      style="background: url('{% static 'images/auth/login/main.jpg' %}'); background-repeat: repeat; background-position: center;">
-    <form action="" method="post" class="flex flex-col gap-2 w-1/4">
-        <h2 class="text-3xl text-center font-semibold">{% trans 'Вход в кабинет' %}</h2>
+    <form action="" method="post" class="flex flex-col gap-4 w-1/4">
+        <div class="flex flex-row items-center justify-between">
+            <a href="{{ request.META.HTTP_REFERER }}" class="border border-gray-700 py-1.5 text-gray-700 active:scale-95 hover:scale-105 transition hover:cursor-pointer px-2 rounded-full">
+                <span class="material-icons mt-1">keyboard_arrow_left</span>
+            </a>
+            <h2 class="text-3xl text-center font-semibold text-gray-600">{% trans 'Вход в кабинет' %}</h2>
+        </div>
         {% csrf_token %}
-        <input autofocus autocomplete="off" type="text" name="username" class="p-2 border-2 font-semibold border-gray-500 rounded-lg"
+        <input autofocus autocomplete="off" type="text" name="username" class="outline-none p-2 border-3 font-semibold border-gray-500 rounded-lg"
                placeholder="{% trans 'Имя пользователя' %}">
-        <input autocomplete="off" type="password" name="password" class="p-2 border-2 font-semibold border-gray-500 rounded-lg" placeholder="{% trans 'Пароль' %}">
+        <input autocomplete="off" type="password" name="password" class="outline-none p-2 border-3 font-semibold border-gray-500 rounded-lg" placeholder="{% trans 'Пароль' %}">
         {% if messages %}
             {% for message in messages %}
                 <p class="text-center font-semibold text-red-500">{{ message }}</p>

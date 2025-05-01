@@ -8,6 +8,11 @@ from django.utils.translation import gettext_lazy as _
 User = get_user_model()
 
 
+class CurrencyChoices(models.TextChoices):
+    USD = "usd", "USD ($)"
+    UZS = "uzs", "UZS (so'm)"
+
+
 def get_product_upload_path(instance, filename):
     """
     Generates unique product image name for uploaded product image
@@ -173,7 +178,8 @@ class Certificate(models.Model):
         'Company',
         on_delete=models.CASCADE,
         related_name='certificates',
-        verbose_name=_('Компания')
+        verbose_name=_('Компания'),
+        help_text=_('Укажите компанию, к которой относится данный сертификат'),
     )
     image = models.ImageField(
         upload_to='certificates/',
@@ -208,8 +214,8 @@ class FAQ(models.Model):
         verbose_name=_('Ответ'),
         help_text=_('Ответ на вопрос, ограничений на длину - нет'),
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))
 
     def __str__(self):
         return f"{self.question} - {self.answer[:50]} {'...' if len(self.answer) > 50 else ''}"
@@ -236,8 +242,8 @@ class DeliveryType(models.Model):
         verbose_name=_('Срок максимальной доставки'),
         help_text=_('Укажите срок максимальной доставки (дни), например: 5'),
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))
 
     def __str__(self):
         return self.name
@@ -260,8 +266,8 @@ class Category(models.Model):
         verbose_name=_('Фото'),
         help_text=_('Фотография для категории'),
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))
 
     def __str__(self):
         return f"{self.name}"
@@ -273,10 +279,6 @@ class Category(models.Model):
 
 
 class Product(models.Model):
-    class CurrencyChoices(models.TextChoices):
-        USD = "usd", "USD ($)"
-        UZS = "uzs", "UZS (so'm)"
-
     company = models.ForeignKey(
         to=Company,
         verbose_name=_('Компания'),
@@ -364,8 +366,8 @@ class Product(models.Model):
         verbose_name=_('Расстояние до бесплатной доставки'),
         help_text=_('Укажите расстояние до бесплатной доставки для этого товара')
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))
 
     def __str__(self):
         return f"{self.company.name} - {self.name}"
@@ -393,8 +395,8 @@ class ProductProperty(models.Model):
         verbose_name=_('Значение'),
         help_text=_('Значение характеристики, паример "50кг"'),
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))
 
     def __str__(self):
         return f"{self.product.name} - {self.key} - {self.value}"
@@ -419,8 +421,8 @@ class ProductPhoto(models.Model):
         upload_to=get_product_upload_path,
         default='product-default.png',
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))
 
     def __str__(self):
         return f"{self.product.company.name}"
@@ -453,8 +455,8 @@ class ProductFeedback(models.Model):
         help_text=_('Укажите статус публикации, после публикации оно станет видным для всех, если хотите '
                     'убрать отзыв - вместо того, что бы удалить отзыв, просто отключите эту галочку')
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))
 
     def __str__(self):
         return f"{self.fullname} - {self.created_at}"
@@ -487,8 +489,8 @@ class CompanyFeedback(models.Model):
         help_text=_('Укажите статус публикации, после публикации оно станет видным для всех, если хотите '
                     'убрать отзыв - вместо того, что бы удалить отзыв, просто отключите эту галочку')
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))
 
     def __str__(self):
         return f"{self.fullname} - {self.created_at}"
@@ -497,3 +499,72 @@ class CompanyFeedback(models.Model):
         ordering = ['created_at']
         verbose_name = 'Отзыв для компании'
         verbose_name_plural = 'Отзывы для компании'
+
+
+class Service(models.Model):
+    company = models.ForeignKey(
+        'Company',
+        on_delete=models.CASCADE,
+        verbose_name=_('Компания'),
+        help_text=_('Укажите, к какой компании относится данная услуга'),
+    )
+    name = models.CharField(
+        max_length=250,
+        verbose_name=_('Название услуги'),
+        help_text=_('Полное наименование услуги, не более 250 символов'),
+    )
+    slug = models.SlugField(
+        verbose_name=_('Название для интернет адреса'),
+        help_text=_('Можете его не трогать, оно формируется автоматически')
+    )
+    description = models.TextField(
+        verbose_name=_('Подробное описание услуги'),
+        help_text=_('Опишите, что вы предлагаете, ограничение на длину текста - нет'),
+    )
+    price = models.DecimalField(
+        null=True, blank=True,
+        max_digits=12,
+        decimal_places=2,
+        verbose_name=_('Цена услуги'),
+        help_text=_('Цена услуги, не более 12 цифр, например: 999999999999.00, оставьте пустой если хотите '
+                    'показать текст "Обговаривается" на странице услуги'),
+    )
+    currency = models.CharField(
+        max_length=3,
+        choices=CurrencyChoices,
+        default=CurrencyChoices.USD,
+        verbose_name=_('Валюта'),
+        help_text=_('Валюта, на котором будет оказваться услуга'),
+    )
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))
+
+    def __str__(self):
+        return f"{self.name} - {self.description}"
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = 'Услуга'
+        verbose_name_plural = 'Услуги'
+
+
+class ServicePhoto(models.Model):
+    service = models.ForeignKey(
+        to=Service,
+        verbose_name=_('Тип сервиса'),
+        help_text=_('Укажите, к какому сервису относится данное фото'),
+        on_delete=models.CASCADE,
+    )
+    image = models.ImageField(
+        upload_to=get_product_upload_path,
+    )
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))
+
+    def __str__(self):
+        return f"{self.service.name}"
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = 'Фото услуги'
+        verbose_name_plural = 'Фото услуг'

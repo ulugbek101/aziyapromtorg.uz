@@ -159,3 +159,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_REDIRECT_URL = reverse_lazy('chat_list')
 LOGOUT_REDIRECT_URL = reverse_lazy('index')
+
+UNFOLD = {
+    "SITE_TITLE": "Админ панель Allintorg",
+    "SITE_HEADER": "Allintorg",
+    "SHOW_BACK_BUTTON": True,
+}
