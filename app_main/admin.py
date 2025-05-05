@@ -1,14 +1,14 @@
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
 from django.utils.html import format_html
-from unfold.admin import ModelAdmin
+from unfold.admin import ModelAdmin, TabularInline
 
 from .forms import CustomCompanyCreateForm
 from .models import Company, Certificate, Product, ProductFeedback, ProductPhoto, ProductProperty, FAQ, DeliveryType, \
     CompanyFeedback, Category, ServicePhoto, Service
 
 
-class CertificateInline(admin.TabularInline):
+class CertificateInline(TabularInline):
     model = Certificate
     extra = 1  # Displaying 1 empty form for certificates
     fields = ('image',)  # Only image field
@@ -50,7 +50,7 @@ class CompanyAdmin(ModelAdmin):
     )
 
 
-class ProductPropertyInline(admin.TabularInline):
+class ProductPropertyInline(TabularInline):
     model = ProductProperty
     extra = 1
     fields = ('key', 'value')
@@ -59,7 +59,7 @@ class ProductPropertyInline(admin.TabularInline):
     classes = ['collapse']
 
 
-class ProductPhotoInline(admin.TabularInline):
+class ProductPhotoInline(TabularInline):
     model = ProductPhoto
     extra = 1
     fields = ('image',)
@@ -68,7 +68,7 @@ class ProductPhotoInline(admin.TabularInline):
     classes = ['collapse']
 
 
-class ServicePhotoInline(admin.TabularInline):
+class ServicePhotoInline(TabularInline):
     model = ServicePhoto
     extra = 1
     fields = ('image',)
@@ -103,7 +103,7 @@ class ProductAdmin(ModelAdmin):
     def get_image(self, obj):
         image_obj = obj.productphoto_set.first()
         if image_obj and image_obj.image:
-            return format_html(f'<img src="{image_obj.image.url}" style="height: 40px;"/>', )
+            return format_html(f'<img src="{image_obj.image.url}" style="height: 80px;"/>', )
         else:
             return "-"
 
