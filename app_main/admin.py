@@ -1,7 +1,9 @@
 from django.contrib import admin
-from django.utils.translation import gettext_lazy as _
+from django.http import HttpRequest
 from django.utils.html import format_html
+from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin, TabularInline
+from unfold.typing import FieldsetsType
 
 from .forms import CustomCompanyCreateForm
 from .models import Company, Certificate, Product, ProductFeedback, ProductPhoto, ProductProperty, FAQ, DeliveryType, \
@@ -21,33 +23,52 @@ class CertificateInline(TabularInline):
 class CompanyAdmin(ModelAdmin):
     autocomplete_fields = ['owner']
     form = CustomCompanyCreateForm
-    list_display = ('name', 'phone_number', 'work_days')
     inlines = [CertificateInline]
-    ordering = ('created_at',)
+    ordering = ('name', 'created_at',)
     list_filter = ('created_at', 'updated_at')
     list_per_page = 50
     search_fields = ('name', 'phone_number', 'email', 'short_description')
 
-    # Customize the fields in the admin form
-    fieldsets = (
-        (None, {
-            'fields': (
-                'owner', 'name', 'email', 'is_main_company', 'address', 'short_description', 'logo', 'established_date',
-                'inn', 'phone_number', 'work_days')
-        }),
-        (_('Время'), {
-            'fields': ('work_start_time', 'work_end_time'),
-        }),
-        (_('Соц. сети'), {
-            'fields': ('telegram', 'instagram', 'whatsapp'),
-        }),
-        (_('Доп. информация'), {
-            'fields': ('description_1', 'description_2', 'description_3')
-        }),
-        (_('Обучение персонала'), {
-            'fields': ('is_employee_study', 'employee_study_description')
-        }),
-    )
+    def get_list_display(self, request):
+        fields = ['name', 'owner', 'created_at', 'updated_at']
+        if not request.user.is_superuser:
+            fields.remove('owner')
+        return fields
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        if request.user.is_superuser:
+            return qs
+        return qs.filter(owner=request.user)
+
+    def get_fieldsets(self, request: HttpRequest, obj=None) -> FieldsetsType:
+        main_fields = [
+            'owner', 'name', 'email', 'is_main_company', 'address', 'short_description', 'logo',
+            'established_date',
+            'inn', 'phone_number', 'work_days']
+
+        if not request.user.is_superuser:
+            main_fields.remove('is_main_company')
+            main_fields.remove('owner')
+
+        fields = [
+            (None, {
+                'fields': main_fields,
+            }),
+            (_('Время'), {
+                'fields': ('work_start_time', 'work_end_time'),
+            }),
+            (_('Соц. сети'), {
+                'fields': ('telegram', 'instagram', 'whatsapp'),
+            }),
+            (_('Доп. информация'), {
+                'fields': ('description_1', 'description_2', 'description_3')
+            }),
+            (_('Обучение персонала'), {
+                'fields': ('is_employee_study', 'employee_study_description')
+            }),
+        ]
+        return fields
 
 
 class ProductPropertyInline(TabularInline):
@@ -76,16 +97,42 @@ class ServicePhotoInline(TabularInline):
     verbose_name_plural = _('Фото услуг')
     classes = ['collapse']
 
+    @admin.register(Category)
+    class CategoryAdmin(ModelAdmin):
+        prepopulated_fields = {'slug': ('name',)}
+        search_fields = ('name',)
+        ordering = ('created_at', 'name')
+        autocomplete_fields = ('company',)
 
-@admin.register(Category)
-class CategoryAdmin(ModelAdmin):
-    list_display = ('name', 'created_at')  # simplified
-    prepopulated_fields = {
-        'slug': ('name',)
-    }
-    search_fields = ('name',)
-    ordering = ('-created_at',)
-    list_filter = ('created_at', 'updated_at')
+        def get_list_filter(self, request):
+            fields = ['name', 'company', 'created_at', 'updated_at']
+            if not request.user.is_superuser:
+                fields.remove('company')
+            return fields
+
+        def get_list_display(self, request):
+            fields = ['name', 'company', 'created_at', 'updated_at']
+            if not request.user.is_superuser:
+                fields.remove('company')
+            return fields
+
+        def get_queryset(self, request):
+            qs = super().get_queryset(request)
+            if request.user.is_superuser:
+                return qs  # no filtering
+            return qs.filter(company=request.user.company)
+
+        def get_exclude(self, request, obj=None):
+            # Only hide 'company' field for non-superusers
+            if not request.user.is_superuser:
+                return ('company',)
+            return super().get_exclude(request, obj)
+
+        def save_model(self, request, obj, form, change):
+            if not request.user.is_superuser and not obj.pk:
+                obj.company = request.user.company
+
+            super().save_model(request, obj, form, change)
 
 
 @admin.register(Product)
@@ -95,9 +142,9 @@ class ProductAdmin(ModelAdmin):
     prepopulated_fields = {
         'slug': ('name',)
     }
-    list_display = ('name', 'get_image', 'created_at')  # simplified
+    list_display = ('name', 'get_image', 'created_at')
     search_fields = ('name',)
-    ordering = ('-created_at',)
+    ordering = ('company', 'name', 'created_at')
     list_filter = ('created_at', 'updated_at')
 
     def get_image(self, obj):
@@ -109,6 +156,43 @@ class ProductAdmin(ModelAdmin):
 
     get_image.short_description = _('Изображение')
 
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        if request.user.is_superuser:
+            return qs
+        return qs.filter(company=request.user.company)
+
+    def get_fieldsets(self, request: HttpRequest, obj=None) -> FieldsetsType:
+        main_fields = ['company', 'category', 'name', 'slug', 'description']
+
+        if not request.user.is_superuser:
+            main_fields.remove('company')
+
+        fields = [
+            (_('Основная информация о продукте'), {
+                'fields': main_fields,
+            }),
+            (_('Цена'), {
+                'fields': ('price', 'currency', 'is_discounted', 'discount_price'),
+            }),
+            (_('Рассрочка'), {
+                'fields': ('has_installment', 'installement_price', 'max_installment_period')
+            }),
+            (_('Доставка'), {
+                'fields': ('has_delivery', 'delivery_type', 'delivery_free_range')
+            }),
+            (_('Детали'), {
+                'fields': ('in_stock',),
+            }),
+        ]
+        return fields
+
+    def save_model(self, request, obj, form, change):
+        if not request.user.is_superuser and not obj.pk:
+            obj.company = request.user.company
+
+        super().save_model(request, obj, form, change)
+
 
 @admin.register(ProductFeedback)
 class ProductFeedbackAdmin(ModelAdmin):
@@ -119,20 +203,20 @@ class ProductFeedbackAdmin(ModelAdmin):
     list_filter = ('created_at', 'updated_at')
 
 
-@admin.register(ProductPhoto)
-class ProductPhotoAdmin(ModelAdmin):
-    list_display = ('product', 'created_at')
-    search_fields = ('product__name',)
-    ordering = ('-created_at',)
-    list_filter = ('created_at', 'updated_at')
+# @admin.register(ProductPhoto)
+# class ProductPhotoAdmin(ModelAdmin):
+#     list_display = ('product', 'created_at')
+#     search_fields = ('product__name',)
+#     ordering = ('-created_at',)
+#     list_filter = ('created_at', 'updated_at')
 
 
-@admin.register(ProductProperty)
-class ProductPropertyAdmin(ModelAdmin):
-    list_display = ('product', 'key', 'value')
-    search_fields = ('product__name', 'key', 'value')
-    ordering = ('product',)
-    list_filter = ('created_at', 'updated_at')
+# @admin.register(ProductProperty)
+# class ProductPropertyAdmin(ModelAdmin):
+#     list_display = ('product', 'key', 'value')
+#     search_fields = ('product__name', 'key', 'value')
+#     ordering = ('product',)
+#     list_filter = ('created_at', 'updated_at')
 
 
 @admin.register(FAQ)

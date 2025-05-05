@@ -270,6 +270,13 @@ class DeliveryType(models.Model):
 
 
 class Category(models.Model):
+    company = models.ForeignKey(
+        to=Company,
+        verbose_name=_('Компания'),
+        help_text=_('Укажите, к какой компании относится данная категория'),
+        on_delete=models.CASCADE,
+        null=True
+    )
     name = models.CharField(
         max_length=100,
         verbose_name=_('Название категории'),

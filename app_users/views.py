@@ -8,7 +8,7 @@ from django.utils.translation import gettext_lazy as _
 
 def get_redirect_url_for_user(user):
     if getattr(user, 'is_dealer', False):
-        return reverse('dealer_cabinet')
+        return reverse('admin:index')
     else:
         return reverse('chat_list')
 

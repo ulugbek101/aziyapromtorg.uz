@@ -45,7 +45,7 @@
                 </div>
                 <a href="{% url 'contacts' %}" class="font-medium hover:text-red-500 {% if 'contacts' in request.path  %} text-red-500 {% endif %}">Контакты</a>
                 <a href="{% url 'faq' %}" class="font-medium hover:text-red-500 {% if 'faq' in request.path  %} text-red-500 {% endif %}">Вопросы и ответы</a>
-                <a href="{% url 'gallery' %}" class="font-medium hover:text-red-500 {% if 'gallery' in request.path  %} text-red-500 {% endif %}">Галерея</a>
+                {# <a href="{% url 'gallery' %}" class="font-medium hover:text-red-500 {% if 'gallery' in request.path  %} text-red-500 {% endif %}">Галерея</a> #}
                 <a href="{% url 'categories' %}" class="font-medium hover:text-red-500 {% if 'categories' in request.path  %} text-red-500 {% endif %}">Продукция</a>
                  <a href="{% url 'dealers' %}" class="font-medium hover:text-red-500 {% if 'dealers' in request.path  %} text-red-500 {% endif %}">Дилеры</a>
             </nav>

@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.utils.translation import gettext_lazy as _
 
 from app_main.models import Category, CompanyFeedback, Company, Product, Service
+from .utils import get_usd_to_uzs_rate
 
 
 def index(request):
@@ -83,8 +84,16 @@ def category_products(request, id):
 
 def product(request, slug):
     product_obj = get_object_or_404(Product, slug=slug)
+
+    try:
+        exchange_rate = get_usd_to_uzs_rate()
+    except:
+        exchange_rate = None
+
     context = {
         "product": product_obj,
+        "value_uzs": round(float(exchange_rate) * float(product_obj.discount_price if product_obj.discount_price else product_obj.price)),
+        "installment_uzs": round(float(exchange_rate) * float(product_obj.installement_price)) if product_obj.installement_price else 0
     }
     return render(request, 'app_main/product.html', context)
 
