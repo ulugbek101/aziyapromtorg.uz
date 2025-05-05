@@ -161,6 +161,7 @@ class CompanyFeedbackAdmin(ModelAdmin):
 
 @admin.register(Service)
 class ServiceAdmin(ModelAdmin):
+    inlines = [ServicePhotoInline]
     prepopulated_fields = {
         'slug': ('name',)
     }

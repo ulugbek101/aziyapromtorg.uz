@@ -29,17 +29,19 @@
                     </div>
                 </div>
                 <div class="font-medium hover:cursor-pointer hover:text-red-500 flex items-center group relative">
-                    <a href="">{% trans 'Услуги' %}</a>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                    <div class="absolute w-72 top-[500%] left-1/2 text-gray-900 -translate-x-1/2 -translate-y-1/2 rounded-xl transition hidden group-hover:flex group-hover:z-50 py-1 px-2">
-                        <div class="shadow-2xl flex flex-col gap-3 bg-[#f1f1f1] mt-5 py-2 px-3 rounded-xl">
-                            <a href="{% url 'service_detail' 1 %}" class="text-center hover:text-red-800 transition">{% trans 'Установка и демонтаж оборудования' %}</a>
-                            <a href="{% url 'service_detail' 2 %}" class="text-center hover:text-red-800 transition">{% trans 'Установка и демонтаж оборудования' %}</a>
-                            <a href="{% url 'service_detail' 3 %}" class="text-center hover:text-red-800 transition">{% trans 'Покрытия из высокпрочных материалов' %}</a>
+                    <a href="{% if company.service_set.count > 0 %}{% url 'services' %}{% else %}#!{% endif %}">{% trans 'Услуги' %}</a>
+                    {% if company.service_set.count > 0 %}
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                        <div class="absolute w-72 top-[300%] left-1/2 text-gray-900 -translate-x-1/2 -translate-y-1/2 rounded-xl transition hidden group-hover:flex group-hover:z-50 py-1 px-2">
+                            <div class="shadow-2xl flex flex-col gap-3 bg-[#f1f1f1] mt-5 py-2 px-3 rounded-xl">
+                                {% for service in company.service_set.all %}
+                                    <a href="{% url 'service_detail' service.slug %}" class="text-center hover:text-red-800 transition">{{ service.name }}</a>
+                                {% endfor %}
+                            </div>
                         </div>
-                    </div>
+                    {% endif %}
                 </div>
                 <a href="{% url 'contacts' %}" class="font-medium hover:text-red-500 {% if 'contacts' in request.path  %} text-red-500 {% endif %}">Контакты</a>
                 <a href="{% url 'faq' %}" class="font-medium hover:text-red-500 {% if 'faq' in request.path  %} text-red-500 {% endif %}">Вопросы и ответы</a>

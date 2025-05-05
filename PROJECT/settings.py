@@ -25,6 +25,7 @@ AUTH_USER_MODEL = 'app_users.CustomUserModel'
 INSTALLED_APPS = [
     'daphne',
     'channels',
+    'django.contrib.humanize',
 
     'app_chat',
     'app_users',

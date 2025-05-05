@@ -28,6 +28,21 @@ def get_product_upload_path(instance, filename):
     return f"{company}/products/{filename}"
 
 
+def get_service_upload_path(instance, filename):
+    """
+    Generates unique product image name for uploaded product image
+
+    Args:
+        :param instance: the model itself
+        :param filename: uploading image
+    """
+
+    ext = filename.split('.')[-1]
+    filename = f"{uuid.uuid4().hex}.{ext}"  # e.g., 439ab34c8f.jpg
+    company = re.sub(r'[^\w-]', '_', instance.service.company.name)
+    return f"{company}/products/{filename}"
+
+
 class Company(models.Model):
     class WorkDays(models.TextChoices):
         MON_FRI = 'Пн-Пт', _('Понедельник - Пятница')
@@ -566,7 +581,7 @@ class ServicePhoto(models.Model):
         on_delete=models.CASCADE,
     )
     image = models.ImageField(
-        upload_to=get_product_upload_path,
+        upload_to=get_service_upload_path,
     )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
     updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))

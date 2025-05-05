@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils.translation import gettext_lazy as _
 
-from app_main.models import Category, CompanyFeedback, Company, Product
+from app_main.models import Category, CompanyFeedback, Company, Product, Service
 
 
 def index(request):
@@ -36,15 +36,17 @@ def reviews(request):
     return render(request, 'app_main/reviews.html')
 
 
-def service_detail(request, service_id):
-    services = {
-        1: "Установка и демонтаж оборудования",
-        2: "Импорт Хо. и Орг. техники",
-        3: "Покрытия из высокпрочных материалов",
-    }
+def services(request):
     context = {
-        'service_id': service_id,
-        'service_name': services[service_id],
+        'services': Service.objects.filter(company=Company.objects.filter(is_main_company=True).first())
+    }
+    return render(request, 'app_main/services.html', context)
+
+
+def service_detail(request, slug):
+    service = get_object_or_404(Service, slug=slug)
+    context = {
+        'service': service,
     }
     return render(request, 'app_main/service_detail.html', context)
 
