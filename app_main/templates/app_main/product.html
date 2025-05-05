@@ -14,8 +14,40 @@
                 <a href="#!" class="text-lg font-semibold text-gray-800">{{ product.name|truncatechars:25 }}</a>
             </div>
             <h2 class="font-tektur font-semibold text-7xl">{{ product.name }}</h2>
-            <div class="grid grid-cols-4 gap-32">
-                Здесь будет информация о продукте
+            <div class="grid grid-cols-12 gap-5">
+                <img src="{{ product.productphoto_set.first.image.url }}" alt="{{ product.name }}" class="col-span-3 w-full border border-gray-300 rounded-xl py-2 px-4">
+                <div class="col-span-9 flex flex-col gap-5">
+                    <p class="w-full font-tektur text-gray-600">{{ product.description|linebreaksbr }}</p>
+                    <div class="w-full flex flex-row items-start justify-between gap-5">
+                        <div class="flex flex-col gap-2 w-1/2">
+                            {% for property in product.productproperty_set.all %}
+                                <div class="border-b border-b-gray-300 py-2 font-tektur text-gray-600 flex items-center justify-between gap-10">
+                                    <span class="text-start">{{ property.key }}</span>
+                                    <span class="text-end">{{ property.value }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="w-1/2">
+                            <div class="border border-gray-300 rounded-xl py-2 px-4 flex {% if product.discount_price %}items-start{% else %} items-center {% endif %} justify-between">
+                                <span class="text-gray-600 font-tektur text-3xl">{% trans 'Цена' %}:</span>
+                                <div class="flex flex-col text-end gap-1">
+                                    <span class="{% if product.discount_price %}text-green-600{% else %}text-gray-600{% endif %} font-tektur text-2xl">
+                                        {% if product.discount_price %}
+                                            {{ product.discount_price }}
+                                        {% else %}
+                                            {{ product.price }}
+                                        {% endif %}
+                                        {{ product.currency|upper }}
+                                    </span>
+                                    {% if product.discount_price %}
+                                        <span class="text-orange-600 sm line-through">{{ product.price }} {{ product.currency|upper }}</span>
+                                    {% endif %}
+                                    <span class="text-gray-600 text-sm">≈ 12 000 000 UZS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
