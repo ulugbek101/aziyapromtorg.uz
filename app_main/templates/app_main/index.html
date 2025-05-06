@@ -60,20 +60,19 @@
                     {% for product in products %}
                         <div class="flex-shrink-0 w-[calc(100%/3-1.25rem)] rounded-lg border border-[#f1f1f1] flex flex-col gap-4">
                             <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white overflow-hidden">
-                                <img class="w-full" src="{{ product.productphoto_set.first.image.url }}" alt="Компрессор воздушный КВ-250">
+                                <img class="w-full h-100" src="{{ product.productphoto_set.first.image.url }}" alt="Компрессор воздушный КВ-250">
                             </div>
                             <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white px-2 py-5 flex flex-col gap-2 relative">
                                 <h2 class="text-4xl font-semibold font-tektur">{{ product.name }}</h2>
                                 <p class="max-w-[400px]">{{ product.description|truncatechars:100 }}</p>
                                 <div class="absolute right-0 bottom-0 p-4">
-                                    <a href="" class="p-4 rounded-full bg-red-500 hover:bg-red-600 transition shadow-lg flex items-center max-w-max hover:-translate-y-[2px]">
+                                    <a href="{% url 'product' slug=product.slug %}" class="p-4 rounded-full bg-red-500 hover:bg-red-600 transition shadow-lg flex items-center max-w-max hover:-translate-y-[2px]">
                                         <span class="material-icons text-white">chevron_right</span>
                                     </a>
                                 </div>
                             </div>
                         </div>
                     {% endfor %}
-
                 </div>
             </div>
         </div>

@@ -110,6 +110,25 @@
                                         </div>
                                     </div>
                                 {% endif %}
+                                {% if product.has_delivery %}
+                                    <div class="flex flex-row items-center justify-between">
+                                        <h3 class="text-gray-600 font-tektur text-3xl">{% trans 'Доставка' %}:</h3>
+                                        <div class="flex flex-col text-end gap-1">
+                                            <span class="font-tektur text-2xl text-gray-600">
+                                                {{ product.delivery_type.name }}
+                                            </span>
+                                            <span class="text-gray-600 text-sm font-tektur">
+                                                От {{ product.delivery_type.delivery_period_min }}
+                                                до
+                                                {{ product.delivery_type.delivery_period_max }}
+                                                рабочих дней
+                                            </span>
+                                            <span class="text-gray-600 text-sm font-tektur">
+                                                До {{ product.delivery_free_range }} км. - <span class="font-semibold text-green-600">БЕСПЛАТНО</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                {% endif %}
                                 <div class="flex flex-row items-center justify-between gap-5">
                                     {% if product.installement_price %}
                                         <a href="{% if product.in_stock == 0 %}#!{% else %}{% endif %}" class="border rounded-xl py-2 px-3 text-xl font-semibold font-tektur text-center w-full {% if product.in_stock > 1 %}border-orange-500 bg-white-500 text-orange-500 hover:bg-orange-500 hover:text-white active:scale-95{% else %}bg-gray-600 text-white border-gray-600 hover:cursor-not-allowed{% endif %} transition">
