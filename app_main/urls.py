@@ -16,4 +16,6 @@ urlpatterns = [
     path('product/<slug:slug>/', views.product, name='product'),
     path('dealers/', views.dealers, name='dealers'),
     path('dealer-cabinet/', views.dealer_cabinet, name='dealer_cabinet'),
+
+    path('send-mail/', views.send_mail, name='send_mail'),
 ]

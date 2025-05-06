@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% load i18n %}
+
+{% block extrahead %}
+    {{ block.super }}
+{% endblock %}
+
+{% block branding %}
+    {{ block.super }}
+{% endblock %}
+
+{% block nav-global %}
+    <div class="language-switcher flex justify-end items-center">
+        {% get_available_languages as LANGUAGES %}
+        {% get_current_language as CURRENT_LANGUAGE %}
+
+        <div class="flex flex-row items-center border border-base-700 dark:border-base-700 text-base dark:text-base font-semibold rounded">
+            {% for code, lang in LANGUAGES %}
+                <form method="post" action="{% url 'set_language' %}" class="p-2 hover:cursor-pointer transition {% if code == CURRENT_LANGUAGE %} bg-base-700 text-base-100 {% endif %}">
+                    {% csrf_token %}
+                    <input type="hidden" value="{{ code }}" name="language">
+                    <button type="submit">{{ code|upper }}</button>
+                </form>
+            {% endfor %}
+        </div>
+    </div>
+    {{ block.super }}
+{% endblock %}

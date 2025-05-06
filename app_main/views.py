@@ -2,13 +2,37 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils.translation import gettext_lazy as _
+from django.core.mail import send_mail as django_send_mail
+from django.conf import settings
 
 from app_main.models import Category, CompanyFeedback, Company, Product, Service
 from .utils import get_usd_to_uzs_rate
 
 
+def send_mail(request):
+    fullname = request.POST.get('fullname')
+    phone_number = request.POST.get('phone_number')
+    email = request.POST.get('email')
+    subject = request.POST.get('subject')
+
+    if all([fullname, phone_number, email, subject]):
+        django_send_mail(
+            subject=_('Обращение от: ') + fullname.title(),
+            message=subject,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=['thedevu101@gmail.com'],
+            fail_silently=True,
+        )
+    else:
+        messages.error(request, _('Все поля должны быть заполнены'))
+        return redirect('index')
+
+
 def index(request):
-    return render(request, 'app_main/index.html')
+    context = {
+        "products": Product.objects.order_by('-price', 'name')
+    }
+    return render(request, 'app_main/index.html', context)
 
 
 def requisites(request):
@@ -92,8 +116,10 @@ def product(request, slug):
 
     context = {
         "product": product_obj,
-        "value_uzs": round(float(exchange_rate) * float(product_obj.discount_price if product_obj.discount_price else product_obj.price)),
-        "installment_uzs": round(float(exchange_rate) * float(product_obj.installement_price)) if product_obj.installement_price else 0
+        "value_uzs": round(float(exchange_rate) * float(
+            product_obj.discount_price if product_obj.discount_price else product_obj.price)),
+        "installment_uzs": round(
+            float(exchange_rate) * float(product_obj.installement_price)) if product_obj.installement_price else 0
     }
     return render(request, 'app_main/product.html', context)
 

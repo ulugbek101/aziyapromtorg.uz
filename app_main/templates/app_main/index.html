@@ -57,95 +57,23 @@
             <h2 class="uppercase font-tektur text-7xl font-bold">{% trans 'популярная продукция' %}</h2>
             <div id="slider-wrapper" class="overflow-hidden w-full relative">
                 <div class="flex transition-all duration-500 ease-in-out gap-5" id="slider-track">
-                    <div class="flex-shrink-0 w-[calc(100%/3-1.25rem)] rounded-lg border border-[#f1f1f1] flex flex-col gap-4">
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white overflow-hidden">
-                            <img src="https://mos-784307.oml.ru/thumb/2/Rj4SEvXN-eMLH5zt3frs0A/2000r2000/d/tpl25_4ktlgrr.jpg" alt="Компрессор воздушный КВ-250">
-                        </div>
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white px-2 py-5 flex flex-col gap-2 relative">
-                            <h2 class="text-4xl font-semibold font-tektur">Компрессор воздушный КВ-250</h2>
-                            <p class="max-w-[450px]">Мощный компрессор для обеспечения сжатым воздухом пневматического инструмента и оборудования.</p>
-                            <div class="absolute right-0 bottom-0 p-4">
-                                <a href="" class="p-4 rounded-full bg-red-500 hover:bg-red-600 transition shadow-lg flex items-center max-w-max hover:-translate-y-[2px]">
-                                    <span class="material-icons text-white">chevron_right</span>
-                                </a>
+                    {% for product in products %}
+                        <div class="flex-shrink-0 w-[calc(100%/3-1.25rem)] rounded-lg border border-[#f1f1f1] flex flex-col gap-4">
+                            <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white overflow-hidden">
+                                <img class="w-full" src="{{ product.productphoto_set.first.image.url }}" alt="Компрессор воздушный КВ-250">
+                            </div>
+                            <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white px-2 py-5 flex flex-col gap-2 relative">
+                                <h2 class="text-4xl font-semibold font-tektur">{{ product.name }}</h2>
+                                <p class="max-w-[400px]">{{ product.description|truncatechars:100 }}</p>
+                                <div class="absolute right-0 bottom-0 p-4">
+                                    <a href="" class="p-4 rounded-full bg-red-500 hover:bg-red-600 transition shadow-lg flex items-center max-w-max hover:-translate-y-[2px]">
+                                        <span class="material-icons text-white">chevron_right</span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    {% endfor %}
 
-                    <div class="flex-shrink-0 w-[calc(100%/3-1.25rem)] rounded-lg border border-[#f1f1f1] flex flex-col gap-4">
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white overflow-hidden">
-                            <img src="https://mos-784307.oml.ru/thumb/2/Rj4SEvXN-eMLH5zt3frs0A/2000r2000/d/tpl25_4ktlgrr.jpg" alt="Компрессор воздушный КВ-250">
-                        </div>
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white px-2 py-5 flex flex-col gap-2 relative">
-                            <h2 class="text-4xl font-semibold font-tektur">Компрессор воздушный КВ-250</h2>
-                            <p class="max-w-[450px]">Мощный компрессор для обеспечения сжатым воздухом пневматического инструмента и оборудования.</p>
-                            <div class="absolute right-0 bottom-0 p-4">
-                                <a href="" class="p-4 rounded-full bg-red-500 hover:bg-red-600 transition shadow-lg flex items-center max-w-max hover:-translate-y-[2px]">
-                                    <span class="material-icons text-white">chevron_right</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex-shrink-0 w-[calc(100%/3-1.25rem)] rounded-lg border border-[#f1f1f1] flex flex-col gap-4">
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white overflow-hidden">
-                            <img src="https://mos-784307.oml.ru/thumb/2/Rj4SEvXN-eMLH5zt3frs0A/2000r2000/d/tpl25_4ktlgrr.jpg" alt="Компрессор воздушный КВ-250">
-                        </div>
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white px-2 py-5 flex flex-col gap-2 relative">
-                            <h2 class="text-4xl font-semibold font-tektur">Компрессор воздушный КВ-250</h2>
-                            <p class="max-w-[450px]">Мощный компрессор для обеспечения сжатым воздухом пневматического инструмента и оборудования.</p>
-                            <div class="absolute right-0 bottom-0 p-4">
-                                <a href="" class="p-4 rounded-full bg-red-500 hover:bg-red-600 transition shadow-lg flex items-center max-w-max hover:-translate-y-[2px]">
-                                    <span class="material-icons text-white">chevron_right</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex-shrink-0 w-[calc(100%/3-1.25rem)] rounded-lg border border-[#f1f1f1] flex flex-col gap-4">
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white overflow-hidden">
-                            <img src="https://mos-784307.oml.ru/thumb/2/Rj4SEvXN-eMLH5zt3frs0A/2000r2000/d/tpl25_4ktlgrr.jpg" alt="Компрессор воздушный КВ-250">
-                        </div>
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white px-2 py-5 flex flex-col gap-2 relative">
-                            <h2 class="text-4xl font-semibold font-tektur">Компрессор воздушный КВ-250</h2>
-                            <p class="max-w-[450px]">Мощный компрессор для обеспечения сжатым воздухом пневматического инструмента и оборудования.</p>
-                            <div class="absolute right-0 bottom-0 p-4">
-                                <a href="" class="p-4 rounded-full bg-red-500 hover:bg-red-600 transition shadow-lg flex items-center max-w-max hover:-translate-y-[2px]">
-                                    <span class="material-icons text-white">chevron_right</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex-shrink-0 w-[calc(100%/3-1.25rem)] rounded-lg border border-[#f1f1f1] flex flex-col gap-4">
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white overflow-hidden">
-                            <img src="https://mos-784307.oml.ru/thumb/2/Rj4SEvXN-eMLH5zt3frs0A/2000r2000/d/tpl25_4ktlgrr.jpg" alt="Компрессор воздушный КВ-250">
-                        </div>
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white px-2 py-5 flex flex-col gap-2 relative">
-                            <h2 class="text-4xl font-semibold font-tektur">Компрессор воздушный КВ-250</h2>
-                            <p class="max-w-[450px]">Мощный компрессор для обеспечения сжатым воздухом пневматического инструмента и оборудования.</p>
-                            <div class="absolute right-0 bottom-0 p-4">
-                                <a href="" class="p-4 rounded-full bg-red-500 hover:bg-red-600 transition shadow-lg flex items-center max-w-max hover:-translate-y-[2px]">
-                                    <span class="material-icons text-white">chevron_right</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex-shrink-0 w-[calc(100%/3-1.25rem)] rounded-lg border border-[#f1f1f1] flex flex-col gap-4">
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white overflow-hidden">
-                            <img src="https://mos-784307.oml.ru/thumb/2/Rj4SEvXN-eMLH5zt3frs0A/2000r2000/d/tpl25_4ktlgrr.jpg" alt="Компрессор воздушный КВ-250">
-                        </div>
-                        <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white px-2 py-5 flex flex-col gap-2 relative">
-                            <h2 class="text-4xl font-semibold font-tektur">Компрессор воздушный КВ-250</h2>
-                            <p class="max-w-[450px]">Мощный компрессор для обеспечения сжатым воздухом пневматического инструмента и оборудования.</p>
-                            <div class="absolute right-0 bottom-0 p-4">
-                                <a href="" class="p-4 rounded-full bg-red-500 hover:bg-red-600 transition shadow-lg flex items-center max-w-max hover:-translate-y-[2px]">
-                                    <span class="material-icons text-white">chevron_right</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -291,24 +219,25 @@
                 </div>
             </div>
             <div class="w-full">
-                <form id="contactForm" action="" method="post" class="w-full rounded-2xl bg-white p-10 flex flex-col gap-8">
+                <form id="contactForm" action="{% url 'send_mail' %}" method="post" class="w-full rounded-2xl bg-white p-10 flex flex-col gap-4">
                     {% csrf_token %}
                     <h2 class="font-tektur font-semibold text-4xl">
                         {% trans 'Остались вопросы ? Свяжитесь с Нами !' %}
                     </h2>
                     <div class="flex flex-row items-center gap-2">
-                        <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Ваше имя' %}" />
-                        <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Ваш номер телефона' %}" />
+                        <input required name="fullname" type="text" class="w-full py-2 px-3 rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Ваше имя' %}" />
+                        <input required name="phone_number" type="text" class="w-full py-2 px-3 rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Ваш номер телефона' %}" />
                     </div>
-                    <input name="name" type="text" class="w-full py-4 px-6 rounded-full outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Ваша электронаая почта адрес: example@example.com' %}" />
+                    <input required name="email" type="email" class="w-full py-2 px-3 rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Ваш почтовый адрес: example@example.com' %}" />
+                    <textarea required name="subject" rows="5" class="resize-none w-full py-2 px-3 rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black" placeholder="{% trans 'Тема обращения' %}"></textarea>
                     <div class="flex flex-row items-center gap-4 px-5">
-                        <input type="checkbox" id="agree-term">
+                        <input type="checkbox" id="agree-term" required>
                         <label for="agree-term" class="font-light">
                             {% trans 'Я согласен(а) с обработкой персональных данных' %}
                         </label>
                     </div>
 
-                    <button class="hover:cursor-pointer shadow-lg max-w-max block rounded-full bg-red-500 text-white font-semibold font-tektur text-3xl text-center py-5 px-10 hover:scale-95 transition duration-500">{% trans 'Отправить' %}</button>
+                    <button class="hover:cursor-pointer shadow-lg max-w-max block rounded bg-red-500 text-white font-semibold font-tektur text-3xl text-center py-5 px-10 hover:scale-95 transition duration">{% trans 'Отправить' %}</button>
 
                     <div class="flex flex-row items-center justify-between">
                         <div class="flex flex-row items-center gap-2">

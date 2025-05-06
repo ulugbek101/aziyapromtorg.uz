@@ -1,3 +1,5 @@
+{% load i18n %}
+
 <div class="bg-white border-b border-gray-200 py-4 px-14 text-gray-600">
     <div class="grid grid-cols-4 mx-auto flex flex-col md:flex-row justify-between items-center">
         <div class="col-span-1 flex flex-row items-center justify-start space-x-4 mb-2 md:mb-0">
@@ -17,9 +19,22 @@
             </div>
         </div>
         
-        <div class="col-span-2 flex flex-row items-center justify-center mb-2 md:mb-0 gap-2">
-            <i class="far fa-clock text-orange-500 text-2xl"></i>
-            <span>{{ company.work_days }}, {{ company.work_start_time|time:"H:i" }} - {{ company.work_end_time|time:"H:i" }}</span>
+        <div class="col-span-2 mb-2 md:mb-0 gap-3 flex flex-row items-center mx-auto">
+            <div class="flex flex-row items-center justify-center gap-5">
+                <i class="far fa-clock text-orange-500 text-2xl"></i>
+                <span>{{ company.work_days }}, {{ company.work_start_time|time:"H:i" }} - {{ company.work_end_time|time:"H:i" }}</span>
+            </div>
+            {% get_available_languages as LANGUAGES %}
+            {% get_current_language as CURRENT_LANGUAGE %}
+            <div class="flex flex-row items-center font-semibold rounded">
+                {% for code, lang in LANGUAGES %}
+                    <form method="post" action="{% url 'set_language' %}" class="rounded p-2 hover:cursor-pointer transition hover:bg-orange-200 {% if code == CURRENT_LANGUAGE %} hover:bg-orange-500 bg-orange-500 text-white {% endif %}">
+                        {% csrf_token %}
+                        <input type="hidden" value="{{ code }}" name="language">
+                        <button type="submit" class="hover:cursor-pointer">{{ code|upper }}</button>
+                    </form>
+                {% endfor %}
+            </div>
         </div>
         
         <div class="col-span-1 flex flex-row items-center justify-end gap-2">
