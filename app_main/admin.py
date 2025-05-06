@@ -2,6 +2,8 @@ from django.contrib import admin
 from django.http import HttpRequest
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
+from django.contrib import messages
+
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.typing import FieldsetsType
 
@@ -97,42 +99,55 @@ class ServicePhotoInline(TabularInline):
     verbose_name_plural = _('Фото услуг')
     classes = ['collapse']
 
-    @admin.register(Category)
-    class CategoryAdmin(ModelAdmin):
-        prepopulated_fields = {'slug': ('name',)}
-        search_fields = ('name',)
-        ordering = ('created_at', 'name')
-        autocomplete_fields = ('company',)
 
-        def get_list_filter(self, request):
-            fields = ['name', 'company', 'created_at', 'updated_at']
-            if not request.user.is_superuser:
-                fields.remove('company')
-            return fields
+@admin.register(Category)
+class CategoryAdmin(ModelAdmin):
+    prepopulated_fields = {'slug': ('name',)}
+    search_fields = ('name',)
+    ordering = ('created_at', 'name')
+    autocomplete_fields = ('company',)
 
-        def get_list_display(self, request):
-            fields = ['name', 'company', 'created_at', 'updated_at']
-            if not request.user.is_superuser:
-                fields.remove('company')
-            return fields
+    def get_list_filter(self, request):
+        fields = ['name', 'company', 'created_at', 'updated_at']
+        if not request.user.is_superuser:
+            fields.remove('company')
+        return fields
 
-        def get_queryset(self, request):
-            qs = super().get_queryset(request)
-            if request.user.is_superuser:
-                return qs  # no filtering
+    def get_list_display(self, request):
+        fields = ['name', 'company', 'created_at', 'updated_at']
+        if not request.user.is_superuser:
+            fields.remove('company')
+        return fields
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        if request.user.is_superuser:
+            return qs  # no filtering
+
+        try:
             return qs.filter(company=request.user.company)
+        except:
+            messages.error(request, _("Вы не можете добавлять категорию, пока у вас нету компании"))
+            return qs.none()
 
-        def get_exclude(self, request, obj=None):
-            # Only hide 'company' field for non-superusers
-            if not request.user.is_superuser:
-                return ('company',)
-            return super().get_exclude(request, obj)
+    def get_exclude(self, request, obj=None):
+        # Only hide 'company' field for non-superusers
+        if not request.user.is_superuser:
+            return ('company',)
+        return super().get_exclude(request, obj)
 
-        def save_model(self, request, obj, form, change):
-            if not request.user.is_superuser and not obj.pk:
-                obj.company = request.user.company
+    def save_model(self, request, obj, form, change):
+        if not request.user.is_superuser and not obj.pk:
+            obj.company = request.user.company
 
-            super().save_model(request, obj, form, change)
+        super().save_model(request, obj, form, change)
+
+    def has_add_permission(self, request):
+        try:
+            company = request.user.company
+            return super().has_add_permission(request)
+        except:
+            return False
 
 
 @admin.register(Product)
@@ -160,7 +175,11 @@ class ProductAdmin(ModelAdmin):
         qs = super().get_queryset(request)
         if request.user.is_superuser:
             return qs
-        return qs.filter(company=request.user.company)
+        try:
+            return super().get_queryset(request).filter(category__company=request.user.company)
+        except:
+            messages.error(request, _("Вы не можете добавлять продукт, пока у вас нету компании"))
+            return qs.none()
 
     def get_fieldsets(self, request: HttpRequest, obj=None) -> FieldsetsType:
         main_fields = ['company', 'category', 'name', 'slug', 'description']
@@ -192,6 +211,13 @@ class ProductAdmin(ModelAdmin):
             obj.company = request.user.company
 
         super().save_model(request, obj, form, change)
+
+    def has_add_permission(self, request):
+        try:
+            company = request.user.company
+            return super().has_add_permission(request)
+        except:
+            return False
 
 
 @admin.register(ProductFeedback)
@@ -226,6 +252,25 @@ class FAQAdmin(ModelAdmin):
     search_fields = ('question', 'answer')
     list_filter = ('created_at', 'updated_at')
 
+    def has_add_permission(self, request):
+        try:
+            company = request.user.company
+            return super().has_add_permission(request)
+        except:
+            return False
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+
+        if request.user.is_superuser:
+            return qs
+
+        try:
+            return qs.filter(company=request.user.company)
+        except:
+            messages.error(request, _("Вы не можете добавить часто задаваемы вопрос, пока у вас нет компании"))
+            return qs.none()
+
 
 @admin.register(DeliveryType)
 class DeliveryTypeAdmin(ModelAdmin):
@@ -241,6 +286,26 @@ class CompanyFeedbackAdmin(ModelAdmin):
     search_fields = ('company__name',)
     ordering = ('-created_at',)
     list_filter = ('created_at', 'updated_at')
+
+    def has_add_permission(self, request):
+        try:
+            company = request.user.company
+            return super().has_add_permission(request)
+        except:
+            return False
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+
+        if request.user.is_superuser:
+            return qs
+
+        try:
+            company = request.user.company
+            return qs.filter(company=company)
+        except:
+            messages.error(request, _("Вы не можете добавлять отзыв о компании, пока у вас нет компании"))
+            return qs.none()
 
 
 @admin.register(Service)
@@ -260,3 +325,22 @@ class ServiceAdmin(ModelAdmin):
 
     get_company_name.short_description = 'Company'
     get_company_name.admin_order_field = 'company__name'
+
+    def has_add_permission(self, request):
+        try:
+            company = request.user.company
+            return super().has_add_permission(request)
+        except:
+            return False
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+
+        if request.user.is_superuser:
+            return qs
+
+        try:
+            return qs.filter(company=request.user.company)
+        except:
+            messages.error(request, _("Вы не можете добавлять услугу, пока у вас нет компании"))
+            return qs.none()

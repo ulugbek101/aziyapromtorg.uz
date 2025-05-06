@@ -29,10 +29,29 @@ class CustomUserChangeForm(UserChangeForm):
         super().__init__(*args, **kwargs)
 
         allowed_codenames = [
+            'add_companyfeedback',
+            'view_companyfeedback',
+            'change_companyfeedback',
+            'delete_companyfeedback',
+
+            'add_productfeedback',
+            'view_productfeedback',
+            'change_productfeedback',
+            'delete_productfeedback',
+
+            'add_faq',
+            'view_faq',
+            'change_faq',
+            'delete_faq',
+
+            'add_service',
+            'view_service',
+            'change_service',
+            'delete_service',
+
             'add_company'
             'view_company',
             'change_company',
-            'delete_company',
 
             'add_category',
             'view_category',
@@ -53,10 +72,29 @@ class CustomUserChangeForm(UserChangeForm):
         self.fields['user_permissions'].queryset = Permission.objects.filter(codename__in=allowed_codenames)
         print(self.fields['user_permissions'].queryset.count())
         self.fields['user_permissions'].label_from_instance = lambda obj: {
+            'add_companyfeedback': 'Добавлять отзыв о компании',
+            'view_companyfeedback': 'Смотреть отзыв о компании',
+            'change_companyfeedback': 'Обновлять отзыв о компании',
+            'delete_companyfeedback': 'Удалять отзыв о компании',
+
+            'add_productfeedback': 'Добавлять отзыв о продукте',
+            'view_productfeedback': 'Смотреть отзыв о продукте',
+            'change_productfeedback': 'Обновлять отзыв о продукте',
+            'delete_productfeedback': 'Удалять отзыв о продукте',
+
+            'add_faq': 'Добавлять часто задаваемы вопрос',
+            'view_faq': 'Смотреть часто задаваемы вопрос',
+            'change_faq': 'Обновлять часто задаваемы вопрос',
+            'delete_faq': 'Удалять часто задаваемы вопрос',
+
+            'add_service': 'Добавлять услугу',
+            'view_service': 'Смотреть услугу',
+            'change_service': 'Обновлять услугу',
+            'delete_service': 'Удалять услугу',
+
             'add_company': 'Добавлять категорию',
             'view_company': 'Смотреть компанию',
             'change_company': 'Обновлять компанию',
-            'delete_company': 'Удалять компанию',
 
             'add_category': 'Добавлять категорию',
             'view_category': 'Смотреть категорию',
