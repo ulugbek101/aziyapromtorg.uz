@@ -78,15 +78,21 @@
                                             {% if product.discount_price %}
                                                 {{ product.discount_price }}
                                             {% else %}
-                                                {{ product.price }}
+					    	{% if product.price == 0 %}
+						    <span class="text-xl">Обговаривается по телефону</span>
+						{% else %}
+						    {{ product.price }}
+						{% endif %}
                                             {% endif %}
-                                            {{ product.currency|upper }}
-                                        </span>
+					    {% if product.price != 0 %}
+                                                {{ product.currency|upper }}
+                                            {% endif %}
+					</span>
                                         {% if product.discount_price %}
                                             <span class="text-orange-600 sm line-through">{{ product.price }} {{ product.currency|upper }}</span>
                                         {% endif %}
                                         {% if value_uzs and product.currency == 'usd' %}
-                                            <span class="text-gray-600 text-sm">≈ {{ value_uzs|intcomma }} UZS</span>
+					    <span class="text-gray-600 text-sm">≈ {{ value_uzs|intcomma }} UZS</span>
                                         {% endif %}
                                     </div>
                                 </div>
@@ -135,9 +141,15 @@
                                             {% trans 'Купить в рассрочку' %}
                                         </a>
                                     {% endif %}
-                                    <a href="{% if product.in_stock == 0 %}#!{% else %}{% endif %}" class="rounded-xl py-2 px-3 text-xl font-semibold font-tektur text-center w-full {% if product.in_stock > 0 %}text-white bg-green-500 hover:bg-green-600 active:scale-95{% else %}bg-gray-600 text-white border-gray-600 hover:cursor-not-allowed{% endif %} transition">
+				    {% if product.price != 0 %}
+                                       <a href="{% if product.in_stock == 0 %}#!{% else %}{% endif %}" class="rounded-xl py-2 px-3 text-xl font-semibold font-tektur text-center w-full {% if product.in_stock > 0 %}text-white bg-green-500 hover:bg-green-600 active:scale-95{% else %}bg-gray-600 text-white border-gray-600 hover:cursor-not-allowed{% endif %} transition">
                                         {% trans 'Купить в один клик' %}
-                                    </a>
+                                       </a>
+				   {% else %}
+				   <a href="{% if product.in_stock == 0 %}#!{% else %}tel:{{ product.category.company.phone_number }}{% endif %}" class="rounded-xl py-2 px-3 text-xl font-semibold font-tektur text-center w-full {% if product.in_stock > 0 %}text-white bg-green-500 hover:bg-green-600 active:scale-95{% else %}bg-gray-600 text-white border-gray-600 hover:cursor-not-allowed{% endif %} transition">
+                                        {% trans 'Связаться' %}
+                                       </a>
+				   {% endif %}
                                 </div>
                             </div>
                         </div>
