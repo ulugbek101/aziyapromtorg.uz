@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils.translation import gettext_lazy as _
-from django.core.mail import send_mail as django_send_mail
+from django.core.mail import EmailMessage
 from django.conf import settings
 
 from app_main.models import Category, CompanyFeedback, Company, Product, Service
@@ -10,22 +10,36 @@ from .utils import get_usd_to_uzs_rate
 
 
 def send_mail(request):
-    fullname = request.POST.get('fullname')
-    phone_number = request.POST.get('phone_number')
-    email = request.POST.get('email')
-    subject = request.POST.get('subject')
+    if request.method == 'POST':
+        fullname = request.POST.get('fullname')
+        phone_number = request.POST.get('phone_number')
+        email = request.POST.get('email')
+        subject = request.POST.get('subject')
 
-    if all([fullname, phone_number, email, subject]):
-        django_send_mail(
-            subject=_('Обращение от: ') + fullname.title(),
-            message=subject,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=['thedevu101@gmail.com'],
-            fail_silently=True,
-        )
-    else:
-        messages.error(request, _('Все поля должны быть заполнены'))
-        return redirect('index')
+        html_message = f"""
+<p><strong>ФИО:</strong> {fullname}</p>
+<p><strong>Номер телефона:</strong> {phone_number}</p>
+<p><strong>E-mail:</strong> {email}</p>
+<p><em>{subject}</em></p>
+        """
+
+        if all([fullname, phone_number, email, subject]):
+            email_message = EmailMessage(
+                subject=_('Обращение от: ') + fullname.title(),
+                body=html_message,
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                to=['thedevu101@gmail.com'],
+            )
+            email_message.content_subtype = "html"  # This is the key to make it HTML
+            email_message.send(fail_silently=True)
+
+            messages.success(request, _("Сообщение было успешно отправлено команде, в скором времени мы с вами свяжемя"))
+            return redirect("/#contactForm")
+        else:
+            messages.error(request, _('Все поля должны быть заполнены'))
+            return redirect('/#contactForm')
+
+    return redirect('/')
 
 
 def index(request):
