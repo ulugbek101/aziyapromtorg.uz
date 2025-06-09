@@ -119,3 +119,4 @@ def dealer_cabinet(request):
         'dealer_cabinet': True,
     }
     return render(request, 'app_main/dealer_cabinet.html', context)
+
