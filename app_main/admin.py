@@ -228,21 +228,15 @@ class ProductFeedbackAdmin(ModelAdmin):
     ordering = ('-created_at',)
     list_filter = ('created_at', 'updated_at')
 
-
-# @admin.register(ProductPhoto)
-# class ProductPhotoAdmin(ModelAdmin):
-#     list_display = ('product', 'created_at')
-#     search_fields = ('product__name',)
-#     ordering = ('-created_at',)
-#     list_filter = ('created_at', 'updated_at')
-
-
-# @admin.register(ProductProperty)
-# class ProductPropertyAdmin(ModelAdmin):
-#     list_display = ('product', 'key', 'value')
-#     search_fields = ('product__name', 'key', 'value')
-#     ordering = ('product',)
-#     list_filter = ('created_at', 'updated_at')
+    def has_add_permission(self, request):
+        try:
+            company = request.user.company
+            if company.product_set.count() == 0:
+                # messages.warning(request, _("У вас нет продуктов для добавления отзыва"))
+                return False
+            return True
+        except:
+            return False
 
 
 @admin.register(FAQ)
