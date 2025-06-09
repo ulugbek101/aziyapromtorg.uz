@@ -2,7 +2,6 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils.translation import gettext_lazy as _
-from django.core.mail import EmailMessage
 from django.conf import settings
 
 from app_main.models import Category, CompanyFeedback, Company, Product, Service
@@ -17,24 +16,39 @@ def send_mail(request):
         subject = request.POST.get('subject')
 
         html_message = f"""
-<p><strong>ФИО:</strong> {fullname}</p>
-<p><strong>Номер телефона:</strong> {phone_number}</p>
-<p><strong>E-mail:</strong> {email}</p>
-<p><em>{subject}</em></p>
+        <p><strong>ФИО:</strong> {fullname}</p>
+        <p><strong>Номер телефона:</strong> {phone_number}</p>
+        <p><strong>E-mail:</strong> {email}</p>
+        <p><em>{subject}</em></p>
         """
 
         if all([fullname, phone_number, email, subject]):
-            email_message = EmailMessage(
-                subject=_('Обращение от: ') + fullname.title(),
-                body=html_message,
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                to=['thedevu101@gmail.com'],
-            )
-            email_message.content_subtype = "html"  # This is the key to make it HTML
-            email_message.send(fail_silently=True)
+            try:
+                # Construct email
+                msg = MIMEMultipart('alternative')
+                msg['Subject'] = _('Обращение от: ') + fullname.title()
+                msg['From'] = settings.DEFAULT_FROM_EMAIL
+                msg['To'] = 'thedevu101@gmail.com'
 
-            messages.success(request, _("Сообщение было успешно отправлено команде, в скором времени мы с вами свяжемя"))
-            return redirect("/#contactForm")
+                # Attach HTML body
+                msg.attach(MIMEText(html_message, 'html'))
+
+                # Send email using SMTP
+                with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT) as server:
+                    server.starttls()
+                    server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
+                    server.sendmail(
+                        settings.DEFAULT_FROM_EMAIL,
+                        ['thedevu101@gmail.com'],
+                        msg.as_string()
+                    )
+
+                messages.success(request, _("Сообщение было успешно отправлено команде, в скором времени мы с вами свяжемя"))
+                return redirect("/#contactForm")
+            except Exception as e:
+                print("SMTP Error:", e)
+                messages.error(request, _("Ошибка при отправке письма. Попробуйте позже."))
+                return redirect("/#contactForm")
         else:
             messages.error(request, _('Все поля должны быть заполнены'))
             return redirect('/#contactForm')
