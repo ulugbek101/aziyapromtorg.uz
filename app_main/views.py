@@ -104,7 +104,7 @@ def product(request, slug):
 
 
 def dealers(request):
-    all_dealers = Company.objects.all()
+    all_dealers = Company.objects.exclude(is_main_company=True)
     context = {
         "dealers": all_dealers,
     }
