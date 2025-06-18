@@ -599,4 +599,4 @@ class ServicePhoto(models.Model):
     class Meta:
         ordering = ['created_at']
         verbose_name = 'Фото услуги'
-        verbose_name_plural = 'Фото услуг'
+        verbose_name_plural = 'Фото услуги'

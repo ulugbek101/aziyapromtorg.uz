@@ -1,9 +1,8 @@
 from django.contrib import admin
+from django.contrib import messages
 from django.http import HttpRequest
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
-from django.contrib import messages
-
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.typing import FieldsetsType
 
@@ -164,7 +163,8 @@ class ProductAdmin(ModelAdmin):
     inlines = [ProductPropertyInline, ProductPhotoInline]
     autocomplete_fields = ('company', 'category')
     prepopulated_fields = {
-        'slug': ('name',)
+        'slug_en': ('name_en',),
+        'slug_ru': ('name_ru',),
     }
     list_display = ('name', 'get_image', 'created_at')
     search_fields = ('name',)
@@ -191,7 +191,8 @@ class ProductAdmin(ModelAdmin):
             return qs.none()
 
     def get_fieldsets(self, request: HttpRequest, obj=None) -> FieldsetsType:
-        main_fields = ['company', 'category', 'name', 'slug', 'description']
+        main_fields = ['company', 'category', 'name_en', 'name_ru', 'slug_en', 'slug_ru', 'description_en',
+                       'description_ru']
 
         if not request.user.is_superuser:
             main_fields.remove('company')
@@ -315,35 +316,58 @@ class CompanyFeedbackAdmin(ModelAdmin):
 class ServiceAdmin(ModelAdmin):
     inlines = [ServicePhotoInline]
     prepopulated_fields = {
-        'slug': ('name',)
+        'slug_en': ('name_en',),
+        'slug_ru': ('name_ru',),
     }
     autocomplete_fields = ('company',)
-    list_display = ('get_company_name', 'name', 'created_at')
-    search_fields = ('company__name', 'name', 'description')
+    list_display = ('get_company_name', 'name_en', 'created_at')
+    search_fields = ('company__name', 'name_en', 'name_ru', 'description_en', 'description_ru')
     ordering = ('-created_at',)
     list_filter = ('created_at', 'updated_at')
 
     def get_company_name(self, obj):
         return obj.company.name
 
-    get_company_name.short_description = 'Company'
+    get_company_name.short_description = _('Компания')
     get_company_name.admin_order_field = 'company__name'
 
     def has_add_permission(self, request):
         try:
-            company = request.user.company
-            return super().has_add_permission(request)
-        except:
+            return bool(request.user.company) and super().has_add_permission(request)
+        except AttributeError:
             return False
 
     def get_queryset(self, request):
         qs = super().get_queryset(request)
-
         if request.user.is_superuser:
             return qs
-
         try:
             return qs.filter(company=request.user.company)
-        except:
-            messages.error(request, _("Вы не можете добавлять услугу, пока у вас нет компании"))
+        except AttributeError:
+            messages.error(request, _("Вы не можете просматривать услуги, пока у вас нет компании"))
             return qs.none()
+
+    def get_exclude(self, request, obj=None):
+        if not request.user.is_superuser:
+            return ('company',)
+        return super().get_exclude(request, obj)
+
+    def save_model(self, request, obj, form, change):
+        if not request.user.is_superuser and not obj.pk:
+            obj.company = request.user.company
+        super().save_model(request, obj, form, change)
+
+    def get_fieldsets(self, request: HttpRequest, obj=None):
+        main_fields = [
+            'company', 'name_en', 'name_ru', 'slug_en', 'slug_ru',
+            'description_en', 'description_ru',
+        ]
+
+        if not request.user.is_superuser:
+            main_fields.remove('company')
+
+        return [
+            (_('Основная информация'), {
+                'fields': main_fields,
+            }),
+        ]
