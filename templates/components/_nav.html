@@ -22,7 +22,7 @@
         <div class="col-span-2 mb-2 md:mb-0 gap-3 flex flex-row items-center mx-auto">
             <div class="flex flex-row items-center justify-center gap-5">
                 <i class="far fa-clock text-orange-500 text-2xl"></i>
-                <span>{{ company.work_days }}, {{ company.work_start_time|time:"H:i" }} - {{ company.work_end_time|time:"H:i" }}</span>
+                <span>{{ company.get_work_days_display }}, {{ company.work_start_time|time:"H:i" }} - {{ company.work_end_time|time:"H:i" }}</span>
             </div>
             {% get_available_languages as LANGUAGES %}
             {% get_current_language as CURRENT_LANGUAGE %}

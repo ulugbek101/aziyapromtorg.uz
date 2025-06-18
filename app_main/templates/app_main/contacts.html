@@ -19,7 +19,7 @@
                 </a>
                 <br><br>
                 <p class="text-gray-900 text-xl">
-                    {{ company.work_days }}
+                    {{ company.get_work_days_display }}
                     {% trans 'с' %} {{ company.work_start_time|date:"H:i" }}
                     {% trans 'до' %} {{ company.work_end_time|date:"H:i" }}
                 </p>
