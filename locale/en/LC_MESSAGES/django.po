@@ -24,6 +24,9 @@ msgstr "Welcome to the administrative site of the company \"Allintorg\""
 msgid "Чат с"
 msgstr "Chat with"
 
+msgid "Наше оборудование и услуги поможет вам достичь новых высот!"
+msgstr "Our equipment and services will help you reach new heights!"
+
 #: .\app_chat\templates\app_chat\chat_detail.html:11
 #: .\app_chat\templates\app_chat\chat_list.html:11
 msgid "Чат с клиентами в реальном времени"

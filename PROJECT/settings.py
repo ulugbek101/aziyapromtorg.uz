@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'app_main',
 
     'rest_framework',
+    'modeltranslation',
 
     "unfold",  # before django.contrib.admin
     "unfold.contrib.filters",  # optional, if special filters are needed
