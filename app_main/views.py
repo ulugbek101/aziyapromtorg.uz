@@ -74,8 +74,8 @@ def categories(request):
     return render(request, 'app_main/categories.html', context)
 
 
-def category_products(request, id):
-    category = get_object_or_404(Category, id=id)
+def category_products(request, slug):
+    category = get_object_or_404(Category, slug=slug)
     all_products = Product.objects.filter(category=category)
 
     context = {

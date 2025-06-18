@@ -26,14 +26,14 @@ class CompanyAdmin(ModelAdmin):
     autocomplete_fields = ['owner']
     form = CustomCompanyCreateForm
     inlines = [CertificateInline]
-    ordering = ('name', 'created_at',)
+    ordering = ('name', 'created_at')
     list_filter = ('created_at', 'updated_at')
     list_per_page = 50
     search_fields = ('name', 'phone_number', 'email', 'short_description')
 
     def get_list_display(self, request):
         fields = ['name', 'owner', 'created_at', 'updated_at']
-        if not request.user.is_superuser:
+        if not request.user.is_superuser and 'owner' in fields:
             fields.remove('owner')
         return fields
 
@@ -46,25 +46,24 @@ class CompanyAdmin(ModelAdmin):
     def get_fieldsets(self, request: HttpRequest, obj=None) -> FieldsetsType:
         main_fields = [
             'owner', 'name', 'email', 'is_main_company', 'address_en', 'address_ru', 'short_description_en',
-            'short_description_ru', 'logo', 'established_date', 'inn', 'phone_number', 'work_days']
+            'short_description_ru', 'logo', 'established_date', 'inn', 'phone_number', 'work_days'
+        ]
 
         if not request.user.is_superuser:
-            main_fields.remove('is_main_company')
-            main_fields.remove('owner')
+            for field in ['owner', 'is_main_company']:
+                if field in main_fields:
+                    main_fields.remove(field)
 
         fields = [
-            (None, {
-                'fields': main_fields,
-            }),
-            (_('Время'), {
-                'fields': ('work_start_time', 'work_end_time'),
-            }),
-            (_('Соц. сети'), {
-                'fields': ('telegram', 'instagram', 'whatsapp'),
-            }),
+            (None, {'fields': main_fields}),
+            (_('Время'), {'fields': ('work_start_time', 'work_end_time')}),
+            (_('Соц. сети'), {'fields': ('telegram', 'instagram', 'whatsapp')}),
             (_('Доп. информация'), {
-                'fields': ('description_1_en', 'description_1_ru', 'description_2_en', 'description_2_ru',
-                           'description_3_en', 'description_3_ru')
+                'fields': (
+                    'description_1_en', 'description_1_ru',
+                    'description_2_en', 'description_2_ru',
+                    'description_3_en', 'description_3_ru'
+                )
             }),
             (_('Обучение персонала'), {
                 'fields': ('is_employee_study', 'employee_study_description_en', 'employee_study_description_ru')
@@ -76,7 +75,7 @@ class CompanyAdmin(ModelAdmin):
 class ProductPropertyInline(TabularInline):
     model = ProductProperty
     extra = 1
-    fields = ('key', 'value')
+    fields = ('key_en', 'key_ru', 'value_en', 'value_ru')
     verbose_name = _('Свойство продукта')
     verbose_name_plural = _('Свойства продукта')
     classes = ['collapse']
@@ -102,36 +101,37 @@ class ServicePhotoInline(TabularInline):
 
 @admin.register(Category)
 class CategoryAdmin(ModelAdmin):
-    prepopulated_fields = {'slug': ('name',)}
-    search_fields = ('name',)
-    ordering = ('created_at', 'name')
+    prepopulated_fields = {
+        'slug_en': ('name_en',),
+        'slug_ru': ('name_ru',),
+    }
+    search_fields = ('name_en', 'name_ru')
+    ordering = ('created_at', 'name_en', 'name_ru')
     autocomplete_fields = ('company',)
-
-    def get_list_filter(self, request):
-        fields = ['name', 'company', 'created_at', 'updated_at']
-        if not request.user.is_superuser:
-            fields.remove('company')
-        return fields
 
     def get_list_display(self, request):
         fields = ['name', 'company', 'created_at', 'updated_at']
-        if not request.user.is_superuser:
+        if not request.user.is_superuser and 'company' in fields:
+            fields.remove('company')
+        return fields
+
+    def get_list_filter(self, request):
+        fields = ['name_en', 'name_ru', 'company', 'created_at', 'updated_at']
+        if not request.user.is_superuser and 'company' in fields:
             fields.remove('company')
         return fields
 
     def get_queryset(self, request):
         qs = super().get_queryset(request)
         if request.user.is_superuser:
-            return qs  # no filtering
-
+            return qs
         try:
             return qs.filter(company=request.user.company)
-        except:
-            messages.error(request, _("Вы не можете добавлять категорию, пока у вас нету компании"))
+        except AttributeError:
+            messages.error(request, _("You cannot access categories without being assigned to a company."))
             return qs.none()
 
     def get_exclude(self, request, obj=None):
-        # Only hide 'company' field for non-superusers
         if not request.user.is_superuser:
             return ('company',)
         return super().get_exclude(request, obj)
@@ -139,15 +139,24 @@ class CategoryAdmin(ModelAdmin):
     def save_model(self, request, obj, form, change):
         if not request.user.is_superuser and not obj.pk:
             obj.company = request.user.company
-
         super().save_model(request, obj, form, change)
 
     def has_add_permission(self, request):
         try:
-            company = request.user.company
-            return super().has_add_permission(request)
-        except:
+            return bool(request.user.company) and super().has_add_permission(request)
+        except AttributeError:
             return False
+
+    def get_fieldsets(self, request, obj=None):
+        main_fields = ['company', 'name_en', 'name_ru', 'slug_en', 'slug_ru']
+        if not request.user.is_superuser and 'company' in main_fields:
+            main_fields.remove('company')
+
+        return [
+            (_('Основная информация'), {
+                'fields': main_fields
+            }),
+        ]
 
 
 @admin.register(Product)
