@@ -168,7 +168,7 @@ class ProductAdmin(ModelAdmin):
     }
     list_display = ('name', 'get_image', 'created_at')
     search_fields = ('name',)
-    ordering = ('company', 'name', 'created_at')
+    ordering = ('created_at',)
     list_filter = ('created_at', 'updated_at')
 
     def get_image(self, obj):
@@ -364,7 +364,7 @@ class ServiceAdmin(ModelAdmin):
         ]
 
         if not request.user.is_superuser:
-            main_fields.remove('company')
+            main_fields.remove('company',)
 
         return [
             (_('Основная информация'), {

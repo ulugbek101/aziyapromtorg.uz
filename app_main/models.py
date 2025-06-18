@@ -438,7 +438,8 @@ class ProductProperty(models.Model):
         verbose_name = 'Свойство продукта/товара'
         verbose_name_plural = 'Свойство продукта/товара'
         constraints = [
-            models.UniqueConstraint(fields=['product', 'key'], name='unique_product_property')
+            models.UniqueConstraint(fields=['product', 'key_en'], name='unique_product_property_en'),
+            models.UniqueConstraint(fields=['product', 'key_ru'], name='unique_product_property_ru')
         ]
 
 
