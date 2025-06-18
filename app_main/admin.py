@@ -45,9 +45,8 @@ class CompanyAdmin(ModelAdmin):
 
     def get_fieldsets(self, request: HttpRequest, obj=None) -> FieldsetsType:
         main_fields = [
-            'owner', 'name', 'email', 'is_main_company', 'address', 'short_description', 'logo',
-            'established_date',
-            'inn', 'phone_number', 'work_days']
+            'owner', 'name', 'email', 'is_main_company', 'address_en', 'address_ru', 'short_description_en',
+            'short_description_ru', 'logo', 'established_date', 'inn', 'phone_number', 'work_days']
 
         if not request.user.is_superuser:
             main_fields.remove('is_main_company')
@@ -64,10 +63,11 @@ class CompanyAdmin(ModelAdmin):
                 'fields': ('telegram', 'instagram', 'whatsapp'),
             }),
             (_('Доп. информация'), {
-                'fields': ('description_1', 'description_2', 'description_3')
+                'fields': ('description_1_en', 'description_1_ru', 'description_2_en', 'description_2_ru',
+                           'description_3_en', 'description_3_ru')
             }),
             (_('Обучение персонала'), {
-                'fields': ('is_employee_study', 'employee_study_description')
+                'fields': ('is_employee_study', 'employee_study_description_en', 'employee_study_description_ru')
             }),
         ]
         return fields
