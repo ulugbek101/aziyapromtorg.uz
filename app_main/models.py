@@ -501,7 +501,6 @@ class ProductFeedback(models.Model):
 
 class CompanyFeedback(models.Model):
     company = models.ForeignKey(
-        unique=True,
         to=Company,
         verbose_name=_('Компания'),
         help_text=_('Укажите, к какой компании относится данный отзыв'),
