@@ -4,59 +4,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+          content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <!--  Tailwind CSS CDN link -->
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <!-- Fontawesome icons CDN link -->
+    <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/2bd40b5115.js" crossorigin="anonymous"></script>
 
-    <!-- Material icons CDN link -->
+    <!-- Material Icons -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
-    <!-- Google fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-          rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Tektur:wght@400..900&display=swap"
-          rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Tektur:wght@400..900&display=swap" rel="stylesheet">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/index.css' %}">
 
-    <!-- Sweetalert CDN link -->
+    <!-- Sweetalert -->
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 
-    <!-- EmailJS CDN link-->
-    <script
-            type="text/javascript"
-            src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-    </script>
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-    <title>{% block title %} ALLINTORG {% endblock title %}</title>
+    <title>{% block title %}ALLINTORG{% endblock title %}</title>
 </head>
-<body class="font-inter" style="scroll-behavior: smooth;">
+<body class="font-inter scroll-smooth">
 
 {% if not dealer_cabinet %}
-    {% include 'components/_nav.html' %}
-    {% include 'components/_main_header.html' %}
+    <!-- Sticky Navbar -->
+    <div id="sticky-navbar" class="fixed top-0 z-50 w-full transition-transform duration-300">
+        {% include 'components/_nav.html' %}
+        {% include 'components/_main_header.html' %}
+    </div>
 {% endif %}
 
+<!-- Main Content Block -->
+<div id="main-block" class="transition-all duration-300 mt-[180px]">
+    {% block content %}{% endblock content %}
+</div>
 
-{% block content %} {% endblock content %}
+<!-- Messages -->
 {% include 'components/_messages.html' %}
 
 {% if not dealer_cabinet %}
+    <!-- Floating Chat -->
     <div class="fixed bottom-4 left-4 z-50">
         {% include 'components/_chat.html' %}
     </div>
 
+    <!-- JS Files -->
     <script src="{% static 'js/slider.js' %}"></script>
     <script src="{% static 'js/faq.js' %}"></script>
     <script src="{% static 'js/WebSocket.js' %}"></script>
+
+    <!-- Scroll Navbar Logic -->
+    <script>
+        let lastScrollTop = 0;
+        const navbar = document.getElementById("sticky-navbar");
+        const mainBlock = document.getElementById("main-block");
+
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (scrollTop > lastScrollTop) {
+                // Scrolling down
+                navbar.classList.add("-translate-y-full");
+                mainBlock.classList.remove("mt-[180px]");
+                mainBlock.classList.add("mt-0");
+            } else {
+                // Scrolling up
+                navbar.classList.remove("-translate-y-full");
+                mainBlock.classList.remove("mt-0");
+                mainBlock.classList.add("mt-[180px]");
+            }
+
+            lastScrollTop = Math.max(scrollTop, 0);
+        });
+    </script>
 {% endif %}
 </body>
 </html>
