@@ -7,28 +7,41 @@
                 <span>{{ company.address }}</span>
             </div>
             <div class="flex flex-col gap-2">
-                <p class="font-light">{% trans 'Заказать консультацию' %}:
+                <p class="font-light">
+                    {% trans 'Заказать консультацию' %}:
                     <a href="tel:{{ company.phone_number }}" class="font-normal transition hover:text-red-400">{{ company.formatted_phone_number }}</a>
                 </p>
-                <p class="font-light">{% trans 'Для общих вопросов' %}:
-                    <a href="mailto:{{ company.email }}"
-                       class="font-normal transition hover:text-red-400">{{ company.email }}</a>
+                <p class="font-light">
+                    {% trans 'Для общих вопросов' %}:
+                    <a href="mailto:{{ company.email }}" class="font-normal transition hover:text-red-400">{{ company.email }}</a>
                 </p>
             </div>
         </div>
+
         <div class="flex flex-col items-center gap-2 w-1/6">
             <a href="{% url 'index' %}" class="transition hover:text-orange-500">{% trans 'Главная' %}</a>
             <a href="#nav" class="transition hover:text-orange-500">{% trans 'Услуги' %}</a>
             <a href="{% url 'faq' %}" class="transition hover:text-orange-500">{% trans 'Вопросы и ответы' %}</a>
         </div>
+
         <div class="flex flex-col items-center gap-2 w-1/6">
             <a href="{% url 'requisites' %}" class="transition hover:text-orange-500">{% trans 'Реквизиты' %}</a>
             <a href="{% url 'contacts' %}" class="transition hover:text-orange-500">{% trans 'Контакты' %}</a>
             <a href="{% url 'categories' %}" class="transition hover:text-orange-500">{% trans 'Продукция' %}</a>
         </div>
+
         <div class="w-1/3">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.076828136846!2d69.25692997656179!3d41.27127570318857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8a9912a71acf%3A0x1686b0a02542de4c!2z0YPQu9C40YbQsCDQkdC-0LHRg9GA0LAgNzQsIDEwMDAyMiwg0KLQsNGI0LrQtdC90YIsIFRhc2hrZW50LCDQo9C30LHQtdC60LjRgdGC0LDQvQ!5e1!3m2!1sru!2s!4v1749494533517!5m2!1sru!2s" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>        </div>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.076828136846!2d69.25692997656179!3d41.27127570318857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8a9912a71acf%3A0x1686b0a02542de4c!2z0YPQu9C40YbQsCDQkdC-0LHRg9GA0LAgNzQsIDEwMDAyMiwg0KLQsNGI0LrQtdC90YIsIFRhc2hrZW50LCDQo9C30LHQtdC60LjRgdGC0LDQvQ!5e1!3m2!1sru!2s!4v1749494533517!5m2!1sru!2s"
+                width="100%"
+                height="300"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
         </div>
+    </div>
 
     <div class="container m-auto flex flex-row items-center gap-2">
         <span class="w-full h-[2px] bg-gray-300"></span>
@@ -40,7 +53,7 @@
 
     <div class="container m-auto flex flex-row items-center justify-between">
         <span>{% trans 'Все права защищены' %} © {{ company.established_date|date:"Y" }} - {{ current_year }} {{ company.name }}</span>
-        <span>ИНН: {{ company.inn }}</span>
+        <span>{% trans 'ИНН' %}: {{ company.inn }}</span>
     </div>
 </footer>
 {% include 'components/_developer_info.html' %}

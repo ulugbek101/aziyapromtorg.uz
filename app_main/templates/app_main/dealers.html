@@ -2,38 +2,39 @@
 {% load i18n %}
 
 {% block content %}
-    <section class="py-30 bg-[#f1f1f1]">
-        <div class="container mx-auto flex flex-col gap-10">
-            <div class="flex flex-row items-center justify-between">
-                <div class="flex flex-row items-center gap-2">
-                    <a href="{% url 'index' %}" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
-                    <span class="font-semibold">/</span>
-                    <a href="#!" class="text-lg font-semibold text-gray-800">{% trans 'Дилеры' %}</a>
-                </div>
-                <div class="font-tektur">
-                    <a href="{% url 'contacts' %}"
-                       class="active:scale-90 transition inline-block bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-10 rounded text-xl">
-                        {% trans 'Стать Дилером' %}
-                    </a>
-                    <a href="{% url 'login' %}"
-                       class="active:scale-90 transition inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 px-10 rounded text-xl">
-                        {% trans 'Войти как Дилер' %}
-                    </a>
-                </div>
+<section class="py-30 bg-[#f1f1f1]">
+    <div class="container mx-auto flex flex-col gap-10">
+        <div class="flex flex-row items-center justify-between">
+            <div class="flex flex-row items-center gap-2">
+                <a href="{% url 'index' %}" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+                <span class="font-semibold">/</span>
+                <a href="#!" class="text-lg font-semibold text-gray-800">{% trans 'Дилеры' %}</a>
             </div>
-            <h2 class="font-tektur font-semibold text-7xl">{% trans 'Наши Дилеры' %}</h2>
-            <div class="grid grid-cols-4 gap-5">
-                {% for dealer in dealers %}
-                    <div class="flex flex-col border border-gray-400 rounded-lg overflow-hidden">
-                        <img class="w-full max-h-100 hover:cursor-pointer hover:scale-105 transition duration-500"
-                             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcGrqliLjdm9aXveWhcVNnAELzhFrkuPvcAQ&s"
-                             alt="">
-                        <h2 class="py-4 px-6 text-center text-xl font-tektur text-center">{{ dealer.name }}</h2>
-                    </div>
-                {% endfor %}
+            <div class="font-tektur">
+                <a href="{% url 'contacts' %}"
+                   class="active:scale-90 transition inline-block bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-10 rounded text-xl">
+                    {% trans 'Стать Дилером' %}
+                </a>
+                <a href="{% url 'login' %}"
+                   class="active:scale-90 transition inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 px-10 rounded text-xl">
+                    {% trans 'Войти как Дилер' %}
+                </a>
             </div>
         </div>
+        <h2 class="font-tektur font-semibold text-7xl">{% trans 'Наши Дилеры' %}</h2>
+        <div class="grid grid-cols-4 gap-5">
+            {% for dealer in dealers %}
+                <div class="flex flex-col border border-gray-400 rounded-lg overflow-hidden">
+                    <img class="w-full max-h-100 hover:cursor-pointer hover:scale-105 transition duration-500"
+                         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcGrqliLjdm9aXveWhcVNnAELzhFrkuPvcAQ&s"
+                         alt="">
+                    <h2 class="py-4 px-6 text-center text-xl font-tektur text-center">
+                        {{ dealer.name }} {# Wrap with {% trans %} if the name itself should be translated #}
+                    </h2>
+                </div>
+            {% endfor %}
         </div>
-    </section>
-    {% include 'components/_footer.html' %}
+    </div>
+</section>
+{% include 'components/_footer.html' %}
 {% endblock content %}

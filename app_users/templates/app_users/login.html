@@ -4,22 +4,52 @@
 <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center"
      style="background: url('{% static 'images/auth/login/main.jpg' %}'); background-repeat: repeat; background-position: center;">
     <form action="" method="post" class="flex flex-col gap-4 w-1/4">
+        <!-- Header with back button and title -->
         <div class="flex flex-row items-center grid grid-cols-5">
             <a href="{{ request.META.HTTP_REFERER }}" class="col-span-1 max-w-max border border-gray-700 pt-0.5 pb-1 text-gray-700 active:scale-95 hover:scale-105 transition hover:cursor-pointer px-1.5 rounded-full">
                 <span class="material-icons mt-1">keyboard_arrow_left</span>
             </a>
             <h2 class="col-span-3 text-3xl text-center font-semibold text-gray-600">{% trans 'Вход в кабинет' %}</h2>
-            <divcol-span-1 ></divcol-span-1>
+            <div class="col-span-1"></div>
         </div>
+
         {% csrf_token %}
-        <input autofocus autocomplete="off" type="text" name="username" class="outline-none p-2 border-3 font-semibold border-gray-500 rounded-lg"
-               placeholder="{% trans 'Имя пользователя' %}">
-        <input autocomplete="off" type="password" name="password" class="outline-none p-2 border-3 font-semibold border-gray-500 rounded-lg" placeholder="{% trans 'Пароль' %}">
+
+        <!-- Username -->
+        <label for="username" class="sr-only">{% trans 'Имя пользователя' %}</label>
+        <input
+            id="username"
+            name="username"
+            type="text"
+            required
+            autocomplete="username"
+            autofocus
+            class="outline-none p-2 border border-gray-500 font-semibold rounded-lg"
+            placeholder="{% trans 'Имя пользователя' %}"
+        >
+
+        <!-- Password -->
+        <label for="password" class="sr-only">{% trans 'Пароль' %}</label>
+        <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            class="outline-none p-2 border border-gray-500 font-semibold rounded-lg"
+            placeholder="{% trans 'Пароль' %}"
+        >
+
+        <!-- Messages -->
         {% if messages %}
             {% for message in messages %}
                 <p class="text-center font-semibold text-red-500">{{ message }}</p>
             {% endfor %}
         {% endif %}
-        <button class="focus:outline-blue-700 font-semibold bg-blue-500 text-white py-2 rounded hover:cursor-pointer hover:bg-blue-600 active:scale-95 transition">{% trans 'Войти' %}</button>
+
+        <!-- Submit -->
+        <button class="focus:outline-blue-700 font-semibold bg-blue-500 text-white py-2 rounded hover:cursor-pointer hover:bg-blue-600 active:scale-95 transition">
+            {% trans 'Войти' %}
+        </button>
     </form>
 </div>

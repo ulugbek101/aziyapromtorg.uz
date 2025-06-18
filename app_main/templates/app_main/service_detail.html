@@ -3,35 +3,42 @@
 
 {% block content %}
 <section class="py-30 bg-[#f1f1f1]">
-        <div class="container mx-auto flex flex-col gap-10">
-            <div class="flex flex-row items-center gap-2">
-                <a href="{% url 'index' %}" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
-                <span class="font-semibold">/</span>
-                <a href="{% url 'services' %}" class="text-lg font-semibold text-orange-500">{% trans 'Услуги' %}</a>
-                <span class="font-semibold">/</span>
-                <a href="#!" class="text-lg font-semibold text-gray-800">{{ service.name }}</a>
+    <div class="container mx-auto flex flex-col gap-10">
+        <!-- Breadcrumbs -->
+        <div class="flex flex-row items-center gap-2">
+            <a href="{% url 'index' %}" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+            <span class="font-semibold">/</span>
+            <a href="{% url 'services' %}" class="text-lg font-semibold text-orange-500">{% trans 'Услуги' %}</a>
+            <span class="font-semibold">/</span>
+            <a href="#!" class="text-lg font-semibold text-gray-800">{{ service.name }}</a>
+        </div>
+
+        <!-- Page Title -->
+        <h2 class="font-tektur font-semibold text-7xl">{{ service.name }}</h2>
+
+        <!-- Content -->
+        <div class="flex flex-col gap-15 w-full">
+            <!-- Gallery -->
+            <div class="grid grid-cols-12 gap-2">
+                {% for service_photo in service.servicephoto_set.all %}
+                    <img class="h-full w-full col-span-3" src="{{ service_photo.image.url }}" alt="{{ service.name }}">
+                {% endfor %}
             </div>
-            <h2 class="font-tektur font-semibold text-7xl">{{ service_name }}</h2>
-            <div class="flex flex-col gap-15 w-full">
-                <div class="grid grid-cols-12 gap-2">
-                    {% for service_photo in service.servicephoto_set.all %}
-                        <img class="h-full w-full col-span-3" src="{{ service_photo.image.url }}" alt="{{ service.name }}">
-                    {% endfor %}
-                </div>
-                <div class="text-gray-900 text-lg">
-                    <h2 class="font-tektur font-semibold text-4xl">{{ service.name }}</h2>
-                    <br><br>
-                    {{ service.description|linebreaksbr }}
-                    <br><br>
-                    <p class="my-10 flex items-center gap-5">
-                        {% if service.price %}
-                            <span class="font-tektur font-semibold text-2xl">Цена:</span>
-                            <span class="font-tektur font-semibold text-3xl">{{ service.price|intcomma }} {{ service.currency|upper }}</span>
-                        {% else %}
-                            <span class="italic font-semibold">Цена обговаривается по телефону</span>
-                        {% endif %}
-                    </p>
-                </div>
+
+            <!-- Description & Price -->
+            <div class="text-gray-900 text-lg">
+                <h2 class="font-tektur font-semibold text-4xl">{{ service.name }}</h2>
+                <br><br>
+                {{ service.description|linebreaksbr }}
+                <br><br>
+                <p class="my-10 flex items-center gap-5">
+                    {% if service.price %}
+                        <span class="font-tektur font-semibold text-2xl">{% trans 'Цена:' %}</span>
+                        <span class="font-tektur font-semibold text-3xl">{{ service.price|intcomma }} {{ service.currency|upper }}</span>
+                    {% else %}
+                        <span class="italic font-semibold">{% trans 'Цена обговаривается по телефону' %}</span>
+                    {% endif %}
+                </p>
             </div>
         </div>
     </div>

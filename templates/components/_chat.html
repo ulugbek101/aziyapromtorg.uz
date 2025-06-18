@@ -2,23 +2,23 @@
 <div class="fixed right-4 bottom-4 z-50 flex justify-end">
     <div id="openChatModalBtn"
          class="rounded-full p-4 bg-red-500 hover:ring-3 hover:ring-gray-500 hover:cursor-pointer max-w-max active:scale-80 select-none hover:bg-red-600 transition hover:scale-85 flex items-center">
-        <span class="material-icons text-white font-semibold">chat</span>
+        <span class="material-icons text-white font-semibold">{% trans "chat" %}</span>
     </div>
     <div id="chatModal"
          class="hidden absolute bottom-0 right-0 p-4 rounded-2xl bg-white absolute w-[25rem] h-[40rem] flex flex-col justify-between gap-2">
         <div class="w-full border-b border-b-gray-800 pb-2 flex flex-row items-center gap-2">
             <div id="closeChatModalBtn"
                  class="hover:cursor-pointer hover:bg-gray-500 hover:text-white hover:border-white active:scale-95 transition flex items-center rounded-full border-2 font-semibold border-gray-800 max-w-max p-2 text-gray-800">
-                <span class="material-icons">keyboard_arrow_left</span>
+                <span class="material-icons">{% trans "keyboard_arrow_left" %}</span>
             </div>
             <div class="flex flex-col">
                 <p class="text-sm font-semibold uppercase">{% trans 'Админ' %}</p>
                 <div id="adminStatusContainer1" class="hidden flex flex-row items-center gap-1">
-                    <p class="text-green-500 text-sm">Online</p>
+                    <p class="text-green-500 text-sm">{% trans "Online" %}</p>
                     <span class="animate-ping p-1 bg-green-500 rounded-full"></span>
                 </div>
                 <div id="adminStatusContainer2" class="flex flex-row items-center gap-1">
-                    <p class="text-red-500 text-sm">Offline</p>
+                    <p class="text-red-500 text-sm">{% trans "Offline" %}</p>
                     <span class="p-1 bg-red-500 rounded-full"></span>
                 </div>
             </div>
@@ -47,7 +47,7 @@
             <button type="button"
                     id="sendMessageToSocketBtn"
                     class="px-4 py-4 hover:cursor-pointer bg-blue-500 hover:bg-blue-600 transition active:scale-95 rounded-xl text-white font-semibold flex items-center">
-                <span class="material-icons -rotate-45">send</span>
+                <span class="material-icons -rotate-45">{% trans "send" %}</span>
             </button>
         </div>
     </div>

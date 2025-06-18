@@ -3,26 +3,29 @@
 
 {% block content %}
 <section class="py-30 bg-[#f1f1f1]">
-        <div class="container mx-auto flex flex-col gap-10">
-            <div class="flex flex-row items-center gap-2">
-                <a href="{% url 'index' %}" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
-                <span class="font-semibold">/</span>
-                <a href="#1" class="text-lg font-semibold text-orange-500">{% trans 'О нас' %}</a>
-                <span class="font-semibold">/</span>
-                <a href="#!" class="text-lg font-semibold text-gray-800">{% trans 'Вопросы и ответы' %}</a>
-            </div>
-            <h2 class="font-tektur font-semibold text-7xl">{% trans 'Вопросы и ответы' %}</h2>
-            <br><br>
-            {% for faq in company.faq_set.all %}
-                <div class="flex flex-col gap-5 w-full">
-                <h3 class="font-tektur text-gray-900 text-5xl font-bold">{{ faq.question }}</h3>
+    <div class="container mx-auto flex flex-col gap-10">
+        <div class="flex flex-row items-center gap-2">
+            <a href="{% url 'index' %}" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+            <span class="font-semibold">/</span>
+            <a href="#1" class="text-lg font-semibold text-orange-500">{% trans 'О нас' %}</a>
+            <span class="font-semibold">/</span>
+            <a href="#!" class="text-lg font-semibold text-gray-800">{% trans 'Вопросы и ответы' %}</a>
+        </div>
+        <h2 class="font-tektur font-semibold text-7xl">{% trans 'Вопросы и ответы' %}</h2>
+        <br><br>
+        {% for faq in company.faq_set.all %}
+            <div class="flex flex-col gap-5 w-full">
+                <h3 class="font-tektur text-gray-900 text-5xl font-bold">
+                    {{ faq.question }}
+                    {# Or {% trans faq.question %} if it's marked for translation #}
+                </h3>
                 <hr>
-                <p class="max-w-3/4">
+                <p class="max-w-[75%]">
                     {{ faq.answer }}
+                    {# Or {% trans faq.answer %} if it's marked for translation #}
                 </p>
             </div>
-            {% endfor %}
-        </div>
+        {% endfor %}
     </div>
 </section>
 {% include 'components/_footer.html' %}

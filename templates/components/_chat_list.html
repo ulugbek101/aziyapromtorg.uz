@@ -9,12 +9,12 @@
             <div id="{{ data.ip }}" class="w-full flex flex-row items-center gap-4 justify-between">
                 <div class="flex flex-row items-center justify-between w-full">
                     <span class="font-semibold text-sm text-gray-800">{{ data.fullname|capfirst }}</span>
-                    <span class="text-xs text-gray-800">{{ data.last_online|timesince  }} {% trans 'назад' %}</span>
+                    <span class="text-xs text-gray-800">{{ data.last_online|timesince }} {% trans "назад" %}</span>
                 </div>
                 <span id="unreadMessageIndicator" class="{% if not data.unread_messages_count > 0 %} hidden {% endif %} py-1 px-2.5 rounded-full bg-green-500 text-white font-bold">{{ data.unread_messages_count }}</span>
             </div>
         </div>
     </a>
 {% empty %}
-    <p class="text-center font-semibold">Нет переписок 🙂</p>
+    <p class="text-center font-semibold">{% trans "Нет переписок 🙂" %}</p>
 {% endfor %}
