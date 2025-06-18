@@ -115,7 +115,7 @@ class CategoryAdmin(ModelAdmin):
         return fields
 
     def get_list_filter(self, request):
-        fields = ['name_en', 'name_ru', 'company', 'created_at', 'updated_at']
+        fields = ['name', 'name_en', 'name_ru', 'company', 'created_at', 'updated_at']
         if not request.user.is_superuser and 'company' in fields:
             fields.remove('company')
         return fields
