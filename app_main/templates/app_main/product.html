@@ -185,7 +185,7 @@
                                         {% trans 'Купить в один клик' %}
                                     </a>
                                 {% else %}
-                                    <a href="{% if product.in_stock == 0 %}#!{% else %}tel:{{ product.category.company.phone_number }}{% endif %}"
+                                    <a href="{% if product.in_stock == 0 %}#!{% else %}tel:{{ product.company.phone_number }}{% endif %}"
                                        class="rounded-xl py-2 px-3 text-xl font-semibold font-tektur text-center w-full
                                        {% if product.in_stock > 0 %}
                                            text-white bg-green-500 hover:bg-green-600 active:scale-95

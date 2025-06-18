@@ -1,0 +1,1080 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-18 07:10+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: .\PROJECT\urls.py:10
+msgid "Добро пожаловать на административный сайт компании \"Allintorg\""
+msgstr "Welcome to the administrative site of the company \"Allintorg\""
+
+#: .\app_chat\templates\app_chat\chat_detail.html:5
+msgid "Чат с"
+msgstr "Chat with"
+
+#: .\app_chat\templates\app_chat\chat_detail.html:11
+#: .\app_chat\templates\app_chat\chat_list.html:11
+msgid "Чат с клиентами в реальном времени"
+msgstr "Chat with clients in real time"
+
+#: .\app_chat\templates\app_chat\chat_detail.html:29
+msgid "Онлайн"
+msgstr "Online"
+
+#: .\app_chat\templates\app_chat\chat_detail.html:52
+#: .\templates\components\_chat.html:43
+msgid "Сообщение"
+msgstr "Message"
+
+#: .\app_chat\templates\app_chat\chat_detail.html:59
+#: .\app_main\templates\app_main\index.html:254
+#: .\templates\components\_chat.html:40
+msgid "Отправить"
+msgstr "Send"
+
+#: .\app_chat\templates\app_chat\chat_list.html:5
+msgid "Чаты"
+msgstr "Chats"
+
+#: .\app_chat\templates\app_chat\chat_list.html:18
+#: .\templates\components\_dealer_nav.html:23
+msgid "Выйти"
+msgstr "Logout"
+
+#: .\app_main\admin.py:19 .\app_main\models.py:209
+msgid "Сертификат"
+msgstr "Certificate"
+
+#: .\app_main\admin.py:20 .\app_main\models.py:210
+msgid "Сертификаты"
+msgstr "Certificates"
+
+#: .\app_main\admin.py:60
+msgid "Время"
+msgstr "Time"
+
+#: .\app_main\admin.py:63
+msgid "Соц. сети"
+msgstr "Social media"
+
+msgid "Оставить заявку"
+msgstr "Leave a request"
+
+#: .\app_main\admin.py:66
+msgid "Доп. информация"
+msgstr "Additional information"
+
+#: .\app_main\admin.py:69 .\app_main\models.py:162
+#: .\app_main\templates\app_main\index.html:155
+msgid "Обучение персонала"
+msgstr "Staff training"
+
+#: .\app_main\admin.py:80
+msgid "Свойство продукта"
+msgstr "Product feature"
+
+#: .\app_main\admin.py:81
+msgid "Свойства продукта"
+msgstr "Product features"
+
+#: .\app_main\admin.py:89 .\app_main\admin.py:90
+msgid "Фото продукта"
+msgstr "Product photo"
+
+#: .\app_main\admin.py:98
+msgid "Фото услуги"
+msgstr "Service photo"
+
+#: .\app_main\admin.py:99
+msgid "Фото услуг"
+msgstr "Service photos"
+
+#: .\app_main\admin.py:130
+msgid "Вы не можете добавлять категорию, пока у вас нету компании"
+msgstr "You cannot add a category until you have a company"
+
+#: .\app_main\admin.py:172 .\app_main\templates\app_main\gallery.html:16
+#: .\app_main\templates\app_main\gallery.html:19
+#: .\app_main\templates\app_main\gallery.html:22
+#: .\app_main\templates\app_main\gallery.html:25
+#: .\app_main\templates\app_main\gallery.html:28
+msgid "Изображение"
+msgstr "Image"
+
+#: .\app_main\admin.py:181
+msgid "Вы не можете добавлять продукт, пока у вас нету компании"
+msgstr "You cannot add a product until you have a company"
+
+#: .\app_main\admin.py:191
+msgid "Основная информация о продукте"
+msgstr "Main product information"
+
+#: .\app_main\admin.py:194 .\app_main\templates\app_main\product.html:98
+msgid "Цена"
+msgstr "Price"
+
+#: .\app_main\admin.py:197 .\app_main\templates\app_main\product.html:124
+msgid "Рассрочка"
+msgstr "Installment"
+
+#: .\app_main\admin.py:200 .\app_main\templates\app_main\product.html:143
+msgid "Доставка"
+msgstr "Delivery"
+
+#: .\app_main\admin.py:203
+msgid "Детали"
+msgstr "Details"
+
+#: .\app_main\admin.py:265
+msgid "Вы не можете добавить часто задаваемы вопрос, пока у вас нет компании"
+msgstr "You cannot add a frequently asked question until you have a company"
+
+#: .\app_main\admin.py:301
+msgid "Вы не можете добавлять отзыв о компании, пока у вас нет компании"
+msgstr "You cannot add a company review until you have a company"
+
+#: .\app_main\admin.py:339
+msgid "Вы не можете добавлять услугу, пока у вас нет компании"
+msgstr "You cannot add a service until you have a company"
+
+#: .\app_main\models.py:48
+msgid "Понедельник - Пятница"
+msgstr "Monday - Friday"
+
+#: .\app_main\models.py:49
+msgid "Понедельник - Суббота"
+msgstr "Monday - Saturday"
+
+#: .\app_main\models.py:50
+msgid "Понедельник - Воскресенье"
+msgstr "Monday - Sunday"
+
+#: .\app_main\models.py:55
+msgid "Дилер"
+msgstr "Dealer"
+
+#: .\app_main\models.py:56
+msgid "Владелец компании"
+msgstr "Company owner"
+
+#: .\app_main\models.py:61
+msgid "Название компании"
+msgstr "Company name"
+
+#: .\app_main\models.py:62
+msgid "Например \"Murad Buildings\", не более чем 20 символов"
+msgstr "For example \"Murad Buildings\", no more than 20 characters"
+
+#: .\app_main\models.py:67
+msgid "Электронная почта"
+msgstr "Email"
+
+#: .\app_main\models.py:68
+msgid "Корпоративная почта компании, не более чем 100 символов"
+msgstr "Corporate company email, no more than 100 characters"
+
+#: .\app_main\models.py:73
+msgid "Краткое описание"
+msgstr "Short description"
+
+#: .\app_main\models.py:74
+msgid "Краткое описание компании, не более чем 50 символов"
+msgstr "Short company description, no more than 50 characters"
+
+#: .\app_main\models.py:77
+msgid "Логотип"
+msgstr "Logo"
+
+#: .\app_main\models.py:77
+msgid "Логотип компании"
+msgstr "Company logo"
+
+#: .\app_main\models.py:79
+msgid "Дата основания"
+msgstr "Date of foundation"
+
+#: .\app_main\models.py:80
+msgid "Дата основания компании, например: 2019-11-04"
+msgstr "Company founding date, for example: 2019-11-04"
+
+#: .\app_main\models.py:82 .\app_main\templates\app_main\contacts.html:34
+#: .\app_main\templates\app_main\requisites.html:32
+#: .\templates\components\_footer.html:56
+msgid "ИНН"
+msgstr "TIN"
+
+#: .\app_main\models.py:82
+msgid "ИНН компании"
+msgstr "Company TIN"
+
+#: .\app_main\models.py:86 .\templates\components\_footer.html:6
+msgid "Адрес"
+msgstr "Address"
+
+#: .\app_main\models.py:87
+msgid "Адрес компании или офиса, не более чем 255 символов"
+msgstr "Company or office address, no more than 255 characters"
+
+#: .\app_main\models.py:92
+msgid "Номер телефона"
+msgstr "Phone number"
+
+#: .\app_main\models.py:93
+msgid "Рабочий номер телефона, например: +998996937308, не более чем 13 символов"
+msgstr "Work phone number, for example: +998996937308, no more than 13 characters"
+
+#: .\app_main\models.py:99
+msgid "Рабочие дни"
+msgstr "Working days"
+
+#: .\app_main\models.py:100
+msgid "Выберите рабочие дни"
+msgstr "Select working days"
+
+#: .\app_main\models.py:104
+msgid "Начало рабочего дня"
+msgstr "Start of workday"
+
+#: .\app_main\models.py:105
+msgid "Начало рабочего дня компании, например 09:00"
+msgstr "Company's workday start time, e.g., 09:00"
+
+#: .\app_main\models.py:109
+msgid "Конец рабочего дня"
+msgstr "End of workday"
+
+#: .\app_main\models.py:110
+msgid "Конец рабочего дня, например 18:00"
+msgstr "End of workday, e.g., 18:00"
+
+#: .\app_main\models.py:116
+msgid "Телеграм страница, аккаунт или канал"
+msgstr "Telegram page, account, or channel"
+
+#: .\app_main\models.py:117
+msgid "Ссылка или имя пользователя в Telegram, например: https://t.me/thedevu101"
+msgstr "Telegram link or username, e.g., https://t.me/thedevu101"
+
+#: .\app_main\models.py:123
+msgid "Инстаграм аккаунт"
+msgstr "Instagram account"
+
+#: .\app_main\models.py:124
+msgid "Имя пользователя или ссылка на Instagram, например: https://www.instagram.com/the.dev.u"
+msgstr "Instagram username or link, e.g., https://www.instagram.com/the.dev.u"
+
+#: .\app_main\models.py:130
+msgid "Whatsapp аккаунт"
+msgstr "WhatsApp account"
+
+#: .\app_main\models.py:131
+msgid "Аккаунт Whatsapp, https://wa.me/+998996937308"
+msgstr "WhatsApp account, https://wa.me/+998996937308"
+
+#: .\app_main\models.py:136
+msgid "Описание 1"
+msgstr "Description 1"
+
+#: .\app_main\models.py:137
+msgid "Дополнительное описание компании, это будет показано в шапке главной страницы"
+msgstr "Additional company description to be shown in the main page header"
+
+#: .\app_main\models.py:142
+msgid "Описание 2"
+msgstr "Description 2"
+
+#: .\app_main\models.py:143
+msgid "Дополнительное описание компании, это будет показано в первой части основного описания компании в разделе \"Немного о нас\""
+msgstr "Additional company description shown in the first part of the \"About Us\" section"
+
+#: .\app_main\models.py:149
+msgid "Описание 3"
+msgstr "Description 3"
+
+#: .\app_main\models.py:150
+msgid "Дополнительное описание компании, это будет показано во второй части основного описания компании в разделе \"Немного о нас\""
+msgstr "Additional company description shown in the second part of the \"About Us\" section"
+
+#: .\app_main\models.py:156
+msgid "Основная компания (НЕ ДИЛЕР)"
+msgstr "Main company (NOT A DEALER)"
+
+#: .\app_main\models.py:157
+msgid "Ставьте галочку только в том случае, если эта компания - главная, НЕ ДИЛЕР !"
+msgstr "Check this only if the company is the main one, NOT a DEALER!"
+
+#: .\app_main\models.py:163
+msgid "Имеется ли возможность обучения персонала после оказания ваших услуг клиенту, эта возможность покажется на сайте для клиентов"
+msgstr "Is there an option for staff training after service provision? This will be shown to clients on the site"
+
+#: .\app_main\models.py:170
+msgid "Описание обучения"
+msgstr "Training description"
+
+#: .\app_main\models.py:171
+msgid "Напишите кратко о том, как вы обучите персонал и за какое время, не более чем 100 символов, оно покажется только если включена опция \"Обучение персонала\""
+msgstr "Briefly describe how and how long you will train the staff (max 100 characters); only shown if 'Staff Training' is enabled"
+
+#: .\app_main\models.py:175 .\app_main\models.py:205 .\app_main\models.py:232
+#: .\app_main\models.py:260 .\app_main\models.py:296 .\app_main\models.py:401
+#: .\app_main\models.py:430 .\app_main\models.py:456 .\app_main\models.py:490
+#: .\app_main\models.py:525 .\app_main\models.py:572 .\app_main\models.py:594
+msgid "Время создания"
+msgstr "Created at"
+
+#: .\app_main\models.py:176 .\app_main\models.py:206 .\app_main\models.py:233
+#: .\app_main\models.py:261 .\app_main\models.py:297 .\app_main\models.py:402
+#: .\app_main\models.py:431 .\app_main\models.py:457 .\app_main\models.py:491
+#: .\app_main\models.py:526 .\app_main\models.py:573 .\app_main\models.py:595
+msgid "Время обновления"
+msgstr "Updated at"
+
+#: .\app_main\models.py:184 .\app_main\models.py:196 .\app_main\models.py:219
+#: .\app_main\models.py:275 .\app_main\models.py:311 .\app_main\models.py:506
+#: .\app_main\models.py:541
+msgid "Компания"
+msgstr "Company"
+
+#: .\app_main\models.py:185
+msgid "Компании"
+msgstr "Companies"
+
+#: .\app_main\models.py:197
+msgid "Укажите компанию, к которой относится данный сертификат"
+msgstr "Specify the company to which this certificate belongs"
+
+#: .\app_main\models.py:201
+msgid "Изображение сертификата"
+msgstr "Certificate image"
+
+#: .\app_main\models.py:202
+msgid "Загрузите изображение сертификата"
+msgstr "Upload the certificate image"
+
+#: .\app_main\models.py:220
+msgid "Укажите, к какой компании относится данный вопрос"
+msgstr "Specify which company this question belongs to"
+
+#: .\app_main\models.py:225
+msgid "Заголовок вопроса"
+msgstr "Question title"
+
+#: .\app_main\models.py:226
+msgid "Краткий зашоловок вопросы, не более 250 символов"
+msgstr "Short question title, no more than 250 characters"
+
+#: .\app_main\models.py:229
+msgid "Ответ"
+msgstr "Answer"
+
+#: .\app_main\models.py:230
+msgid "Ответ на вопрос, ограничений на длину - нет"
+msgstr "Answer to the question, no length limitation"
+
+#: .\app_main\models.py:247
+msgid "Доставщик"
+msgstr "Delivery provider"
+
+#: .\app_main\models.py:248
+msgid "Укажите тип доставки, или кто доставит"
+msgstr "Specify the delivery type or the delivery provider"
+
+#: .\app_main\models.py:252
+msgid "Срок минимальной доставки"
+msgstr "Minimum delivery time"
+
+#: .\app_main\models.py:253
+msgid "Укажите срок минимальной доставки (дни), например: 3"
+msgstr "Specify minimum delivery time (days), e.g., 3"
+
+#: .\app_main\models.py:257
+msgid "Срок максимальной доставки"
+msgstr "Maximum delivery time"
+
+#: .\app_main\models.py:258
+msgid "Укажите срок максимальной доставки (дни), например: 5"
+msgstr "Specify maximum delivery time (days), e.g., 5"
+
+#: .\app_main\models.py:276
+msgid "Укажите, к какой компании относится данная категория"
+msgstr "Specify which company this category belongs to"
+
+#: .\app_main\models.py:282
+msgid "Название категории"
+msgstr "Category name"
+
+#: .\app_main\models.py:283
+msgid "Полное название категории для продукта/товара, не более 100 символов"
+msgstr "Full category name for the product/item, no more than 100 characters"
+
+#: .\app_main\models.py:287
+msgid "Название категории (для WEB адреса)"
+msgstr "Category name (for WEB address)"
+
+#: .\app_main\models.py:288 .\app_main\models.py:329 .\app_main\models.py:551
+msgid "Можете его не трогать, оно формируется автоматически"
+msgstr "You can leave this unchanged; it is generated automatically"
+
+#: .\app_main\models.py:293
+msgid "Фото"
+msgstr "Photo"
+
+#: .\app_main\models.py:294
+msgid "Фотография для категории"
+msgstr "Image for the category"
+
+#: .\app_main\models.py:312
+msgid "Укажите, к какой компании относится данный продукт/товар"
+msgstr "Specify which company this product/item belongs to"
+
+#: .\app_main\models.py:317
+msgid "Категория"
+msgstr "Category"
+
+#: .\app_main\models.py:318
+msgid "Укажите, к какой категории относится данный продукт/товар"
+msgstr "Specify which category this product/item belongs to"
+
+#: .\app_main\models.py:323
+msgid "Наименование продукта/товара"
+msgstr "Product/item name"
+
+#: .\app_main\models.py:324
+msgid "Полное наименование продукта/товара, не более 250 символов"
+msgstr "Full name of the product/item, no more than 250 characters"
+
+#: .\app_main\models.py:328
+msgid "Наименование для продукта/товара (для WEB адреса)"
+msgstr "Product/item name (for WEB address)"
+
+#: .\app_main\models.py:332
+msgid "Описание продукта/товара"
+msgstr "Product/item description"
+
+#: .\app_main\models.py:333
+msgid "Описание продукта/товара, ограничений на длину - нет"
+msgstr "Product/item description, no length limitations"
+
+#: .\app_main\models.py:336 .\app_main\templates\app_main\product.html:69
+msgid "В наличии"
+msgstr "In stock"
+
+#: .\app_main\models.py:337
+msgid "Укажите, сколько имеется этого товара в наличии"
+msgstr "Specify how many items are in stock"
+
+#: .\app_main\models.py:341
+msgid "На скидке/акции"
+msgstr "On discount/promotion"
+
+#: .\app_main\models.py:342
+msgid ""
+"Укажите, находится ли товар на скидке/акции, тогда будет показваться "
+"скидочная цена и основная цена будет зачёркнута"
+msgstr ""
+"Indicate whether the product is on discount/promotion; the discounted price will be shown and the original price will be crossed out"
+
+#: .\app_main\models.py:348
+msgid "Цена продукта/товара"
+msgstr "Product/item price"
+
+#: .\app_main\models.py:349
+msgid "Цена продукта/товара, не более 12 цифр, например: 999999999999.00"
+msgstr "Product/item price, no more than 12 digits, e.g., 999999999999.00"
+
+#: .\app_main\models.py:355
+msgid "Скидочная цена продукта/товара"
+msgstr "Discounted price of the product/item"
+
+#: .\app_main\models.py:356
+msgid ""
+"Скидочная цена продукта/товара, не более 12 цифр, например: 999999999999.00"
+msgstr "Discounted price of the product/item, no more than 12 digits, e.g., 999999999999.00"
+
+#: .\app_main\models.py:362 .\app_main\models.py:569
+msgid "Валюта"
+msgstr "Currency"
+
+#: .\app_main\models.py:363
+msgid "Валюта, на котором продается товар"
+msgstr "Currency in which the product is sold"
+
+#: .\app_main\models.py:367
+msgid "Имеется ли рассрочка для этого продукта/товара"
+msgstr "Is installment available for this product/item"
+
+#: .\app_main\models.py:368
+msgid "Имеется ли рассрочка для этого продукт/товар"
+msgstr "Is installment available for this product/item"
+
+#: .\app_main\models.py:374
+msgid "Цена рассрочки для продукта/товара за месяц"
+msgstr "Monthly installment price for the product/item"
+
+#: .\app_main\models.py:376
+msgid ""
+"Цена рассрочки для продукта/товара, не более 12 цифр, только сумма, "
+"покажется как: 1 200 000 / мес"
+msgstr ""
+"Installment price for the product/item, no more than 12 digits, only the amount, will be shown like: 1 200 000 / month"
+
+#: .\app_main\models.py:380
+msgid "Период рассрочки для продукта/товара"
+msgstr "Installment period for the product/item"
+
+#: .\app_main\models.py:381
+msgid ""
+"Период рассрочки для продукта/товара, на какой период товар отдатся в "
+"рассрочку, например 12, покажется как 12 месяц"
+msgstr ""
+"Installment period for the product/item, e.g., 12 will be shown as 12 months"
+
+#: .\app_main\models.py:386
+msgid "Имеется ли доставка для этого продукта/товара"
+msgstr "Is delivery available for this product/item"
+
+#: .\app_main\models.py:387
+msgid "Укажите, можно ли доставить этот продукт/товар до двери/махали"
+msgstr "Specify whether this product/item can be delivered to door/neighborhood"
+
+#: .\app_main\models.py:393
+msgid "Тип доставки"
+msgstr "Delivery type"
+
+#: .\app_main\models.py:394
+msgid "Укажите способ достакви"
+msgstr "Specify the delivery method"
+
+#: .\app_main\models.py:398
+msgid "Расстояние до бесплатной доставки"
+msgstr "Distance for free delivery"
+
+#: .\app_main\models.py:399
+msgid "Укажите расстояние до бесплатной доставки для этого товара"
+msgstr "Specify the distance for free delivery for this item"
+
+#: .\app_main\models.py:417
+msgid "Продукт/товар"
+msgstr "Product/item"
+
+#: .\app_main\models.py:418
+msgid "Укажите, к какому продукту/товару отноится даноое свойство"
+msgstr "Specify which product/item this property belongs to"
+
+#: .\app_main\models.py:422
+msgid "Характеристка"
+msgstr "Specification"
+
+#: .\app_main\models.py:423
+msgid "Наименование характеристики, паример \"Вес\""
+msgstr "Specification name, e.g., \"Weight\""
+
+#: .\app_main\models.py:427
+msgid "Значение"
+msgstr "Value"
+
+#: .\app_main\models.py:428
+msgid "Значение характеристики, паример \"50кг\""
+msgstr "Specification value, e.g., \"50kg\""
+
+#: .\app_main\models.py:448 .\app_main\models.py:471
+msgid "Продукт"
+msgstr "Product"
+
+#: .\app_main\models.py:449
+msgid "Укажите, к какому продукту относится данное фото"
+msgstr "Specify which product this photo belongs to"
+
+#: .\app_main\models.py:472
+msgid "Укажите, к какому продукту относится данный отзыв"
+msgstr "Specify which product this review belongs to"
+
+#: .\app_main\models.py:477 .\app_main\models.py:512
+msgid "ФИО"
+msgstr "Full name"
+
+#: .\app_main\models.py:478 .\app_main\models.py:513
+msgid "Полное имя человека, оставивший отзыв, не более 250 символов"
+msgstr "Full name of the person who left the review, no more than 250 characters"
+
+#: .\app_main\models.py:481 .\app_main\models.py:516
+msgid "Текст отзыва"
+msgstr "Review text"
+
+#: .\app_main\models.py:482 .\app_main\models.py:517
+msgid "Текст отзыва, ограничений на длину - нет"
+msgstr "Review text, no length limitation"
+
+#: .\app_main\models.py:486 .\app_main\models.py:521
+msgid "Видимость"
+msgstr "Visibility"
+
+#: .\app_main\models.py:487 .\app_main\models.py:522
+msgid ""
+"Укажите статус публикации, после публикации оно станет видным для всех, если "
+"хотите убрать отзыв - вместо того, что бы удалить отзыв, просто отключите "
+"эту галочку"
+msgstr ""
+"Specify the publication status. After publishing, it will become visible to all. If you want to hide the review, disable the checkbox instead of deleting it"
+
+#: .\app_main\models.py:507
+msgid "Укажите, к какой компании относится данный отзыв"
+msgstr "Specify which company this review belongs to"
+
+#: .\app_main\models.py:542
+msgid "Укажите, к какой компании относится данная услуга"
+msgstr "Specify which company this service belongs to"
+
+#: .\app_main\models.py:546
+msgid "Название услуги"
+msgstr "Service name"
+
+#: .\app_main\models.py:547
+msgid "Полное наименование услуги, не более 250 символов"
+msgstr "Full service name, no more than 250 characters"
+
+#: .\app_main\models.py:550
+msgid "Название для интернет адреса (для WEB адреса)"
+msgstr "Name for internet address (WEB address)"
+
+#: .\app_main\models.py:554
+msgid "Подробное описание услуги"
+msgstr "Detailed description of the service"
+
+#: .\app_main\models.py:555
+msgid "Опишите, что вы предлагаете, ограничение на длину текста - нет"
+msgstr "Describe what you offer, no text length limit"
+
+#: .\app_main\models.py:561
+msgid "Цена услуги"
+msgstr "Service price"
+
+#: .\app_main\models.py:562
+msgid ""
+"Цена услуги, не более 12 цифр, например: 999999999999.00, оставьте пустой "
+"если хотите показать текст \"Обговаривается\" на странице услуги"
+msgstr ""
+"Service price, no more than 12 digits, e.g., 999999999999.00. Leave empty "
+"if you want to display \"Negotiable\" on the service page"
+
+#: .\app_main\models.py:570
+msgid "Валюта, на котором будет оказваться услуга"
+msgstr "Currency in which the service will be provided"
+
+#: .\app_main\models.py:587
+msgid "Тип сервиса"
+msgstr "Service type"
+
+#: .\app_main\models.py:588
+msgid "Укажите, к какому сервису относится данное фото"
+msgstr "Specify which service this photo belongs to"
+
+#: .\app_main\templates\app_main\categories.html:8
+#: .\app_main\templates\app_main\category_products.html:8
+#: .\app_main\templates\app_main\contacts.html:8
+#: .\app_main\templates\app_main\dealers.html:9
+#: .\app_main\templates\app_main\faq.html:8
+#: .\app_main\templates\app_main\gallery.html:8
+#: .\app_main\templates\app_main\product.html:9
+#: .\app_main\templates\app_main\requisites.html:9
+#: .\app_main\templates\app_main\reviews.html:9
+#: .\app_main\templates\app_main\service_detail.html:9
+#: .\app_main\templates\app_main\services.html:9
+#: .\templates\components\_dealer_nav.html:13
+#: .\templates\components\_footer.html:22
+#: .\templates\components\_main_header.html:18
+msgid "Главная"
+msgstr "Home"
+
+#: .\app_main\templates\app_main\categories.html:10
+#: .\app_main\templates\app_main\category_products.html:10
+#: .\app_main\templates\app_main\product.html:11
+msgid "Все категории"
+msgstr "All categories"
+
+#: .\app_main\templates\app_main\categories.html:12
+#: .\templates\components\_footer.html:30
+#: .\templates\components\_main_header.html:52
+msgid "Продукция"
+msgstr "Products"
+
+#: .\app_main\templates\app_main\categories.html:21
+msgid "Кол-во товаров"
+msgstr "Number of products"
+
+#: .\app_main\templates\app_main\category_products.html:14
+#: .\templates\components\_dealer_nav.html:15
+msgid "Товары"
+msgstr "Products"
+
+#: .\app_main\templates\app_main\category_products.html:29
+msgid "Пусто"
+msgstr "Empty"
+
+#: .\app_main\templates\app_main\category_products.html:30
+msgid "Товаров не найдено"
+msgstr "No products found"
+
+#: .\app_main\templates\app_main\contacts.html:10
+#: .\app_main\templates\app_main\faq.html:10
+#: .\app_main\templates\app_main\requisites.html:11
+#: .\app_main\templates\app_main\reviews.html:11
+#: .\templates\components\_main_header.html:21
+msgid "О нас"
+msgstr "About us"
+
+#: .\app_main\templates\app_main\contacts.html:12
+#: .\app_main\templates\app_main\contacts.html:14
+#: .\templates\components\_footer.html:29
+#: .\templates\components\_main_header.html:49
+msgid "Контакты"
+msgstr "Contacts"
+
+#: .\app_main\templates\app_main\contacts.html:23
+msgid "с"
+msgstr "from"
+
+#: .\app_main\templates\app_main\contacts.html:24
+msgid "до"
+msgstr "to"
+
+#: .\app_main\templates\app_main\dealers.html:11
+#: .\templates\components\_main_header.html:53
+msgid "Дилеры"
+msgstr "Dealers"
+
+#: .\app_main\templates\app_main\dealers.html:16
+msgid "Стать Дилером"
+msgstr "Become a Dealer"
+
+#: .\app_main\templates\app_main\dealers.html:20
+msgid "Войти как Дилер"
+msgstr "Login as Dealer"
+
+#: .\app_main\templates\app_main\dealers.html:24
+msgid "Наши Дилеры"
+msgstr "Our Dealers"
+
+#: .\app_main\templates\app_main\faq.html:12
+#: .\app_main\templates\app_main\faq.html:14
+#: .\templates\components\_footer.html:24
+#: .\templates\components\_main_header.html:50
+msgid "Вопросы и ответы"
+msgstr "FAQ"
+
+#: .\app_main\templates\app_main\gallery.html:10
+#: .\app_main\templates\app_main\gallery.html:12
+msgid "Галерея"
+msgstr "Gallery"
+
+#: .\app_main\templates\app_main\index.html:63
+msgid "популярная продукция"
+msgstr "Popular products"
+
+#: .\app_main\templates\app_main\index.html:92
+#: .\app_main\templates\app_main\index.html:96
+msgid "почему мы ?"
+msgstr "Why us?"
+
+#: .\app_main\templates\app_main\index.html:98
+msgid ""
+"Потому что мы ценим ваше время и бюджет, предлагаем прозрачные условия "
+"сотрудничества, четкое соблюдение сроков и оптимальное соотношение цены и "
+"качества. Доверьтесь нам и убедитесь сами!"
+msgstr ""
+"Because we value your time and budget, offer transparent cooperation terms, "
+"strict adherence to deadlines, and the best value for money. Trust us and see for yourself!"
+
+#: .\app_main\templates\app_main\index.html:106
+msgid "Высокое качество"
+msgstr "High quality"
+
+#: .\app_main\templates\app_main\index.html:108
+msgid ""
+"Поставляем только надежное и проверенное оборудование, соответствующее "
+"высоким стандартам качества."
+msgstr ""
+"We supply only reliable and proven equipment that meets high quality standards."
+
+#: .\app_main\templates\app_main\index.html:115
+msgid "Доступные цены"
+msgstr "Affordable prices"
+
+#: .\app_main\templates\app_main\index.html:117
+msgid ""
+"Предлагаем выгодные цены на все виды промышленного оборудования. Работаем "
+"напрямую с производителями!"
+msgstr ""
+"We offer competitive prices for all types of industrial equipment. We work directly with manufacturers!"
+
+#: .\app_main\templates\app_main\index.html:124
+msgid "Быстрая доставка"
+msgstr "Fast delivery"
+
+#: .\app_main\templates\app_main\index.html:126
+msgid ""
+"Сотрудничаем с надежными транспортными компаниями и гарантируем быструю "
+"доставку!"
+msgstr ""
+"We work with reliable transport companies and guarantee fast delivery!"
+
+#: .\app_main\templates\app_main\index.html:133
+msgid "Широкий ассортимент"
+msgstr "Wide assortment"
+
+#: .\app_main\templates\app_main\index.html:135
+msgid ""
+"Предлагаем обширный выбор промышленного оборудования от ведущих "
+"производителей."
+msgstr ""
+"We offer a wide range of industrial equipment from leading manufacturers."
+
+#: .\app_main\templates\app_main\index.html:147
+#: .\app_main\templates\app_main\index.html:182
+msgid "немного о нас"
+msgstr "A little about us"
+
+#: .\app_main\templates\app_main\index.html:167
+msgid "Подробнее"
+msgstr "Read more"
+
+#: .\app_main\templates\app_main\index.html:174
+msgid "Телефон:"
+msgstr "Phone:"
+
+#: .\app_main\templates\app_main\index.html:192
+msgid "Наши лицензии и сертификаты"
+msgstr "Our licenses and certificates"
+
+#: .\app_main\templates\app_main\index.html:208
+msgid "часто задаваемые вопросы"
+msgstr "Frequently Asked Questions"
+
+#: .\app_main\templates\app_main\index.html:210
+msgid ""
+"Остались вопросы ? Здесь вы найдете ответы на самые частые вопросы наших "
+"клиентов. Если вы не нашли нужную информацию, свяжитесь с нами, и мы с "
+"удовольствием вам поможем!"
+msgstr ""
+"Still have questions? Here you will find answers to the most common questions from our clients. "
+"If you didn't find the information you need, contact us — we’ll be happy to help!"
+
+#: .\app_main\templates\app_main\index.html:230
+msgid "Остались вопросы ? Свяжитесь с Нами !"
+msgstr "Still have questions? Contact us!"
+
+msgid "Ваше имя"
+msgstr "Your name"
+
+msgid "Ваш номер телефона"
+msgstr "Your phone number"
+
+msgid "Ваш почтовый адрес: example@example.com"
+msgstr "Your email address: example@example.com"
+
+msgid "Тема обращения"
+msgstr "Subject of the message"
+
+msgid "Я согласен(а) с обработкой персональных данных"
+msgstr "I agree to the processing of personal data"
+
+msgid "Телефон"
+msgstr "Phone"
+
+msgid "Наша почта"
+msgstr "Our email"
+
+msgid "отзывы"
+msgstr "reviews"
+
+msgid "Успешно отправлено!"
+msgstr "Successfully sent!"
+
+msgid "Ответим в течение 24 часов!"
+msgstr "We will respond within 24 hours!"
+
+msgid "Ошибка!"
+msgstr "Error!"
+
+msgid "Что-то пошло не так, попробуйте позже..."
+msgstr "Something went wrong, please try again later..."
+
+msgid "Хорошо"
+msgstr "OK"
+
+msgid "Поставщик"
+msgstr "Supplier"
+
+msgid "шт"
+msgstr "pcs"
+
+msgid "Обговаривается по телефону"
+msgstr "Discussed by phone"
+
+msgid "мес."
+msgstr "mo."
+
+msgid ""
+"\n"
+"                                                От %(min)s до %(max)s рабочих дней\n"
+"                                            "
+msgstr ""
+"\n"
+"                                                From %(min)s to %(max)s business days\n"
+"                                            "
+
+msgid ""
+"\n"
+"                                                До %(range)s км.\n"
+"                                            "
+msgstr ""
+"\n"
+"                                                Up to %(range)s km\n"
+"                                            "
+
+msgid "БЕСПЛАТНО"
+msgstr "FREE"
+
+msgid "Купить в рассрочку"
+msgstr "Buy in installments"
+
+msgid "Купить в один клик"
+msgstr "Buy in one click"
+
+msgid "Связаться"
+msgstr "Contact"
+
+msgid "Реквизиты"
+msgstr "Company details"
+
+msgid ""
+"\n"
+"                    Компания %(name)s\n"
+"                "
+msgstr ""
+"\n"
+"                    Company %(name)s\n"
+"                "
+
+msgid "Юридический адрес"
+msgstr "Legal address"
+
+msgid "Отзывы"
+msgstr "Reviews"
+
+msgid "Полное имя:"
+msgstr "Full name:"
+
+msgid "Отзыв:"
+msgstr "Review:"
+
+msgid "Оставить отзыв"
+msgstr "Leave a review"
+
+msgid "Услуги"
+msgstr "Services"
+
+msgid "Цена:"
+msgstr "Price:"
+
+msgid "Цена обговаривается по телефону"
+msgstr "Price discussed by phone"
+
+msgid "Все услуги"
+msgstr "All services"
+
+msgid "Отзыв отправлен, благодарим вас за ваше мнение"
+msgstr "Review sent, thank you for your feedback"
+
+msgid "Форма заполнена неверно"
+msgstr "Form filled out incorrectly"
+
+msgid "Personal info"
+msgstr "Personal info"
+
+msgid "Important dates"
+msgstr "Important dates"
+
+msgid "Permissions"
+msgstr "Permissions"
+
+msgid "Вход в кабинет"
+msgstr "Login to your account"
+
+msgid "Имя пользователя"
+msgstr "Username"
+
+msgid "Пароль"
+msgstr "Password"
+
+msgid "Войти"
+msgstr "Log in"
+
+msgid "Неверный email или пароль"
+msgstr "Invalid email or password"
+
+msgid "chat"
+msgstr "chat"
+
+msgid "keyboard_arrow_left"
+msgstr "keyboard_arrow_left"
+
+msgid "Админ"
+msgstr "Admin"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Что бы начать беседу, давайте сперва познакомимся"
+msgstr "To start the conversation, let’s get acquainted first"
+
+msgid "Полное имя"
+msgstr "Full name"
+
+msgid "Необходимо минимум 3 символа"
+msgstr "At least 3 characters required"
+
+msgid "send"
+msgstr "send"
+
+msgid "назад"
+msgstr "back"
+
+msgid "Нет переписок 🙂"
+msgstr "No conversations 🙂"
+
+msgid "LOGO"
+msgstr "LOGO"
+
+msgid "Категории"
+msgstr "Categories"
+
+msgid "Данные компании"
+msgstr "Company information"
+
+msgid "Разработано"
+msgstr "Developed by"
+
+msgid "Заказать консультацию"
+msgstr "Request a consultation"
+
+msgid "Для общих вопросов"
+msgstr "For general inquiries"
+
+msgid "Все права защищены"
+msgstr "All rights reserved"
