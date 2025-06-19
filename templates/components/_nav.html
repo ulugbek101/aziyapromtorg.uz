@@ -1,45 +1,144 @@
-{% load i18n %}
+{% load i18n static %}  {# keep your existing loads #}
 
-<div class="bg-white border-b border-gray-200 py-4 px-14 text-gray-600">
-    <div class="grid grid-cols-4 mx-auto flex flex-col md:flex-row justify-between items-center">
-        <div class="col-span-1 flex flex-row items-center justify-start space-x-4 mb-2 md:mb-0">
-            <span>{% trans 'Соц. сети' %}:</span>
-            <div class="flex flex-row items-center gap-3">
-                <a href="{{ company.telegram }}" class="text-gray-400 hover:text-blue-500 text-2xl">
-                    <i class="fa-solid fa-paper-plane"></i>
-                </a>
-                <span class="w-1 h-1 rounded-full bg-black opacity-50"></span>
-                <a href="{{ company.instagram }}" class="text-gray-400 hover:text-red-600 text-2xl">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <span class="w-1 h-1 rounded-full bg-black opacity-50"></span>
-                <a href="{{ company.whatsapp }}" class="text-gray-400 hover:text-green-700 text-2xl">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-            </div>
-        </div>
-        
-        <div class="col-span-2 mb-2 md:mb-0 gap-3 flex flex-row items-center mx-auto">
-            <div class="flex flex-row items-center justify-center gap-5">
-                <i class="far fa-clock text-orange-500 text-2xl"></i>
-                <span>{{ company.get_work_days_display }}, {{ company.work_start_time|time:"H:i" }} - {{ company.work_end_time|time:"H:i" }}</span>
-            </div>
-            {% get_available_languages as LANGUAGES %}
-            {% get_current_language as CURRENT_LANGUAGE %}
-            <div class="flex flex-row items-center font-semibold rounded">
-                {% for code, lang in LANGUAGES %}
-                    <form method="post" action="{% url 'set_language' %}" class="rounded p-2 hover:cursor-pointer transition hover:bg-orange-200 {% if code == CURRENT_LANGUAGE %} hover:bg-orange-500 bg-orange-500 text-white {% endif %}">
-                        {% csrf_token %}
-                        <input type="hidden" value="{{ code }}" name="language">
-                        <button type="submit" class="hover:cursor-pointer">{{ code|upper }}</button>
-                    </form>
-                {% endfor %}
-            </div>
-        </div>
-        
-        <div class="col-span-1 flex flex-row items-center justify-end gap-2">
-            <i class="fas fa-map-marker-alt text-red-500 text-2xl"></i>
-            <span>{{ company.address }}</span>
-        </div>
+<!-- Top‑level nav wrapper -->
+<nav id="site-nav" class="bg-white border-b border-gray-200 text-gray-600">
+
+  <!-- ─────────── ① MOBILE HEADER (visible < 2xl) ─────────── -->
+  <div class="flex items-center justify-between px-4 py-1 2xl:hidden">
+    <!-- Logo + company name -->
+    <div class="flex flex-col items-start sm:flex-row sm:items-center space-x-2">
+      <!-- Replace the SVG with your real logo path -->
+      <img src="{{ company.logo.url }}" alt="logo" class="w-16 h-16" />
+      <span class="font-semibold text-xs sm:text-lg whitespace-nowrap">{{ company.name }}</span>
     </div>
-</div>
+
+    <!-- Burger button -->
+    <button id="burger-btn" class="text-3xl focus:outline-none">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- ─────────── ② DESKTOP BAR (visible at ≥2xl) ─────────── -->
+  <div
+    class="hidden 2xl:grid 2xl:grid-cols-4 2xl:items-center 2xl:justify-between 2xl:px-14 2xl:py-4">
+
+    <!-- ① Social links -->
+    <div class="col-span-1 flex items-center space-x-4">
+      <span>{% trans 'Соц. сети' %}:</span>
+      <div class="flex items-center gap-3">
+        <a href="{{ company.telegram }}" class="text-gray-400 hover:text-blue-500 text-2xl">
+          <i class="fa-solid fa-paper-plane"></i>
+        </a>
+        <span class="w-1 h-1 rounded-full bg-black opacity-50"></span>
+        <a href="{{ company.instagram }}" class="text-gray-400 hover:text-red-600 text-2xl">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <span class="w-1 h-1 rounded-full bg-black opacity-50"></span>
+        <a href="{{ company.whatsapp }}" class="text-gray-400 hover:text-green-700 text-2xl">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- ② Work hours + language switcher -->
+    <div class="col-span-2 flex items-center gap-6 justify-center">
+      <div class="flex items-center gap-3">
+        <i class="far fa-clock text-orange-500 text-2xl"></i>
+        <span>
+          {{ company.get_work_days_display }}, {{ company.work_start_time|time:"H:i" }} –
+          {{ company.work_end_time|time:"H:i" }}
+        </span>
+      </div>
+
+      {% get_available_languages as LANGUAGES %}
+      {% get_current_language as CURRENT_LANGUAGE %}
+      <div class="flex items-center font-semibold rounded">
+        {% for code, lang in LANGUAGES %}
+          <form method="post" action="{% url 'set_language' %}"
+                class="rounded p-2 transition hover:bg-orange-200 {% if code == CURRENT_LANGUAGE %}bg-orange-500 text-white hover:bg-orange-500{% endif %}">
+            {% csrf_token %}
+            <input type="hidden" name="language" value="{{ code }}">
+            <button type="submit">{{ code|upper }}</button>
+          </form>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ③ Address -->
+    <div class="col-span-1 flex items-center justify-end gap-2">
+      <i class="fas fa-map-marker-alt text-red-500 text-2xl"></i>
+      <span>{{ company.address }}</span>
+    </div>
+  </div>
+
+  <!-- ─────────── ③ MOBILE DRAWER (slide‑in) ─────────── -->
+  <div
+    id="mobile-drawer"
+    class="fixed inset-y-0 left-0 w-80 max-w-[100%] bg-white transform -translate-x-full transition-transform duration-300 z-50 2xl:hidden">
+
+    <!-- Drawer header -->
+    <div class="flex items-center justify-between px-4 py-1 border-b h-1/5">
+      <div class="flex flex-col items-start space-x-2">
+        <img src="{{ company.logo.url }}" alt="logo" class="w-16 h-16" />
+        <span class="font-semibold text-xs">{{ company.name }}</span>
+      </div>
+      <button id="drawer-close" class="text-2xl">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Drawer links -->
+    <nav class="flex flex-col justify-between space-y-5 px-6 py-6 overflow-y-auto h-4/5">
+      <!-- Example links – replace or generate dynamically -->
+      <div class="flex flex-col gap-2">
+          <a href="{% url 'index' %}"      class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Главная'   %}</a>
+          <hr class="opacity-20">
+          <a href="{% url 'requisites' %}"     class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Реквизиты'     %}</a>
+          <hr class="opacity-20">
+          <a href="{% url 'reviews' %}"     class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Отзывы'     %}</a>
+          <hr class="opacity-20">
+          <a href="{% url 'services' %}"  class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Услуги'    %}</a>
+          <hr class="opacity-20">
+          <a href="{% url 'contacts' %}"  class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Контакты'  %}</a>
+          <hr class="opacity-20">
+      </div>
+
+      <!-- Spacer pushes language switcher to bottom -->
+      <div class="mt-auto">
+      <!-- Language switcher (mobile) -->
+          <div class="border-t pt-2 w-full">
+            <div class="flex justify-center space-x-3">
+              {% for code, lang in LANGUAGES %}
+                <form method="post" action="{% url 'set_language' %}"
+                      class="rounded p-2 transition hover:bg-orange-200 {% if code == CURRENT_LANGUAGE %}bg-orange-500 text-white hover:bg-orange-500{% endif %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="language" value="{{ code }}">
+                  <button type="submit">{{ code|upper }}</button>
+                </form>
+              {% endfor %}
+            </div>
+          </div>
+      </div>
+    </nav>
+  </div>
+</nav>
+
+<!-- ─────────── ④ TINY JS TO TOGGLE DRAWER ─────────── -->
+<script>
+  (function () {
+    const burger  = document.getElementById('burger-btn');
+    const drawer  = document.getElementById('mobile-drawer');
+    const close   = document.getElementById('drawer-close');
+
+    function openDrawer()  { drawer.classList.remove('-translate-x-full'); }
+    function closeDrawer() { drawer.classList.add('-translate-x-full'); }
+
+    burger?.addEventListener('click', openDrawer);
+    close?.addEventListener('click', closeDrawer);
+
+    // Close drawer on link click (optional)
+    drawer.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', closeDrawer)
+    );
+  })();
+</script>
