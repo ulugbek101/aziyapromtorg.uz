@@ -74,7 +74,7 @@
   <!-- ─────────── ③ MOBILE DRAWER (slide‑in) ─────────── -->
   <div
     id="mobile-drawer"
-    class="fixed inset-y-0 left-0 w-80 max-w-[100%] bg-white transform -translate-x-full transition-transform duration-300 z-50 2xl:hidden">
+    class="z-50 fixed inset-y-0 left-0 w-80 max-w-[100%] bg-white transform -translate-x-full transition-transform duration-300 z-50 2xl:hidden">
 
     <!-- Drawer header -->
     <div class="flex items-center justify-between px-4 py-1 border-b h-1/5">
@@ -106,6 +106,22 @@
       <!-- Spacer pushes language switcher to bottom -->
       <div class="mt-auto">
       <!-- Language switcher (mobile) -->
+
+        <div class="flex flex-col items-center gap-4">
+            <a href="tel:+998712097020" class="flex flex-row items-center">
+                <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center mr-3">
+                    <span class="material-icons !text-sm text-white">call</span>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-600">Телефон:</p>
+                    <p class="font-semibold text-xs font-tektur">+998 (71) 209-70-20</p>
+                </div>
+            </a>
+            <div class="w-full mb-4">
+              <p class="text-center">{{ company.get_work_days_display }}</p>
+              <p class="text-center flex flex-row gap-2 items-center justify-center"><i class="far fa-clock text-orange-500 text-xs"></i> {{ company.work_start_time|time:"H:i" }} – {{ company.work_end_time|time:"H:i" }}</p>
+            </div>
+        </div>
           <div class="border-t pt-2 w-full">
             <div class="flex justify-center space-x-3">
               {% for code, lang in LANGUAGES %}
