@@ -1,7 +1,7 @@
 {% load i18n %}
-<footer class="py-20 bg-[#f1f1f1] flex flex-col gap-20">
-    <div class="container m-auto flex flex-row items-center justify-between">
-        <div class="flex flex-col gap-5 w-1/3">
+<footer class="py-5 lg:py-10 2xl:py-20 bg-[#f1f1f1] flex flex-col gap-10 md:gap-20">
+    <div class="px-4 w-full flex flex-col md:flex-row justify-center">
+        <div class="flex flex-col gap-5 w-full xl:w-1/3 flex-wrap text-center">
             <div class="flex flex-col gap-2">
                 <p class="font-light">{% trans 'Адрес' %}:</p>
                 <span>{{ company.address }}</span>
@@ -17,20 +17,21 @@
                 </p>
             </div>
         </div>
-
-        <div class="flex flex-col items-center gap-2 w-1/6">
+        <br class="md:hidden">
+        <br class="md:hidden">
+        <div class="flex flex-col items-center gap-2 w-full xl:w-1/6">
             <a href="{% url 'index' %}" class="transition hover:text-orange-500">{% trans 'Главная' %}</a>
             <a href="#nav" class="transition hover:text-orange-500">{% trans 'Услуги' %}</a>
             <a href="{% url 'faq' %}" class="transition hover:text-orange-500">{% trans 'Вопросы и ответы' %}</a>
         </div>
 
-        <div class="flex flex-col items-center gap-2 w-1/6">
+        <div class="flex flex-col items-center gap-2 w-full xl:w-1/6">
             <a href="{% url 'requisites' %}" class="transition hover:text-orange-500">{% trans 'Реквизиты' %}</a>
             <a href="{% url 'contacts' %}" class="transition hover:text-orange-500">{% trans 'Контакты' %}</a>
             <a href="{% url 'categories' %}" class="transition hover:text-orange-500">{% trans 'Продукция' %}</a>
         </div>
 
-        <div class="w-1/3">
+        <div class="hidden xl:block w-full xl:w-1/3">
             <iframe
                     src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2998.2757716989427!2d69.24503776044594!3d41.28110225234832!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDHCsDE2JzUyLjMiTiA2OcKwMTQnNDEuMyJF!5e0!3m2!1sru!2s!4v1750214459949!5m2!1sru!2s"
                     width="100%"
@@ -43,7 +44,19 @@
         </div>
     </div>
 
-    <div class="container m-auto flex flex-row items-center gap-2">
+    <div class="xl:hidden w-full px-2 md:px-4">
+            <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2998.2757716989427!2d69.24503776044594!3d41.28110225234832!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDHCsDE2JzUyLjMiTiA2OcKwMTQnNDEuMyJF!5e0!3m2!1sru!2s!4v1750214459949!5m2!1sru!2s"
+                    width="100%"
+                    height="300"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+    <div class="container px-4 2xl:px-0 w-full m-auto flex flex-row items-center gap-2">
         <span class="w-full h-[2px] bg-gray-300"></span>
         <a href="#nav" class="rounded-full py-2 px-3 flex items-center text-white max-w-max bg-red-500 transition hover:cursor-pointer hover:scale-85 hover:ring-3 hover:ring-gray-400">
             <span class="material-icons !text-2xl">keyboard_arrow_up</span>
@@ -51,9 +64,12 @@
         <span class="w-full h-[2px] bg-gray-300"></span>
     </div>
 
-    <div class="container m-auto flex flex-row items-center justify-between">
-        <span>{% trans 'Все права защищены' %} © {{ company.established_date|date:"Y" }} - {{ current_year }} {{ company.name }}</span>
-        <span>{% trans 'ИНН' %}: {{ company.inn }}</span>
+    <div class="container px-4 2xl:px-0 m-auto flex flex-col md:flex-row gap-2 md:gap-0 items-center justify-between">
+        <span class="text-sm md:text-xl">{% trans 'ИНН' %}: {{ company.inn }}</span>
+        <span class="text-xs md:text-xl text-center md:text-start">{% trans 'Все права защищены' %} © {{ company.established_date|date:"Y" }} - {{ current_year }}
+            <br class="md:hidden">
+            {{ company.name }}
+        </span>
     </div>
 </footer>
 {% include 'components/_developer_info.html' %}

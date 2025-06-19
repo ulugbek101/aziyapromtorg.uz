@@ -43,7 +43,7 @@
 {% endif %}
 
 <!-- Main Content Block -->
-<div id="main-block" class="transition-all duration-300 mt-[160px]">
+<div id="main-block" class="transition-all duration-300 mt-[150px]">
     {% block content %}{% endblock content %}
 </div>
 
@@ -73,13 +73,13 @@
             if (scrollTop > lastScrollTop) {
                 // Scrolling down
                 navbar.classList.add("-translate-y-full");
-                mainBlock.classList.remove("mt-[160px]");
+                mainBlock.classList.remove("mt-[150px]");
                 mainBlock.classList.add("mt-0");
             } else {
                 // Scrolling up
                 navbar.classList.remove("-translate-y-full");
                 mainBlock.classList.remove("mt-0");
-                mainBlock.classList.add("mt-[180px]");
+                mainBlock.classList.add("mt-[150px]");
             }
 
             lastScrollTop = Math.max(scrollTop, 0);

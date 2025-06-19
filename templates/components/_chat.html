@@ -1,8 +1,8 @@
 {% load i18n %}
 <div class="fixed right-4 bottom-4 z-10 flex justify-end">
     <div id="openChatModalBtn"
-         class="rounded-full p-4 bg-red-500 hover:ring-3 hover:ring-gray-500 hover:cursor-pointer max-w-max active:scale-80 select-none hover:bg-red-600 transition hover:scale-85 flex items-center">
-        <span class="material-icons text-white font-semibold">{% trans "chat" %}</span>
+         class="rounded-full px-2 py-1.5 md:py-3 md:px-4 bg-red-500 hover:ring-3 hover:ring-gray-500 hover:cursor-pointer max-w-max active:scale-80 select-none hover:bg-red-600 transition hover:scale-85 flex items-center">
+        <span class="!text-xs md:!text-xl material-icons text-white font-semibold">{% trans "chat" %}</span>
     </div>
     <div id="chatModal"
          class="hidden absolute bottom-0 right-0 p-4 rounded-2xl bg-white absolute w-[25rem] h-[40rem] flex flex-col justify-between gap-2">
@@ -51,5 +51,5 @@
             </button>
         </div>
     </div>
-    <span id="chatWindowPing" class="animate-ping bg-gray-800 w-10 h-10 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10"></span>
+    <span id="chatWindowPing" class="animate-ping bg-gray-800 w-5 h-5 md:w-10 md:h-10 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10"></span>
 </div>
