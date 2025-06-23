@@ -3,12 +3,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Tailwind v4 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/2bd40b5115.js" crossorigin="anonymous"></script>
@@ -19,10 +18,10 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Tektur:wght@400..900&display=swap" rel="stylesheet">
 
-    <!-- Custom CSS -->
+    <!-- Custom Styles -->
     <link rel="stylesheet" href="{% static 'css/index.css' %}">
 
-    <!-- Sweetalert -->
+    <!-- SweetAlert -->
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 
     <!-- EmailJS -->
@@ -34,7 +33,7 @@
 
 {% if not dealer_cabinet %}
     <!-- Sticky Navbar -->
-    <div id="sticky-navbar" class="fixed top-0 z-50 w-full transition-transform duration-300">
+    <div id="sticky-navbar" class="fixed top-0 z-50 w-full transform translate-y-0 transition-transform duration-300">
         {% include 'components/_nav.html' %}
         <div class="hidden lg:block">
             {% include 'components/_main_header.html' %}
@@ -43,7 +42,7 @@
 {% endif %}
 
 <!-- Main Content Block -->
-<div id="main-block" class="transition-all duration-300 mt-[88px] md:mt-[150px]">
+<div id="main-block" class="transition-all duration-300 mt-[72px] md:mt-[150px]">
     {% block content %}{% endblock content %}
 </div>
 
@@ -56,12 +55,12 @@
         {% include 'components/_chat.html' %}
     </div>
 
-    <!-- JS Files -->
+    <!-- Scripts -->
     <script src="{% static 'js/slider.js' %}"></script>
     <script src="{% static 'js/faq.js' %}"></script>
     <script src="{% static 'js/WebSocket.js' %}"></script>
 
-    <!-- Scroll Navbar Logic -->
+    <!-- Navbar Scroll Logic -->
     <script>
         let lastScrollTop = 0;
         const navbar = document.getElementById("sticky-navbar");
@@ -72,19 +71,27 @@
 
             if (scrollTop > lastScrollTop) {
                 // Scrolling down
+                navbar.classList.remove("translate-y-0");
                 navbar.classList.add("-translate-y-full");
-                mainBlock.classList.remove("mt-[150px]");
+                mainBlock.classList.remove("mt-[72px]", "md:mt-[150px]");
                 mainBlock.classList.add("mt-0");
             } else {
                 // Scrolling up
                 navbar.classList.remove("-translate-y-full");
+                navbar.classList.add("translate-y-0");
                 mainBlock.classList.remove("mt-0");
-                mainBlock.classList.add("mt-[150px]");
+                mainBlock.classList.add("mt-[72px]", "md:mt-[150px]");
             }
 
             lastScrollTop = Math.max(scrollTop, 0);
         });
     </script>
+
+    <!-- IMPORTANT:
+    This hidden div ensures Tailwind knows about the classes at build time.
+    -->
+    <div class="hidden translate-y-0 -translate-y-full"></div>
 {% endif %}
+
 </body>
 </html>

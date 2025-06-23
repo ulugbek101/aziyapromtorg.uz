@@ -6,9 +6,9 @@
   <!-- ─────────── ① MOBILE HEADER (visible < 2xl) ─────────── -->
   <div class="flex items-center justify-between px-4 py-1 2xl:hidden">
     <!-- Logo + company name -->
-    <div class="flex flex-col items-start sm:flex-row sm:items-center space-x-2">
+    <div class="flex flex-row items-center gap-2 sm:flex-row sm:items-center space-x-2">
       <!-- Replace the SVG with your real logo path -->
-      <img src="{{ company.logo.url }}" alt="logo" class="w-16 h-16" />
+      <img src="{{ company.logo.url }}" alt="logo" class="w-16 h-16 rounded-full" />
       <span class="font-semibold text-xs sm:text-lg whitespace-nowrap">{{ company.name }}</span>
     </div>
 
@@ -74,12 +74,12 @@
   <!-- ─────────── ③ MOBILE DRAWER (slide‑in) ─────────── -->
   <div
     id="mobile-drawer"
-    class="z-50 fixed inset-y-0 left-0 w-full bg-white transform -translate-x-full transition-transform duration-300 z-50 2xl:hidden">
+    class="z-50 fixed inset-y-0 left-0 w-full bg-white transform -translate-x-full transition-transform duration-300 z-50 2xl:hidden" style="height: 100vh">
 
     <!-- Drawer header -->
-    <div class="flex items-center justify-between px-4 py-1 border-b h-1/5">
-      <div class="flex flex-col items-start space-x-2">
-        <img src="{{ company.logo.url }}" alt="logo" class="w-16 h-16" />
+    <div class="flex items-center justify-between px-4 py-1 border-b h-1/10">
+      <div class="flex flex-row items-center gap-2 items-center space-x-2">
+        <img src="{{ company.logo.url }}" alt="logo" class="w-16 h-16 rounded-full" />
         <span class="font-semibold text-xs">{{ company.name }}</span>
       </div>
       <button id="drawer-close" class="text-2xl">
@@ -88,7 +88,7 @@
     </div>
 
     <!-- Drawer links -->
-    <nav class="flex flex-col justify-between space-y-5 px-6 py-6 overflow-y-auto h-4/5">
+    <nav class="flex flex-col justify-between space-y-5 px-6 py-6 overflow-y-auto h-9/10 bg-white">
       <!-- Example links – replace or generate dynamically -->
       <div class="flex flex-col gap-2">
           <a href="{% url 'index' %}"      class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Главная'   %}</a>
@@ -100,6 +100,8 @@
           <a href="{% url 'services' %}"  class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Услуги'    %}</a>
           <hr class="opacity-20">
           <a href="{% url 'contacts' %}"  class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Контакты'  %}</a>
+          <hr class="opacity-20">
+          <a href="{% url 'categories' %}"  class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Продукция'  %}</a>
           <hr class="opacity-20">
       </div>
 
