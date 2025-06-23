@@ -2,33 +2,32 @@
 {% load i18n static humanize %}
 
 {% block content %}
-<section class="py-30 bg-[#f1f1f1]">
+<section class="py-5 md:py-30 bg-[#f1f1f1] px-4 md:px-0">
     <div class="container mx-auto flex flex-col gap-10">
         <!-- Breadcrumbs -->
         <div class="flex flex-row items-center gap-2">
-            <a href="{% url 'index' %}" class="text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+            <a href="{% url 'index' %}" class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
             <span class="font-semibold">/</span>
-            <a href="{% url 'services' %}" class="text-lg font-semibold text-orange-500">{% trans 'Услуги' %}</a>
+            <a href="{% url 'services' %}" class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'Услуги' %}</a>
             <span class="font-semibold">/</span>
-            <a href="#!" class="text-lg font-semibold text-gray-800">{{ service.name }}</a>
+            <a href="#!" class="text-xs md:text-lg font-semibold text-gray-800">{{ service.name }}</a>
         </div>
 
         <!-- Page Title -->
-        <h2 class="font-tektur font-semibold text-7xl">{{ service.name }}</h2>
+        <h2 class="font-tektur font-semibold text-4xl md:text-7xl text-center md:text-start">{{ service.name }}</h2>
 
         <!-- Content -->
         <div class="flex flex-col gap-15 w-full">
             <!-- Gallery -->
-            <div class="grid grid-cols-12 gap-2">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
                 {% for service_photo in service.servicephoto_set.all %}
-                    <img class="h-full w-full col-span-3" src="{{ service_photo.image.url }}" alt="{{ service.name }}">
+                    <img class="h-full w-full col-span-1" src="{{ service_photo.image.url }}" alt="{{ service.name }}">
                 {% endfor %}
             </div>
 
             <!-- Description & Price -->
             <div class="text-gray-900 text-lg">
-                <h2 class="font-tektur font-semibold text-4xl">{{ service.name }}</h2>
-                <br><br>
+                <br>
                 {{ service.description|linebreaksbr }}
                 <br><br>
                 <p class="my-10 flex items-center gap-5">
@@ -36,7 +35,7 @@
                         <span class="font-tektur font-semibold text-2xl">{% trans 'Цена:' %}</span>
                         <span class="font-tektur font-semibold text-3xl">{{ service.price|intcomma }} {{ service.currency|upper }}</span>
                     {% else %}
-                        <span class="italic font-semibold">{% trans 'Цена обговаривается по телефону' %}</span>
+                        <a href="{% url 'contacts' %}" class="underline italic font-semibold">{% trans 'Цена обговаривается по телефону' %}</a>
                     {% endif %}
                 </p>
             </div>

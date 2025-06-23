@@ -359,7 +359,7 @@ class ServiceAdmin(ModelAdmin):
 
     def get_fieldsets(self, request: HttpRequest, obj=None):
         main_fields = [
-            'company', 'name_en', 'name_ru', 'slug_en', 'slug_ru',
+            'company', 'price', 'currency', 'name_en', 'name_ru', 'slug_en', 'slug_ru',
             'description_en', 'description_ru',
         ]
 
