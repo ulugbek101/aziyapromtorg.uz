@@ -74,7 +74,7 @@ class CompanyAdmin(ModelAdmin):
 class ProductPropertyInline(TabularInline):
     model = ProductProperty
     extra = 1
-    fields = ('key_en', 'key_ru', 'value_en', 'value_ru')
+    fields = ('key', 'key_en', 'key_ru', 'value', 'value_en', 'value_ru')
     verbose_name = _('Свойство продукта')
     verbose_name_plural = _('Свойства продукта')
     classes = ['collapse']
@@ -147,7 +147,7 @@ class CategoryAdmin(ModelAdmin):
             return False
 
     def get_fieldsets(self, request, obj=None):
-        main_fields = ['company', 'name_en', 'name_ru', 'slug_en', 'slug_ru']
+        main_fields = ['company', 'name', 'name_en', 'name_ru', 'slug_en', 'slug_ru']
         if not request.user.is_superuser and 'company' in main_fields:
             main_fields.remove('company')
 
@@ -191,7 +191,7 @@ class ProductAdmin(ModelAdmin):
             return qs.none()
 
     def get_fieldsets(self, request: HttpRequest, obj=None) -> FieldsetsType:
-        main_fields = ['company', 'category', 'name_en', 'name_ru', 'slug_en', 'slug_ru', 'description_en',
+        main_fields = ['company', 'category', 'name', 'name_en', 'name_ru', 'slug', 'slug_en', 'slug_ru', 'description', 'description_en',
                        'description_ru']
 
         if not request.user.is_superuser:
