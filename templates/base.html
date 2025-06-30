@@ -2,27 +2,48 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="description" content="{% trans 'Оптовая и розничная продажа промышленного оборудования и металлопроката в Ташкенте. Трубы, арматура, листовой металл, уголок, швеллер, двутавр, профнастил, станки и оборудование для производства. Широкий ассортимент, доставка по Узбекистану, консультации специалистов.' %}">
-  <meta name="keywords" content="{% trans 'промышленное оборудование, металлопрокат, трубы, арматура, уголок, швеллер, двутавр, профнастил, листовой металл, оцинкованный лист, толстолистовой металл, станки, оборудование для производства, металлоконструкции, Ташкент, Узбекистан, запчасти для станков, металлобаза' %}">
-  <meta name="keywords" content="{% trans 'оптовая продажа металла, металлопрокат Ташкент, продажа труб, промышленное оборудование Ташкент, заводское оборудование, строительное оборудование, поставка по Узбекистану, цены на металл, купить металл в Ташкенте' %}">
-  <meta name="keywords" content="{% trans 'проволока ГОСТ 7348-81, арматурный канат ГОСТ 13840-68, стальные канаты ГОСТ 7669-80, экскаваторы, бульдозеры, насосы, спецтехника' %}">
+    <meta name="description" content="{% trans 'Оптовая и розничная продажа промышленного оборудования и металлопроката в Ташкенте. Трубы, арматура, листовой металл, уголок, швеллер, двутавр, профнастил, станки и оборудование для производства. Широкий ассортимент, доставка по Узбекистану, консультации специалистов.' %}">
+    <meta name="keywords" content="{% trans 'промышленное оборудование, металлопрокат, трубы, арматура, уголок, швеллер, двутавр, профнастил, листовой металл, оцинкованный лист, толстолистовой металл, станки, оборудование для производства, металлоконструкции, Ташкент, Узбекистан, запчасти для станков, металлобаза' %}">
+    <meta name="keywords" content="{% trans 'оптовая продажа металла, металлопрокат Ташкент, продажа труб, промышленное оборудование Ташкент, заводское оборудование, строительное оборудование, поставка по Узбекистану, цены на металл, купить металл в Ташкенте' %}">
+    <meta name="keywords" content="{% trans 'проволока ГОСТ 7348-81, арматурный канат ГОСТ 13840-68, стальные канаты ГОСТ 7669-80, экскаваторы, бульдозеры, насосы, спецтехника' %}">
 
-  <!-- Open Graph / Social Media -->
-  <meta property="og:title" content="{% trans 'AZIYA PROM TORG – промышленное оборудование и металлопрокат в Ташкенте' %}">
-  <meta property="og:description" content="{% trans 'Продажа труб, арматуры, листового металла, станков и спецтехники. Доставка по Узбекистану, конкурентные цены и профессиональные консультации.' %}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://aziyapromtorg.uz/">
-  <meta property="og:image" content="{% static 'images/share2.webp' %}">
-  <meta property="og:image:alt" content="{% trans 'Спецтехника: экскаваторы, канаты' %}">
-  <meta property="og:image" content="{% static 'images/share.webp' %}">
-  <meta property="og:image:alt" content="{% trans 'Продукция промышленного оборудования и металлопроката' %}">
-  <meta property="og:locale" content="ru_UZ">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="{% trans 'AZIYA PROM TORG – промышленное оборудование и металлопрокат в Ташкенте' %}">
+    <meta property="og:description" content="{% trans 'Продажа труб, арматуры, листового металла, станков и спецтехники. Доставка по Узбекистану, конкурентные цены и профессиональные консультации.' %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aziyapromtorg.uz/">
+    <meta property="og:image" content="{% static 'images/share2.webp' %}">
+    <meta property="og:image:alt" content="{% trans 'Спецтехника: экскаваторы, канаты' %}">
+    <meta property="og:image" content="{% static 'images/share.webp' %}">
+    <meta property="og:image:alt" content="{% trans 'Продукция промышленного оборудования и металлопроката' %}">
+    <meta property="og:locale" content="ru_UZ">
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{% trans 'AZIYA PROM TORG – промоборудование и металлопродукция' %}">
-  <meta name="twitter:description" content="{% trans 'Трубы, арматура, листовой металл, станки и спецтехника с доставкой по Узбекистану.' %}">
-  <meta name="twitter:image" content="{% static 'images/share2.webp' %}">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% trans 'AZIYA PROM TORG – промоборудование и металлопродукция' %}">
+    <meta name="twitter:description" content="{% trans 'Трубы, арматура, листовой металл, станки и спецтехника с доставкой по Узбекистану.' %}">
+    <meta name="twitter:image" content="{% static 'images/share2.webp' %}">
+
+    <!-- Tailwind v4 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/2bd40b5115.js" crossorigin="anonymous"></script>
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Tektur:wght@400..900&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+
+    <!-- SweetAlert -->
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
   <title>AziyaPromTorg | {% block title %}{% endblock title %}</title>
 </head>
