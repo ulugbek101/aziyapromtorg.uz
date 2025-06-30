@@ -15,8 +15,15 @@
             <a href="#!" class="text-xs md:text-lg font-semibold text-gray-800">{% trans 'Контакты' %}</a>
         </div>
         <h2 class="font-tektur font-semibold text-5xl md:text-7xl text-center md:text-start">{% trans 'Контакты' %}</h2>
-        <div class="flex flex-col items-center gap-2 text-center justify-start md:grid md:grid-cols-4 md:gap-32">
-            <div class="flex flex-col col-span-2">
+        <div class="flex flex-row items-center gap-2 text-center justify-start md:grid md:grid-cols-4 md:gap-32">
+            <div class="flex flex-col align-items-center gap-2 col-span-2">
+                <div class="d-flex flex-column align-items-center gap-2">
+                    <img src="{{ dealer.logo.url }}" alt="{{ dealer.name }}" class="h-10 md:h-20 rounded-full">
+                    <h2 class="font-tektur text-sm md:text-3xl xl:text-5xl">{{ dealer.name }}</h2>
+                </div>
+                <p class="font-inter text-xs md:text-ls xl:text-xl">- {{ company.short_description }}</p>
+            </div>
+            <div class="flex flex-col col-span-2 text-start">
                 <a href="tel:+998996937308" class="text-2xl font-semibold font-tektur text-gray-900">
                     {{ dealer.formatted_phone_number }}
                 </a>
@@ -26,8 +33,7 @@
                     {% trans 'с' %} {{ dealer.work_start_time|date:"H:i" }}
                     {% trans 'до' %} {{ dealer.work_end_time|date:"H:i" }}
                 </p>
-            </div>
-            <div class="flex flex-col col-span-2">
+                <br><br>
                 <div class="flex flex-row items-center gap-2 hidden md:block">
                     <i class="fas fa-map-marker-alt text-red-500 text-2xl" aria-hidden="true"></i>
                     <span>{{ dealer.address }}</span>
