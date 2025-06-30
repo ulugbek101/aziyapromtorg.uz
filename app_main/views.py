@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils.translation import gettext_lazy as _
 
-from app_main.models import Category, CompanyFeedback, Company, Product, Service
+from app_main.models import Category, CompanyFeedback, Company, Product, Service, User
 from .utils import get_usd_to_uzs_rate
 
 
@@ -122,7 +122,7 @@ def dealer_cabinet(request):
 
 
 def dealer_detail(request, dealer_id):
-    dealer = get_object_or_404(Company, dealer_id)
+    dealer = get_object_or_404(Company, id=dealer_id)
     context = {
         'dealer': dealer,
     }
