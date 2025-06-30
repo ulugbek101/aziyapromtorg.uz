@@ -1,6 +1,9 @@
 {% extends 'base.html' %}
 {% load i18n %}
 
+{% block title %} {% trans 'Дилеры' %} {% endblock title %}
+
+
 {% block content %}
 <section class="py-30 bg-[#f1f1f1]">
     <div class="container mx-auto flex flex-col gap-10">
@@ -24,14 +27,14 @@
         <h2 class="font-tektur font-semibold text-7xl">{% trans 'Наши Дилеры' %}</h2>
         <div class="grid grid-cols-4 gap-5">
             {% for dealer in dealers %}
-                <div class="flex flex-col border border-gray-400 rounded-lg overflow-hidden">
+                <a href="{% url 'dealer_detail' dealer_id=dealer.id %}" class="flex flex-col border border-gray-400 rounded-lg overflow-hidden">
                     <img class="w-full max-h-100 hover:cursor-pointer hover:scale-105 transition duration-500"
                          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcGrqliLjdm9aXveWhcVNnAELzhFrkuPvcAQ&s"
                          alt="">
                     <h2 class="py-4 px-6 text-center text-xl font-tektur text-center">
-                        {{ dealer.name }} {# Wrap with {% trans %} if the name itself should be translated #}
+                        {{ dealer.name }}
                     </h2>
-                </div>
+                </a>
             {% endfor %}
         </div>
     </div>

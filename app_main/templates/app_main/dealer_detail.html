@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %} {% trans 'Дилер' %}{{ dealer.name }} {% endblock title %}
+
+
+{% block content %}
+<section class="py-5 md:py-30 bg-[#f1f1f1] px-4 md:-x-0">
+    <div class="container mx-auto flex flex-col gap-10">
+        <div class="flex flex-row items-center gap-2">
+            <a href="{% url 'index' %}" class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+            <span class="font-semibold">/</span>
+            <a href="#1" class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'О нас' %}</a>
+            <span class="font-semibold">/</span>
+            <a href="#!" class="text-xs md:text-lg font-semibold text-gray-800">{% trans 'Контакты' %}</a>
+        </div>
+        <h2 class="font-tektur font-semibold text-5xl md:text-7xl text-center md:text-start">{% trans 'Контакты' %}</h2>
+        <div class="flex flex-col items-center gap-2 text-center justify-start md:grid md:grid-cols-4 md:gap-32">
+            <div class="flex flex-col col-span-2">
+                <a href="tel:+998996937308" class="text-2xl font-semibold font-tektur text-gray-900">
+                    {{ dealer.formatted_phone_number }}
+                </a>
+                <br><br>
+                <p class="text-gray-900 text-xl">
+                    {{ dealer.get_work_days_display }}
+                    {% trans 'с' %} {{ dealer.work_start_time|date:"H:i" }}
+                    {% trans 'до' %} {{ dealer.work_end_time|date:"H:i" }}
+                </p>
+            </div>
+            <div class="flex flex-col col-span-2">
+                <div class="flex flex-row items-center gap-2 hidden md:block">
+                    <i class="fas fa-map-marker-alt text-red-500 text-2xl" aria-hidden="true"></i>
+                    <span>{{ dealer.address }}</span>
+                </div>
+                <br><br>
+                <a href="mailto:{{ dealer.email }}" class="text-xl text-blue-500">{{ company.email }}</a>
+                <br><br>
+                <p class="text-gray-900 text-xl">{% trans 'ИНН' %} {{ company.inn }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% include 'components/_footer.html' %}
+{% endblock content %}

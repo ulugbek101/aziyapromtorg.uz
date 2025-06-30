@@ -2,32 +2,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="description" content="{% trans 'Оптовая и розничная продажа промышленного оборудования и металлопроката в Ташкенте. Трубы, арматура, листовой металл, уголок, швеллер, двутавр, профнастил, станки и оборудование для производства. Широкий ассортимент, доставка по Узбекистану, консультации специалистов.' %}">
+  <meta name="keywords" content="{% trans 'промышленное оборудование, металлопрокат, трубы, арматура, уголок, швеллер, двутавр, профнастил, листовой металл, оцинкованный лист, толстолистовой металл, станки, оборудование для производства, металлоконструкции, Ташкент, Узбекистан, запчасти для станков, металлобаза' %}">
+  <meta name="keywords" content="{% trans 'оптовая продажа металла, металлопрокат Ташкент, продажа труб, промышленное оборудование Ташкент, заводское оборудование, строительное оборудование, поставка по Узбекистану, цены на металл, купить металл в Ташкенте' %}">
+  <meta name="keywords" content="{% trans 'проволока ГОСТ 7348-81, арматурный канат ГОСТ 13840-68, стальные канаты ГОСТ 7669-80, экскаваторы, бульдозеры, насосы, спецтехника' %}">
 
-    <!-- Tailwind v4 CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="{% trans 'AZIYA PROM TORG – промышленное оборудование и металлопрокат в Ташкенте' %}">
+  <meta property="og:description" content="{% trans 'Продажа труб, арматуры, листового металла, станков и спецтехники. Доставка по Узбекистану, конкурентные цены и профессиональные консультации.' %}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aziyapromtorg.uz/">
+  <meta property="og:image" content="{% static 'images/share2.webp' %}">
+  <meta property="og:image:alt" content="{% trans 'Спецтехника: экскаваторы, канаты' %}">
+  <meta property="og:image" content="{% static 'images/share.webp' %}">
+  <meta property="og:image:alt" content="{% trans 'Продукция промышленного оборудования и металлопроката' %}">
+  <meta property="og:locale" content="ru_UZ">
 
-    <!-- Font Awesome -->
-    <script src="https://kit.fontawesome.com/2bd40b5115.js" crossorigin="anonymous"></script>
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% trans 'AZIYA PROM TORG – промоборудование и металлопродукция' %}">
+  <meta name="twitter:description" content="{% trans 'Трубы, арматура, листовой металл, станки и спецтехника с доставкой по Узбекистану.' %}">
+  <meta name="twitter:image" content="{% static 'images/share2.webp' %}">
 
-    <!-- Material Icons -->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Tektur:wght@400..900&display=swap" rel="stylesheet">
-
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="{% static 'css/index.css' %}">
-
-    <!-- SweetAlert -->
-    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
-
-    <!-- EmailJS -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-    <title>{% block title %}ALLINTORG{% endblock title %}</title>
+  <title>AziyaPromTorg | {% block title %}{% endblock title %}</title>
 </head>
 <body class="font-inter scroll-smooth">
 
@@ -42,7 +39,7 @@
 {% endif %}
 
 <!-- Main Content Block -->
-<div id="main-block" class="transition-all duration-300 mt-[72px] md:mt-[150px]">
+<div id="main-block" class="transition-all duration-300 mt-[72px] md:mt-[150px] xl:mt-[182px]">
     {% block content %}{% endblock content %}
 </div>
 
@@ -73,14 +70,14 @@
                 // Scrolling down
                 navbar.classList.remove("translate-y-0");
                 navbar.classList.add("-translate-y-full");
-                mainBlock.classList.remove("mt-[72px]", "md:mt-[150px]");
+                mainBlock.classList.remove("mt-[72px]", "md:mt-[150px] xl:mt-[182px]");
                 mainBlock.classList.add("mt-0");
             } else {
                 // Scrolling up
                 navbar.classList.remove("-translate-y-full");
                 navbar.classList.add("translate-y-0");
                 mainBlock.classList.remove("mt-0");
-                mainBlock.classList.add("mt-[72px]", "md:mt-[150px]");
+                mainBlock.classList.add("mt-[72px]", "md:mt-[150px] xl:mt-[182px]");
             }
 
             lastScrollTop = Math.max(scrollTop, 0);

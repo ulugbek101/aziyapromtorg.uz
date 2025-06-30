@@ -120,3 +120,10 @@ def dealer_cabinet(request):
     }
     return render(request, 'app_main/dealer_cabinet.html', context)
 
+
+def dealer_detail(request, dealer_id):
+    dealer = getobj(Dealer, dealer_id)
+    context = {
+        'dealer': dealer,
+    }
+    return render(request, 'app_main/dealer_detail.html', context)
