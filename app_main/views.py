@@ -122,7 +122,7 @@ def dealer_cabinet(request):
 
 
 def dealer_detail(request, dealer_id):
-    dealer = get_object_or_404(Dealer, dealer_id)
+    dealer = get_object_or_404(Company, dealer_id)
     context = {
         'dealer': dealer,
     }
