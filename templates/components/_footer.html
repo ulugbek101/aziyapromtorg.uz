@@ -4,16 +4,38 @@
         <div class="flex flex-col gap-5 w-full xl:w-1/3 flex-wrap text-center">
             <div class="flex flex-col gap-2">
                 <p class="font-light">{% trans 'Адрес' %}:</p>
-                <span>{{ company.address }}</span>
+                <span>
+                    {% if dealer %}
+                        {{ dealer.address }}
+                    {% else %}
+                        {{ company.address }}
+                    {% endif %}
+                </span>
             </div>
             <div class="flex flex-col gap-2">
                 <p class="font-light">
                     {% trans 'Заказать консультацию' %}:
-                    <a href="tel:{{ company.phone_number }}" class="font-normal transition hover:text-red-400">{{ company.formatted_phone_number }}</a>
+                    <a href="tel:{% if dealer %}{{ dealer.phone_number }}{% else %}{{ company.phone_number }}{% endif %}" class="font-normal transition hover:text-red-400">
+                        <span>
+                            {% if dealer %}
+                                {{ dealer.formatted_phone_number }}
+                            {% else %}
+                                {{ company.formatted_phone_number }}
+                            {% endif %}
+                        </span>
+                    </a>
                 </p>
                 <p class="font-light">
                     {% trans 'Для общих вопросов' %}:
-                    <a href="mailto:{{ company.email }}" class="font-normal transition hover:text-red-400">{{ company.email }}</a>
+                    <a href="mailto:{% if dealer %}{{ dealer.email }}{% else %}{{ company.email }}{% endif %}" class="font-normal transition hover:text-red-400">
+                        <span>
+                            {% if dealer %}
+                                {{ dealer.email }}
+                            {% else %}
+                                {{ company.email }}
+                            {% endif %}
+                        </span>
+                    </a>
                 </p>
             </div>
         </div>

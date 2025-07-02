@@ -1,19 +1,24 @@
 {% load i18n static %}  {# keep your existing loads #}
 
+
+{% block meta %}
+<meta name="description" content="{% blocktrans with name=company.name %}{{ name }} — официальный сайт. Адрес, контакты, соцсети, рабочие часы.{% endblocktrans %}">
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endblock meta %}
+
 <!-- Top‑level nav wrapper -->
-<nav id="site-nav" class="bg-white border-b border-gray-200 text-gray-600">
+<nav id="site-nav" class="bg-white border-b border-gray-200 text-gray-600" role="navigation" aria-label="{% trans 'Главная навигация' %}">
 
   <!-- ─────────── ① MOBILE HEADER (visible < 2xl) ─────────── -->
   <div class="flex items-center justify-between px-4 py-1 2xl:hidden">
     <!-- Logo + company name -->
     <div class="flex flex-row items-center gap-2 sm:flex-row sm:items-center space-x-2">
-      <!-- Replace the SVG with your real logo path -->
-      <img src="{{ company.logo.url }}" alt="logo" class="w-16 h-16 rounded-full" />
+      <img src="{{ company.logo.url }}" alt="{% blocktrans with name=company.name %}Логотип {{ name }}{% endblocktrans %}" class="w-16 h-16 rounded-full" />
       <span class="font-semibold text-xs sm:text-lg whitespace-nowrap">{{ company.name }}</span>
     </div>
 
     <!-- Burger button -->
-    <button id="burger-btn" class="text-xl focus:outline-none">
+    <button id="burger-btn" class="text-xl focus:outline-none" aria-label="{% trans 'Меню' %}">
       <i class="fas fa-bars"></i>
     </button>
   </div>
@@ -26,15 +31,15 @@
     <div class="col-span-1 flex items-center space-x-4">
       <span>{% trans 'Соц. сети' %}:</span>
       <div class="flex items-center gap-3">
-        <a href="{{ company.telegram }}" class="text-gray-400 hover:text-blue-500 text-2xl">
+        <a href="{{ company.telegram }}" class="text-gray-400 hover:text-blue-500 text-2xl" aria-label="Telegram">
           <i class="fa-solid fa-paper-plane"></i>
         </a>
         <span class="w-1 h-1 rounded-full bg-black opacity-50"></span>
-        <a href="{{ company.instagram }}" class="text-gray-400 hover:text-red-600 text-2xl">
+        <a href="{{ company.instagram }}" class="text-gray-400 hover:text-red-600 text-2xl" aria-label="Instagram">
           <i class="fab fa-instagram"></i>
         </a>
         <span class="w-1 h-1 rounded-full bg-black opacity-50"></span>
-        <a href="{{ company.whatsapp }}" class="text-gray-400 hover:text-green-700 text-2xl">
+        <a href="{{ company.whatsapp }}" class="text-gray-400 hover:text-green-700 text-2xl" aria-label="WhatsApp">
           <i class="fab fa-whatsapp"></i>
         </a>
       </div>
@@ -43,7 +48,7 @@
     <!-- ② Work hours + language switcher -->
     <div class="col-span-2 flex items-center gap-6 justify-center">
       <div class="flex items-center gap-3">
-        <i class="far fa-clock text-orange-500 text-2xl"></i>
+        <i class="far fa-clock text-orange-500 text-2xl" aria-hidden="true"></i>
         <span>
           {{ company.get_work_days_display }}, {{ company.work_start_time|time:"H:i" }} –
           {{ company.work_end_time|time:"H:i" }}
@@ -52,13 +57,13 @@
 
       {% get_available_languages as LANGUAGES %}
       {% get_current_language as CURRENT_LANGUAGE %}
-      <div class="flex items-center font-semibold rounded">
+      <div class="flex items-center font-semibold rounded" role="radiogroup" aria-label="{% trans 'Выбор языка' %}">
         {% for code, lang in LANGUAGES %}
           <form method="post" action="{% url 'set_language' %}"
                 class="rounded p-2 transition hover:bg-orange-200 {% if code == CURRENT_LANGUAGE %}bg-orange-500 text-white hover:bg-orange-500{% endif %}">
             {% csrf_token %}
             <input type="hidden" name="language" value="{{ code }}">
-            <button type="submit">{{ code|upper }}</button>
+            <button type="submit" aria-pressed="{% if code == CURRENT_LANGUAGE %}true{% else %}false{% endif %}">{{ code|upper }}</button>
           </form>
         {% endfor %}
       </div>
@@ -66,7 +71,7 @@
 
     <!-- ③ Address -->
     <div class="col-span-1 flex items-center justify-end gap-2">
-      <i class="fas fa-map-marker-alt text-red-500 text-2xl"></i>
+      <i class="fas fa-map-marker-alt text-red-500 text-2xl" aria-hidden="true"></i>
       <span>{{ company.address }}</span>
     </div>
   </div>
@@ -74,22 +79,21 @@
   <!-- ─────────── ③ MOBILE DRAWER (slide‑in) ─────────── -->
   <div
     id="mobile-drawer"
-    class="z-50 fixed inset-y-0 left-0 w-full bg-white transform -translate-x-full transition-transform duration-300 z-50 2xl:hidden" style="height: 100vh">
+    class="z-50 fixed inset-y-0 left-0 w-full bg-white transform -translate-x-full transition-transform duration-300 z-50 2xl:hidden" style="height: 100vh" role="dialog" aria-modal="true" aria-label="{% trans 'Мобильное меню' %}">
 
     <!-- Drawer header -->
     <div class="flex items-center justify-between px-4 py-1 border-b h-1/10">
       <div class="flex flex-row items-center gap-2 items-center space-x-2">
-        <img src="{{ company.logo.url }}" alt="logo" class="w-16 h-16 rounded-full" />
+        <img src="{{ company.logo.url }}" alt="{% blocktrans with name=company.name %}Логотип {{ name }}{% endblocktrans %}" class="w-16 h-16 rounded-full" />
         <span class="font-semibold text-xs">{{ company.name }}</span>
       </div>
-      <button id="drawer-close" class="text-2xl">
+      <button id="drawer-close" class="text-2xl" aria-label="{% trans 'Закрыть меню' %}">
         <i class="fas fa-times"></i>
       </button>
     </div>
 
     <!-- Drawer links -->
-    <nav class="flex flex-col justify-between space-y-5 px-6 py-6 overflow-y-auto bg-white">
-      <!-- Example links – replace or generate dynamically -->
+    <nav class="flex flex-col justify-between space-y-5 px-6 py-6 overflow-y-auto bg-white" role="menu" aria-label="{% trans 'Навигация по сайту' %}">
       <div class="flex flex-col gap-2">
           <a href="{% url 'index' %}"      class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Главная'   %}</a>
           <hr class="opacity-20">
@@ -105,58 +109,37 @@
           <hr class="opacity-20">
       </div>
 
-      <!-- Spacer pushes language switcher to bottom -->
       <div class="mt-auto">
-      <!-- Language switcher (mobile) -->
-
         <div class="flex flex-col items-center gap-4">
-            <a href="tel:+998712097020" class="flex flex-row items-center">
-                <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center mr-3">
-                    <span class="material-icons !text-sm text-white">call</span>
-                </div>
-                <div>
-                    <p class="text-xs text-gray-600">Телефон:</p>
-                    <p class="font-semibold text-xs font-tektur">+998 (71) 209-70-20</p>
-                </div>
-            </a>
-            <div class="w-full mb-4">
-              <p class="text-center">{{ company.get_work_days_display }}</p>
-              <p class="text-center flex flex-row gap-2 items-center justify-center"><i class="far fa-clock text-orange-500 text-xs"></i> {{ company.work_start_time|time:"H:i" }} – {{ company.work_end_time|time:"H:i" }}</p>
+          <a href="tel:+998712097020" class="flex flex-row items-center">
+            <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center mr-3">
+              <span class="material-icons !text-sm text-white" aria-hidden="true">call</span>
             </div>
-        </div>
-          <div class="border-t pt-2 w-full">
-            <div class="flex justify-center space-x-3">
-              {% for code, lang in LANGUAGES %}
-                <form method="post" action="{% url 'set_language' %}"
-                      class="rounded p-2 transition hover:bg-orange-200 {% if code == CURRENT_LANGUAGE %}bg-orange-500 text-white hover:bg-orange-500{% endif %}">
-                  {% csrf_token %}
-                  <input type="hidden" name="language" value="{{ code }}">
-                  <button type="submit">{{ code|upper }}</button>
-                </form>
-              {% endfor %}
+            <div>
+              <p class="text-xs text-gray-600">{% trans 'Телефон' %}:</p>
+              <p class="font-semibold text-xs font-tektur">+998 (71) 209-70-20</p>
             </div>
+          </a>
+          <div class="w-full mb-4">
+            <p class="text-center">{{ company.get_work_days_display }}</p>
+            <p class="text-center flex flex-row gap-2 items-center justify-center">
+              <i class="far fa-clock text-orange-500 text-xs" aria-hidden="true"></i> {{ company.work_start_time|time:"H:i" }} – {{ company.work_end_time|time:"H:i" }}
+            </p>
           </div>
+        </div>
+        <div class="border-t pt-2 w-full">
+          <div class="flex justify-center space-x-3" role="radiogroup" aria-label="{% trans 'Выбор языка' %}">
+            {% for code, lang in LANGUAGES %}
+              <form method="post" action="{% url 'set_language' %}"
+                    class="rounded p-2 transition hover:bg-orange-200 {% if code == CURRENT_LANGUAGE %}bg-orange-500 text-white hover:bg-orange-500{% endif %}">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="{{ code }}">
+                <button type="submit" aria-pressed="{% if code == CURRENT_LANGUAGE %}true{% else %}false{% endif %}">{{ code|upper }}</button>
+              </form>
+            {% endfor %}
+          </div>
+        </div>
       </div>
     </nav>
   </div>
 </nav>
-
-<!-- ─────────── ④ TINY JS TO TOGGLE DRAWER ─────────── -->
-<script>
-  (function () {
-    const burger  = document.getElementById('burger-btn');
-    const drawer  = document.getElementById('mobile-drawer');
-    const close   = document.getElementById('drawer-close');
-
-    function openDrawer()  { drawer.classList.remove('-translate-x-full'); }
-    function closeDrawer() { drawer.classList.add('-translate-x-full'); }
-
-    burger?.addEventListener('click', openDrawer);
-    close?.addEventListener('click', closeDrawer);
-
-    // Close drawer on link click (optional)
-    drawer.querySelectorAll('a').forEach(a =>
-      a.addEventListener('click', closeDrawer)
-    );
-  })();
-</script>

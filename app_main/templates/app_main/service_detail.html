@@ -1,11 +1,17 @@
 {% extends 'base.html' %}
 {% load i18n static humanize %}
 
-{% block title %} {% trans 'Услуга ' %}{{ service.name }} {% endblock title %}
+{% block title %}
+  {% trans 'Услуга' %} {{ service.name }}
+{% endblock title %}
 
+{% block meta %}
+  <meta name="description" content="{% blocktrans with name=service.name %}Подробности об услуге: {{ name }}. Описание, фото, цена, варианты предоставления услуги.{% endblocktrans %}">
+  <meta name="keywords" content="{% blocktrans with name=service.name %} услуги, {{ name }}, цена услуги, заказать услугу, {{ name }} в Узбекистане{% endblocktrans %}">
+{% endblock meta %}
 
 {% block content %}
-<section class="py-5 md:py-30 bg-[#f1f1f1] px-4 md:px-0">
+<section class="py-5 md:py-20 bg-[#f1f1f1] px-4 md:px-0">
     <div class="container mx-auto flex flex-col gap-10">
         <!-- Breadcrumbs -->
         <div class="flex flex-row items-center gap-2">
@@ -17,7 +23,7 @@
         </div>
 
         <!-- Page Title -->
-        <h2 class="font-tektur font-semibold text-4xl md:text-7xl text-center md:text-start">{{ service.name }}</h2>
+        <h1 class="font-tektur font-semibold text-4xl md:text-7xl text-center md:text-start">{{ service.name }}</h1>
 
         <!-- Content -->
         <div class="flex flex-col gap-15 w-full">

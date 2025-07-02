@@ -1,36 +1,52 @@
 {% extends 'base.html' %}
 {% load i18n static %}
 
-{% block title %} {% trans 'Часто задаваемые вопросы' %} {% endblock title %}
+{% block title %}
+  {% trans 'Часто задаваемые вопросы | Вопросы и ответы о компании и услугах' %}
+{% endblock title %}
 
+{% block meta %}
+  <meta name="description" content="{% trans 'Вопросы и ответы о компании, услугах, доставке и оплате. Узнайте больше о нашей работе и условиях сотрудничества.' %}">
+  <meta name="keywords" content="{% trans 'вопросы и ответы, FAQ, доставка, оплата, услуги, компания' %}">
+{% endblock meta %}
 
 {% block content %}
-    <section class="py-5 md:py-30 bg-[#f1f1f1] px-4 md:px-0">
-        <div class="container mx-auto flex flex-col gap-5 md:gap-10">
-        <div class="flex flex-row items-center gap-2">
-            <a href="{% url 'index' %}"
-               class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
-            <span class="font-semibold">/</span>
-            <a href="#1" class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'О нас' %}</a>
-            <span class="font-semibold">/</span>
-            <a href="#!" class="text-xs md:text-lg font-semibold text-gray-800">{% trans 'Вопросы и ответы' %}</a>
-        </div>
-            <h2 class="font-tektur font-semibold text-4xl md:text-7xl text-center">{% trans 'Вопросы и ответы' %}</h2>
-            <br class="hidden md:block"><br class="hidden md:block">
-            <div class="flex flex-col gap-10">
-            {% for faq in company.faq_set.all %}
-                <div class="flex flex-col gap-3 md:gap-5 w-full">
-                    <h3 class="font-tektur text-gray-900 text-xl md:text-4xl font-bold">
-                        {{ faq.question }}
-                        <hr>
-                    </h3>
-                    <p class="md:max-w-[75%] w-full">
-                        {{ faq.answer }}
-                    </p>
-                </div>
-            {% endfor %}
-            </div>
-        </div>
-</section>
-{% include 'components/_footer.html' %}
+  <section class="py-5 md:py-20 bg-[#f1f1f1] px-4 md:px-0">
+    <div class="container mx-auto flex flex-col gap-5 md:gap-10">
+      <div class="flex flex-row items-center gap-2">
+        <a href="{% url 'index' %}" class="text-xs md:text-lg font-semibold text-orange-500">
+          {% trans 'Главная' %}
+        </a>
+        <span class="font-semibold">/</span>
+        <a href="#1" class="text-xs md:text-lg font-semibold text-orange-500">
+          {% trans 'О нас' %}
+        </a>
+        <span class="font-semibold">/</span>
+        <a href="#!" class="text-xs md:text-lg font-semibold text-gray-800">
+          {% trans 'Вопросы и ответы' %}
+        </a>
+      </div>
+
+      <h1 class="font-tektur font-semibold text-4xl md:text-7xl text-center">
+        {% trans 'Вопросы и ответы' %}
+      </h1>
+
+      <br class="hidden md:block"><br class="hidden md:block">
+
+      <div class="flex flex-col gap-10">
+        {% for faq in company.faq_set.all %}
+          <article class="flex flex-col gap-3 md:gap-5 w-full">
+            <h2 class="font-tektur text-gray-900 text-xl md:text-4xl font-bold">
+              {{ faq.question }}
+            </h2>
+            <hr>
+            <p class="md:max-w-[75%] w-full">
+              {{ faq.answer }}
+            </p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% include 'components/_footer.html' %}
 {% endblock content %}

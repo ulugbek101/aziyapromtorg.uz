@@ -1,52 +1,108 @@
 {% extends 'base.html' %}
 {% load i18n static %}
 
-{% block title %} {% trans 'Дилер' %}{{ dealer.name }} {% endblock title %}
+{% block title %}
+{% trans 'Дилер' %}: {{ dealer.name }}
+{% endblock title %}
 
+{% block meta %}
+<meta name="description" content="{% blocktrans with name=dealer.name %}Информация о дилере {{ name }}: график работы, ИНН, описание услуг.{% endblocktrans %}">
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endblock meta %}
 
 {% block content %}
-<section class="py-5 md:py-30 bg-[#f1f1f1] px-4 md:-x-0">
-    <div class="container mx-auto flex flex-col gap-10">
-        <div class="flex flex-row items-center gap-2">
-            <a href="{% url 'index' %}" class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
-            <span class="font-semibold">/</span>
-            <a href="#1" class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'О нас' %}</a>
-            <span class="font-semibold">/</span>
-            <a href="#!" class="text-xs md:text-lg font-semibold text-gray-800">{% trans 'Контакты' %}</a>
+<section class="py-5 md:py-20 bg-[#f1f1f1] px-4 md:px-0">
+  <div class="container mx-auto flex flex-col gap-10">
+
+    <nav class="flex items-center gap-2 text-xs md:text-base" aria-label="{% trans 'Хлебные крошки' %}">
+      <ol class="flex items-center gap-2" itemscope itemtype="https://schema.org/BreadcrumbList">
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="{% url 'index' %}" class="text-orange-500 font-semibold hover:underline" itemprop="item">
+            <span itemprop="name">{% trans 'Главная' %}</span>
+          </a>
+          <meta itemprop="position" content="1" />
+        </li>
+        <li class="font-semibold">/</li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="{% url 'dealers' %}" class="text-orange-500 font-semibold hover:underline" itemprop="item">
+            <span itemprop="name">{% trans 'Дилеры' %}</span>
+          </a>
+          <meta itemprop="position" content="2" />
+        </li>
+        <li class="font-semibold">/</li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <span class="text-gray-800 font-semibold" itemprop="name">{{ dealer.name }}</span>
+          <meta itemprop="position" content="3" />
+        </li>
+      </ol>
+    </nav>
+
+    <header>
+      <h1 class="font-tektur font-semibold text-3xl md:text-5xl text-center md:text-start">
+        {{ dealer.name }}
+      </h1>
+      {% if dealer.short_description %}
+        <p class="mt-2 max-w-2xl text-center md:text-start text-gray-600 text-base md:text-lg">
+          {{ dealer.short_description }}
+        </p>
+      {% endif %}
+    </header>
+
+    <section class="flex flex-col md:grid md:grid-cols-5 md:gap-16 items-start text-justify md:text-start gap-8">
+
+      <aside class="flex flex-col items-center md:items-start gap-4 col-span-2">
+        <img
+          src="{{ dealer.logo.url }}"
+          alt="{% blocktrans with name=dealer.name %}Логотип {{ name }}{% endblocktrans %}"
+          class="h-[200px] md:h-[400px] rounded-full object-cover shadow-md"
+          loading="lazy"
+        >
+        <h2 class="font-tektur text-xl md:text-3xl xl:text-5xl text-center md:text-start">
+          {{ dealer.name }}
+        </h2>
+        {% if dealer.short_description %}
+          <p class="font-inter text-sm md:text-base xl:text-xl text-gray-700 text-center md:text-start">
+            {{ dealer.short_description }}
+          </p>
+        {% endif %}
+      </aside>
+
+      <article class="flex flex-col gap-6 col-span-3">
+        <div class="relative overflow-x-auto rounded-lg shadow">
+          <table class="w-full text-sm md:text-lg text-left text-gray-500">
+            <thead class="text-xs md:text-xl text-gray-700 uppercase bg-gray-50">
+              <tr>
+                <th scope="col" class="px-6 py-3">
+                  {% trans 'Рабочие дни и часы' %}
+                </th>
+                <th scope="col" class="px-6 py-3 text-end">
+                  {% trans 'ИНН' %}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bg-white border-b border-gray-200">
+                <td class="px-6 py-4 font-medium text-gray-900">
+                  {{ dealer.get_work_days_display }}
+                </td>
+                <td class="px-6 py-4 text-end">
+                  {{ dealer.inn }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <h2 class="font-tektur font-semibold text-5xl md:text-7xl text-center md:text-start">{% trans 'Контакты' %}</h2>
-        <div class="flex flex-row items-center gap-2 text-center justify-start md:grid md:grid-cols-4 md:gap-32">
-            <div class="flex flex-col align-items-center gap-2 col-span-2">
-                <div class="d-flex flex-column align-items-center gap-2">
-                    <div class="w-full d-flex justify-content-center">
-                        <img src="{{ dealer.logo.url }}" alt="{{ dealer.name }}" class="h-10 md:h-20 rounded-full">
-                    </div>
-                    <h2 class="font-tektur text-sm md:text-3xl xl:text-5xl">{{ dealer.name }}</h2>
-                </div>
-                <p class="font-inter text-xs md:text-ls xl:text-xl">{{ dealer.short_description }}</p>
-            </div>
-            <div class="flex flex-col col-span-2 text-start">
-                <a href="tel:+998996937308" class="text-2xl font-semibold font-tektur text-gray-900">
-                    {{ dealer.formatted_phone_number }}
-                </a>
-                <br><br>
-                <p class="text-gray-900 text-xl">
-                    {{ dealer.get_work_days_display }}
-                    {% trans 'с' %} {{ dealer.work_start_time|date:"H:i" }}
-                    {% trans 'до' %} {{ dealer.work_end_time|date:"H:i" }}
-                </p>
-                <br><br>
-                <div class="flex flex-row items-center gap-2 hidden md:block">
-                    <i class="fas fa-map-marker-alt text-red-500 text-2xl" aria-hidden="true"></i>
-                    <span>{{ dealer.address }}</span>
-                </div>
-                <br><br>
-                <a href="mailto:{{ dealer.email }}" class="text-xl text-blue-500">{{ dealer.email }}</a>
-                <br><br>
-                <p class="text-gray-900 text-xl">{% trans 'ИНН' %} {{ dealer.inn }}</p>
-            </div>
+
+        <div class="prose prose-sm md:prose lg:prose-lg max-w-none text-gray-800">
+          {% if dealer.description_1 %}<p>{{ dealer.description_1|linebreaksbr }}</p>{% endif %}
+          {% if dealer.description_2 %}<p>{{ dealer.description_2|linebreaksbr }}</p>{% endif %}
+          {% if dealer.description_3 %}<p>{{ dealer.description_3|linebreaksbr }}</p>{% endif %}
+          {% if dealer.employee_study_description %}<p>{{ dealer.employee_study_description|linebreaksbr }}</p>{% endif %}
         </div>
-    </div>
+      </article>
+    </section>
+  </div>
 </section>
+
 {% include 'components/_footer.html' %}
 {% endblock content %}

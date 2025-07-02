@@ -1,8 +1,14 @@
 {% extends 'base.html' %}
 {% load i18n static %}
 
-{% block title %} {% trans 'Главная страница' %} {% endblock title %}
+{% block title %}
+  {% trans 'Главная страница' %}
+{% endblock title %}
 
+{% block meta %}
+  <meta name="description" content="{% trans 'Главная страница компании — оборудование, услуги, преимущества, отзывы и контактная форма для ваших заявок.' %}">
+  <meta name="keywords" content="{% trans 'оборудование, услуги, промышленное оборудование, компания, доставка, обучение персонала, отзывы, контактная форма' %}">
+{% endblock meta %}
 
 {% block content %}
     <style>

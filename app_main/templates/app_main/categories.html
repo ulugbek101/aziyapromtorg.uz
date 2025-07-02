@@ -1,21 +1,32 @@
 {% extends 'base.html' %}
-{% load i18n %}
-{% block title %} {% trans 'Все категории' %} {% endblock title %}
 {% load i18n static %}
 
+{% block title %}
+{% trans 'Все категории товаров' %} — {{ company.name }}
+{% endblock title %}
+
+{% block meta %}
+<meta name="description" content="{% blocktrans %}Все категории товаров на сайте {{ company.name }}. Найдите нужную категорию и выберите из множества товаров.{% endblocktrans %}">
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endblock meta %}
+
 {% block content %}
-<section class="py-5 md:py-30 bg-[#f1f1f1] px-4 md:-px-0">
+<section class="py-5 md:py-20 bg-[#f1f1f1] px-4 md:px-0" role="region" aria-labelledby="all-categories-heading">
     <div class="container mx-auto flex flex-col gap-5 md:gap-10">
-        <div class="flex flex-row items-center gap-2">
+        <nav aria-label="{% trans 'Хлебные крошки' %}" class="flex flex-row items-center gap-2">
             <a href="{% url 'index' %}" class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
             <span class="font-semibold">/</span>
-            <a href="#!" class="text-xs md:text-lg font-semibold text-gray-800">{% trans 'Все категории' %}</a>
-        </div>
-        <h2 class="font-tektur font-semibold text-4xl md:text-7xl text-center">{% trans 'Все категории' %}</h2>
+            <a href="#!" class="text-xs md:text-lg font-semibold text-gray-800" aria-current="page">{% trans 'Все категории' %}</a>
+        </nav>
+
+        <h2 id="all-categories-heading" class="font-tektur font-semibold text-4xl md:text-7xl text-center">
+            {% trans 'Все категории' %}
+        </h2>
+
         <div class="grid grid-cols-1 md:grid-cols-6 gap-2 md:gap-5">
             {% for category in categories %}
                 <a href="{% url 'category_products' category.slug %}" class="relative flex flex-col gap-2 border border-gray-300 rounded-2xl overflow-hidden h-80 active:scale-100 hover:cursor-pointer hover:scale-105 transition">
-                    <img class="h-2/3" src="{{ category.image.url }}" alt="{{ category.name }}" style="background: white;">
+                    <img class="h-2/3" src="{{ category.image.url }}" alt="{% blocktrans with name=category.name %}Изображение категории {{ name }}{% endblocktrans %}" style="background: white;">
                     <span class="flex flex-col gap-2">
                         <span class="text-center text-md font-tektur font-semibold text-md py-2 px-4">{{ category.name }}</span>
                     </span>

@@ -1,11 +1,17 @@
 {% extends 'base.html' %}
 {% load i18n static %}
 
-{% block title %} {% trans 'Контакты' %} {% endblock title %}
+{% block title %}
+  {% trans 'Контакты | Адрес, телефон, email, реквизиты компании' %}
+{% endblock title %}
 
+{% block meta %}
+  <meta name="description" content="{% trans 'Контактная информация: телефон, адрес, email, режим работы, ИНН компании. Свяжитесь с нами для консультации и заказов.' %}">
+  <meta name="keywords" content="{% trans 'контакты, телефон, адрес, email, ИНН, компания' %}">
+{% endblock meta %}
 
 {% block content %}
-<section class="py-5 md:py-30 bg-[#f1f1f1] px-4 md:-x-0">
+<section class="py-5 md:py-20 bg-[#f1f1f1] px-4 md:px-0">
     <div class="container mx-auto flex flex-col gap-10">
         <div class="flex flex-row items-center gap-2">
             <a href="{% url 'index' %}" class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
@@ -14,7 +20,7 @@
             <span class="font-semibold">/</span>
             <a href="#!" class="text-xs md:text-lg font-semibold text-gray-800">{% trans 'Контакты' %}</a>
         </div>
-        <h2 class="font-tektur font-semibold text-5xl md:text-7xl text-center md:text-start">{% trans 'Контакты' %}</h2>
+        <h1 class="font-tektur font-semibold text-5xl md:text-7xl text-center md:text-start">{% trans 'Контакты' %}</h1>
         <div class="flex flex-col items-center gap-2 text-center justify-start md:grid md:grid-cols-4 md:gap-32">
             <div class="flex flex-col col-span-1">
                 <a href="tel:+998996937308" class="text-2xl font-semibold font-tektur text-gray-900">

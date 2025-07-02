@@ -1,9 +1,9 @@
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect, get_object_or_404
 from django.utils.translation import gettext_lazy as _
 
-from app_main.models import Category, CompanyFeedback, Company, Product, Service, User
+from app_main.models import Category, CompanyFeedback, Company, Product, Service
 from .utils import get_usd_to_uzs_rate
 
 
@@ -26,12 +26,11 @@ def reviews(request):
         print(request.POST)
         if company_id and fullname and text:
             messages.success(request, _("Отзыв отправлен, благодарим вас за ваше мнение"))
-            feedback = CompanyFeedback.objects.create(
+            CompanyFeedback.objects.create(
                 company=Company.objects.get(id=company_id),
                 fullname=fullname,
                 text=text
             )
-            feedback.save()
         else:
             messages.error(request, _("Форма заполнена неверно"))
 
@@ -90,15 +89,22 @@ def product(request, slug):
 
     try:
         exchange_rate = get_usd_to_uzs_rate()
-    except:
+    except Exception:
         exchange_rate = None
+
+    value_uzs = None
+    installment_uzs = 0
+    if exchange_rate:
+        value_uzs = round(float(exchange_rate) * float(
+            product_obj.discount_price if product_obj.discount_price else product_obj.price
+        ))
+        if product_obj.installement_price:
+            installment_uzs = round(float(exchange_rate) * float(product_obj.installement_price))
 
     context = {
         "product": product_obj,
-        "value_uzs": round(float(exchange_rate) * float(
-            product_obj.discount_price if product_obj.discount_price else product_obj.price)),
-        "installment_uzs": round(
-            float(exchange_rate) * float(product_obj.installement_price)) if product_obj.installement_price else 0
+        "value_uzs": value_uzs,
+        "installment_uzs": installment_uzs,
     }
     return render(request, 'app_main/product.html', context)
 

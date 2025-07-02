@@ -1,11 +1,17 @@
 {% extends 'base.html' %}
 {% load i18n static %}
 
-{% block title %} {% trans 'Реквизиты' %} {% endblock title %}
+{% block title %}
+  {% trans 'Реквизиты' %}
+{% endblock title %}
 
+{% block meta %}
+  <meta name="description" content="{% blocktrans with name=company.name %}Реквизиты и юридическая информация компании {{ name }}. Адрес, ИНН и контактные данные.{% endblocktrans %}">
+  <meta name="keywords" content="{% blocktrans with name=company.name %}реквизиты, юридическая информация, адрес компании, ИНН, {{ name }}{% endblocktrans %}">
+{% endblock meta %}
 
 {% block content %}
-<section class="py-5 md:py-30 bg-[#f1f1f1] px-4 md:px-0">
+<section class="py-5 md:py-20 bg-[#f1f1f1] px-4 md:px-0">
     <div class="container mx-auto flex flex-col gap-5 md:gap-10">
         <!-- Breadcrumbs -->
         <div class="flex flex-row items-center gap-2">
@@ -17,15 +23,15 @@
         </div>
 
         <!-- Page Title -->
-        <h2 class="font-tektur font-semibold text-5xl md:text-7xl">{% trans 'Реквизиты' %}</h2>
+        <h1 class="font-tektur font-semibold text-5xl md:text-7xl">{% trans 'Реквизиты' %}</h1>
 
         <!-- Company Info -->
         <div class="flex flex-col gap-4 md:gap-8 w-full md:w-1/2">
-            <h3 class="text-2xl md:text-4xl font-semibold">
+            <h2 class="text-2xl md:text-4xl font-semibold">
                 {% blocktrans with name=company.name %}
-                    Компания {{ name }}
+                    {{ name }}
                 {% endblocktrans %}
-            </h3>
+            </h2>
             <div class="flex flex-col gap-3">
                 <div class="flex flex-row items-start md:items-center justify-between w-full">
                     <p class="text-xs md:text-lg w-1/2 md:w-full">{% trans 'Юридический адрес' %}:</p>

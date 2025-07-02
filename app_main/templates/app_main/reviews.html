@@ -1,11 +1,17 @@
 {% extends 'base.html' %}
 {% load i18n static %}
 
-{% block title %} {% trans 'Отзывы' %} {% endblock title %}
+{% block title %}
+  {% trans 'Отзывы' %}
+{% endblock title %}
 
+{% block meta %}
+  <meta name="description" content="{% trans 'Отзывы клиентов о компании. Читайте реальные впечатления и оставьте свой отзыв.' %}">
+  <meta name="keywords" content="{% trans 'отзывы, мнения клиентов, комментарии, обратная связь, впечатления' %}">
+{% endblock meta %}
 
 {% block content %}
-<section class="py-5 md:py-30 bg-[#f1f1f1] px-4 md:-px-0">
+<section class="py-5 md:py-20 bg-[#f1f1f1] px-4 md:px-0">
     <div class="container mx-auto flex flex-col gap-10">
         <!-- Breadcrumbs -->
         <div class="flex flex-row items-center gap-2">
@@ -17,7 +23,7 @@
         </div>
 
         <!-- Title -->
-        <h2 class="font-tektur font-semibold text-center md:text-start text-4xl md:text-7xl">{% trans 'Отзывы' %}</h2>
+        <h1 class="font-tektur font-semibold text-center md:text-start text-4xl md:text-7xl">{% trans 'Отзывы' %}</h1>
 
         <!-- Feedback Section -->
         <div class="flex flex-col md:flex-row gap-10 md:gap-20 justify-between">
@@ -44,11 +50,11 @@
                 <input type="hidden" name="company" value="{{ company.id }}">
                 <div class="flex flex-col gap-5">
                     <div class="flex flex-col gap-2">
-                        <label for="fullname" class="font-semibold">{% trans 'Полное имя:' %}</label>
+                        <label for="fullname" class="font-semibold">{% trans 'Полное имя' %}</label>
                         <input required type="text" name="fullname" id="fullname" class="w-full py-2 px-4 text-md outline-none border border-gray-400 rounded">
                     </div>
                     <div class="flex flex-col gap-2">
-                        <label for="text" class="font-semibold">{% trans 'Отзыв:' %}</label>
+                        <label for="text" class="font-semibold">{% trans 'Отзыв' %}</label>
                         <textarea required name="text" id="text" class="py-2 px-4 text-md outline-none border border-gray-400 resize-none w-full rounded" rows="5"></textarea>
                     </div>
                     <button type="submit" class="rounded-lg bg-blue-500 hover:bg-blue-600 hover:cursor-pointer text-white transition active:scale-90 max-w-max py-3 px-5 text-xl">

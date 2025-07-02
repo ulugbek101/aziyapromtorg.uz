@@ -1,34 +1,39 @@
 {% extends 'base.html' %}
 {% load i18n static humanize %}
 
-{% block title %} {% trans 'Товар ' %}{{ product.name }} {% endblock title %}
+{% block title %}
+    {{ product.name }} - {% trans 'Товар' %}
+{% endblock title %}
 
+{% block meta %}
+    <meta name="description" content="{{ product.description|truncatechars:160|default_if_none:'' }}">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endblock meta %}
 
 {% block content %}
-<section class="py-5 md:py-30 bg-[#f1f1f1] px-4 md:px-0">
+<section class="py-5 md:py-20 bg-[#f1f1f1] px-4 md:px-0" aria-label="{% trans 'Информация о товаре' %}">
     <div class="container mx-auto flex flex-col gap-10">
-        <!-- ─────────── Breadcrumbs ─────────── -->
-        <div class="flex flex-row flex-wrap justify-center items-center gap-2">
-            <a href="{% url 'index' %}" class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
-            <span class="font-semibold">/</span>
-            <a href="{% url 'categories' %}" class="text-xs md:text-lg font-semibold text-orange-500">{% trans 'Все категории' %}</a>
-            <span class="font-semibold">/</span>
-            <a href="{% url 'category_products' product.category.id %}" class="text-xs md:text-lg font-semibold text-orange-500">
-                {{ product.category.name }}
-            </a>
-            <span class="font-semibold">/</span>
-            <a href="#!" class="text-lg font-semibold text-gray-800">
-                {{ product.name|truncatechars:25 }}
-            </a>
-        </div>
 
-        <!-- ─────────── Product Name ─────────── -->
-        <h2 class="font-tektur font-semibold text-4xl md:text-5xl text-center md:text-start">{{ product.name }}</h2>
+        <!-- ─────────── Breadcrumbs ─────────── -->
+        <nav class="flex flex-row flex-wrap justify-start items-center gap-2 text-sm md:text-lg" aria-label="{% trans 'Навигация по хлебным крошкам' %}">
+            <a href="{% url 'index' %}" class="font-semibold text-orange-500">{% trans 'Главная' %}</a>
+            <span class="font-semibold">/</span>
+            <a href="{% url 'categories' %}" class="font-semibold text-orange-500">{% trans 'Все категории' %}</a>
+            <span class="font-semibold">/</span>
+            <a href="{% url 'category_products' product.category.slug %}" class="font-semibold text-orange-500">{{ product.category.name }}</a>
+            <span class="font-semibold">/</span>
+            <span class="font-semibold text-gray-800">{{ product.name|truncatechars:25 }}</span>
+        </nav>
+
+        <!-- ─────────── Product Name ─────────── -->
+        <h1 class="font-tektur font-semibold text-4xl md:text-5xl text-center md:text-start">{{ product.name }}</h1>
 
         <!-- ─────────── Main Grid ─────────── -->
-        <div class="md:grid md:grid-cols-1 md:grid-cols-12 gap-2 md:gap-5 flex flex-col items-center">
-            <!-- ─────────── Gallery & Facts ─────────── -->
+        <div class="md:grid md:grid-cols-12 gap-2 md:gap-5 flex flex-col items-center">
+
+            <!-- ─────────── Gallery & Facts ─────────── -->
             <div class="flex flex-col gap-5 md:gap-10 relative md:col-span-3">
+
                 <!-- Gallery -->
                 <div>
                     {% if product.productphoto_set.count > 1 %}
@@ -38,18 +43,9 @@
                                     <img src="{{ photo.image.url }}" alt="{{ product.name }}" class="w-full flex-shrink-0 rounded-xl">
                                 {% endfor %}
                             </div>
-
-                            <!-- Left Button -->
-                            <button id="prevBtn" onclick="prevSlide()" class="transition absolute top-1/2 left-2 -translate-y-1/2 bg-white shadow-xl rounded-full py-1 px-3 hover:bg-gray-100 hover:cursor-pointer active:scale-90 z-10 hidden">
-                                &#10094;
-                            </button>
-
-                            <!-- Right Button -->
-                            <button id="nextBtn" onclick="nextSlide()" class="transition absolute top-1/2 right-2 -translate-y-1/2 bg-white shadow-xl rounded-full py-1 px-3 hover:bg-gray-100 hover:cursor-pointer active:scale-90 z-10">
-                                &#10095;
-                            </button>
+                            <button id="prevBtn" onclick="prevSlide()" class="transition absolute top-1/2 left-2 -translate-y-1/2 bg-white shadow-xl rounded-full py-1 px-3 hover:bg-gray-100 active:scale-90 z-10 hidden">&#10094;</button>
+                            <button id="nextBtn" onclick="nextSlide()" class="transition absolute top-1/2 right-2 -translate-y-1/2 bg-white shadow-xl rounded-full py-1 px-3 hover:bg-gray-100 active:scale-90 z-10">&#10095;</button>
                         </div>
-
                         <div id="indicator-dots" class="flex justify-center gap-2 mt-3">
                             {% for photo in product.productphoto_set.all %}
                                 <div class="hover:cursor-pointer hover:scale-105 active:scale-95 transition w-3 h-3 rounded-full bg-gray-300" data-index="{{ forloop.counter0 }}"></div>
@@ -64,11 +60,11 @@
 
                 <!-- Quick facts -->
                 <div class="flex flex-col gap-2 py-2 px-4">
-                    <div class="w-full flex justify-between items-center border-b border-b-gray-300 py-1">
+                    <div class="w-full flex justify-between items-center border-b border-gray-300 py-1">
                         <span class="font-tektur text-gray-600">{% trans 'Поставщик' %}:</span>
                         <span class="font-tektur text-gray-600">{{ product.company.name }}</span>
                     </div>
-                    <div class="w-full flex justify-between items-center border-b border-b-gray-300 py-1">
+                    <div class="w-full flex justify-between items-center border-b border-gray-300 py-1">
                         <span class="font-tektur text-gray-600">{% trans 'В наличии' %}:</span>
                         <span class="font-tektur {% if product.in_stock == 0 %}text-red-500 font-semibold{% else %}text-gray-600{% endif %}">
                             {{ product.in_stock }} {% trans 'шт' %}
@@ -77,16 +73,16 @@
                 </div>
             </div>
 
-            <!-- ─────────── Description & Pricing ─────────── -->
+            <!-- ─────────── Description & Pricing ─────────── -->
             <div class="col-span-9 flex flex-col gap-5">
-                <!-- Description -->
                 <p class="w-full font-tektur text-gray-600">{{ product.description|linebreaksbr }}</p>
 
                 <div class="w-full flex flex-col md:flex-row items-start justify-between gap-5">
-                    <!-- Specs -->
+
+                    <!-- Specs / Features -->
                     <div class="flex flex-col gap-2 w-full md:w-1/2">
                         {% for property in product.productproperty_set.all %}
-                            <div class="border-b border-b-gray-300 py-2 font-tektur text-gray-600 flex items-center justify-between gap-10">
+                            <div class="border-b border-gray-300 py-2 font-tektur text-gray-600 flex justify-between">
                                 <span class="text-start">{{ property.key }}</span>
                                 <span class="text-end">{{ property.value }}</span>
                             </div>
@@ -96,16 +92,17 @@
                     <!-- Price card -->
                     <div class="w-full md:w-1/2">
                         <div class="border border-gray-300 rounded-xl py-2 px-4 flex flex-col gap-10">
-                            <!-- Price -->
+
+                            <!-- Price -->
                             <div class="flex flex-col md:flex-row {% if product.discount_price %}items-center md:items-start{% else %}items-center{% endif %} justify-between">
-                                <h3 class="text-gray-600 font-tektur text-lg md:text-3xl text-center">{% trans 'Цена' %}:</h3>
+                                <h2 class="text-gray-600 font-tektur text-lg md:text-3xl">{% trans 'Цена' %}:</h2>
                                 <div class="flex flex-col text-start md:text-end gap-1">
-                                    <span class="text-center md:text-end {% if product.discount_price %}text-green-600{% else %}text-gray-600{% endif %} font-tektur text-sm md:text-2xl">
+                                    <span class="{% if product.discount_price %}text-green-600{% else %}text-gray-600{% endif %} font-tektur text-sm md:text-2xl">
                                         {% if product.discount_price %}
                                             {{ product.discount_price|intcomma }}
                                         {% else %}
                                             {% if product.price == 0 %}
-                                                <span class="text-sm text-center md:text-end">{% trans 'Обговаривается по телефону' %}</span>
+                                                <span class="text-sm">{% trans 'Обговаривается по телефону' %}</span>
                                             {% else %}
                                                 {{ product.price|intcomma }}
                                             {% endif %}
@@ -113,7 +110,7 @@
                                         {% if product.price != 0 or product.discount_price != 0 %}{{ product.currency|upper }}{% endif %}
                                     </span>
                                     {% if product.discount_price and product.price %}
-                                        <span class="text-orange-600 text-xs text-center md:text-end md:text-sm line-through">{{ product.price }} {{ product.currency|upper }}</span>
+                                        <span class="text-orange-600 text-xs md:text-sm line-through">{{ product.price }} {{ product.currency|upper }}</span>
                                     {% endif %}
                                     {% if value_uzs and product.currency == 'usd' %}
                                         <span class="text-gray-600 text-xs md:text-sm">≈ {{ value_uzs|intcomma }} UZS</span>
@@ -121,10 +118,10 @@
                                 </div>
                             </div>
 
-                            <!-- Installment -->
+                            <!-- Installment -->
                             {% if product.installement_price %}
                                 <div class="flex flex-col md:flex-row items-center justify-between">
-                                    <h3 class="text-gray-600 font-tektur text-lg md:text-3xl text-center">{% trans 'Рассрочка' %}:</h3>
+                                    <h3 class="text-gray-600 font-tektur text-lg md:text-3xl">{% trans 'Рассрочка' %}:</h3>
                                     <div class="flex flex-col text-start md:text-end gap-1">
                                         <span class="{% if product.discount_price %}text-green-600{% else %}text-gray-600{% endif %} font-tektur text-sm md:text-2xl">
                                             {{ product.installement_price }} {{ product.currency|upper }} /
@@ -140,14 +137,12 @@
                                 </div>
                             {% endif %}
 
-                            <!-- Delivery -->
+                            <!-- Delivery -->
                             {% if product.has_delivery %}
                                 <div class="flex flex-col md:flex-row items-center justify-between">
-                                    <h3 class="text-gray-600 font-tektur text-lg md:text-3xl text-center md:text-end">{% trans 'Доставка' %}:</h3>
+                                    <h3 class="text-gray-600 font-tektur text-lg md:text-3xl">{% trans 'Доставка' %}:</h3>
                                     <div class="flex flex-col text-start md:text-end gap-1">
-                                        <span class="font-tektur text-2xl text-gray-600 text-center md:text-end">
-                                            {{ product.delivery_type.name }}
-                                        </span>
+                                        <span class="font-tektur text-2xl text-gray-600">{{ product.delivery_type.name }}</span>
                                         <span class="text-gray-600 text-sm font-tektur">
                                             {% blocktrans with min=product.delivery_type.delivery_period_min max=product.delivery_type.delivery_period_max %}
                                                 От {{ min }} до {{ max }} рабочих дней
@@ -163,7 +158,7 @@
                                 </div>
                             {% endif %}
 
-                            <!-- Action buttons -->
+                            <!-- Buy Buttons -->
                             <div class="flex flex-col md:flex-row items-center justify-between gap-2 md:gap-5">
                                 {% if product.installement_price %}
                                     <a href="{% if product.in_stock == 0 %}#!{% else %}{% endif %}"
@@ -201,15 +196,15 @@
                             </div>
                         </div>
                     </div>
-                </div> <!-- /price row -->
-            </div> <!-- /right column -->
-        </div> <!-- /grid -->
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
 {% include 'components/_footer.html' %}
 
-<!-- ─────────── Slider JS ─────────── -->
+<!-- Slider JS -->
 <script>
     let currentIndex = 0;
     const sliderTrack = document.getElementById('slider-track');
