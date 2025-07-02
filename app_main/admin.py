@@ -147,7 +147,7 @@ class CategoryAdmin(ModelAdmin):
             return False
 
     def get_fieldsets(self, request, obj=None):
-        main_fields = ['company', 'name_en', 'name_ru', 'slug_en', 'slug_ru']
+        main_fields = ['company', 'name_en', 'name_ru', 'image', 'slug_en', 'slug_ru']
         if not request.user.is_superuser and 'company' in main_fields:
             main_fields.remove('company')
 
