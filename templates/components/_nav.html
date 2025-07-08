@@ -82,22 +82,22 @@
   <!-- ─────────── ③ MOBILE DRAWER (slide‑in) ─────────── -->
   <div
     id="mobile-drawer"
-    class="z-50 fixed inset-y-0 left-0 w-full bg-white transform -translate-x-full transition-transform duration-300 z-50 2xl:hidden" style="height: 100vh" role="dialog" aria-modal="true" aria-label="{% trans 'Мобильное меню' %}">
+    class="z-50 fixed inset-y-0 left-0 h-full w-full bg-white transform -translate-x-full transition-transform duration-300 2xl:hidden" style="height: 100vh" role="dialog" aria-modal="true" aria-label="{% trans 'Мобильное меню' %}">
 
     <!-- Drawer header -->
-    <div class="flex items-center justify-between px-4 py-1 border-b h-[150px]">
-      <div class="flex flex-row items-center gap-2 items-center space-x-2">
-        <img src="{{ company.logo.url }}" alt="{% blocktrans with name=company.name %}Логотип {{ name }}{% endblocktrans %}" class="w-24 h-24 rounded-full" />
+    <div class="flex items-center justify-between px-10 py-1 border-b h-[150px]">
+      <div class="flex flex-row gap-2 items-center space-x-2">
+        <img src="{{ company.logo.url }}" alt="{% blocktrans with name=company.name %}Логотип {{ name }}{% endblocktrans %}" class="w-28 h-28 rounded-full" />
         <span class="font-semibold text-4xl">{{ company.name }}</span>
       </div>
-      <button id="drawer-close" class="text-5xl" aria-label="{% trans 'Закрыть меню' %}">
+      <button id="drawer-close" class="text-7xl" aria-label="{% trans 'Закрыть меню' %}">
         <i class="fas fa-times"></i>
       </button>
     </div>
 
     <!-- Drawer links -->
-    <nav class="flex flex-col justify-between space-y-5 px-6 py-6 overflow-y-auto bg-white h-1/2" role="menu" aria-label="{% trans 'Навигация по сайту' %}">
-      <div class="flex flex-col gap-5 text-3xl">
+    <nav class="h-3/4 w-full flex flex-col justify-between mt-10 space-y-10 px-14 py-6 overflow-y-auto bg-white[=]" role="menu" aria-label="{% trans 'Навигация по сайту' %}">
+      <div class="flex flex-col gap-10 text-5xl">
           <a href="{% url 'index' %}"      class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Главная'   %}</a>
           <hr class="">
           <a href="{% url 'requisites' %}"     class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Реквизиты'     %}</a>
@@ -112,22 +112,22 @@
           <hr class="">
       </div>
 
-      <div class="mt-auto">
+      <div class="mt-10">
         <div class="flex flex-col items-center gap-5">
           <a href="tel:+998712097020" class="flex flex-row items-center">
             <div class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center mr-3">
               <span class="material-icons !text-sm text-white" aria-hidden="true">call</span>
             </div>
-            <div>
-              <p class="text-3xl text-gray-600">{% trans 'Телефон' %}:</p>
-              <p class="font-semibold text-4xl font-tektur">+998 (71) 209-70-20</p>
+            <div class="flex flex-col gap-3">
+              <p class="text-5xl text-gray-600">{% trans 'Телефон' %}:</p>
+              <p class="font-semibold text-5xl font-tektur">+998 (71) 209-70-20</p>
             </div>
           </a>
-          <div class="w-full mb-4 text-3xl">
+          <div class="w-full mb-4 text-4xl">
             <p class="text-center">{{ company.get_work_days_display }}</p>
               <br>
-            <p class="text-center flex flex-row gap-2 items-center justify-center">
-              <i class="far fa-clock text-orange-500 text-3xl" aria-hidden="true"></i> {{ company.work_start_time|time:"H:i" }} – {{ company.work_end_time|time:"H:i" }}
+            <p class="text-center flex flex-row gap-3 items-center justify-center">
+              <i class="far fa-clock text-orange-500 text-5xl" aria-hidden="true"></i> {{ company.work_start_time|time:"H:i" }} – {{ company.work_end_time|time:"H:i" }}
             </p>
           </div>
         </div>
@@ -135,10 +135,10 @@
           <div class="flex justify-center space-x-3" role="radiogroup" aria-label="{% trans 'Выбор языка' %}">
             {% for code, lang in LANGUAGES %}
               <form method="post" action="{% url 'set_language' %}"
-                    class="rounded p-2 transition hover:bg-orange-200 {% if code == CURRENT_LANGUAGE %}bg-orange-500 text-white hover:bg-orange-500{% endif %}">
+                    class="rounded p-3 transition hover:bg-orange-200 {% if code == CURRENT_LANGUAGE %}bg-orange-500 text-white hover:bg-orange-500{% endif %}">
                 {% csrf_token %}
                 <input type="hidden" name="language" value="{{ code }}">
-                <button type="submit" aria-pressed="{% if code == CURRENT_LANGUAGE %}true{% else %}false{% endif %}">{{ code|upper }}</button>
+                <button class="text-4xl font-semibold" type="submit" aria-pressed="{% if code == CURRENT_LANGUAGE %}true{% else %}false{% endif %}">{{ code|upper }}</button>
               </form>
             {% endfor %}
           </div>
