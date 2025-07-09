@@ -6,8 +6,8 @@
 {% endblock title %}
 
 {% block meta %}
-  <meta name="description" content="{% trans 'Главная страница компании — оборудование, услуги, преимущества, отзывы и контактная форма для ваших заявок.' %}">
-  <meta name="keywords" content="{% trans 'оборудование, услуги, промышленное оборудование, компания, доставка, обучение персонала, отзывы, контактная форма' %}">
+    <meta name="description" content="{% trans 'Оптовая и розничная продажа промышленного оборудования и металлопроката в Ташкенте. Трубы, арматура, листовой металл, уголок, швеллер, двутавр, профнастил, станки и оборудование для производства. Широкий ассортимент, доставка по Узбекистану, консультации специалистов. Главная страница компании — оборудование, услуги, преимущества, отзывы и контактная форма для ваших заявок.' %}">
+    <meta name="keywords" content="{% trans 'промышленное оборудование, металлопрокат, трубы, арматура, уголок, швеллер, двутавр, профнастил, листовой металл, оцинкованный лист, толстолистовой металл, станки, оборудование для производства, металлоконструкции, Ташкент, Узбекистан, запчасти для станков, металлобаза, оптовая продажа металла, металлопрокат Ташкент, продажа труб, промышленное оборудование Ташкент, заводское оборудование, строительное оборудование, поставка по Узбекистану, цены на металл, купить металл в Ташкенте, проволока ГОСТ 7348-81, арматурный канат ГОСТ 13840-68, стальные канаты ГОСТ 7669-80, экскаваторы, бульдозеры, насосы, спецтехника, оборудование, услуги, промышленное оборудование, компания, доставка, обучение персонала, отзывы, контактная форма' %}">
 {% endblock meta %}
 
 {% block content %}
@@ -304,7 +304,7 @@
                             {% trans 'Отправить' %}
                         </button>
                         <br class="lg:hidden">
-                        <div class="flex flex-row items-center justify-center gap-5 lg:gap-0 lg:justify-between">
+                        <div class="flex flex-row items-center justify-between gap-5 lg:gap-0 lg:justify-between">
                             <div class="flex flex-row items-center gap-2">
                                 <a href="tel:+998996937308"
                                    class="hidden lg:flex w-6 lg:w-12 h-6 lg:h-12 lg:rounded-full lg:border-2 lg:border-red-500 text-red-500 bg-white items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
@@ -312,7 +312,7 @@
                                 </a>
                                 <div class="flex flex-col">
                                     <p class="text-4xl lg:text-xl text-gray-600">{% trans 'Телефон' %}:</p>
-                                    <a href="tel:{{ company.phone_number }}" class="font-semibold text-4xl lg:text-xl font-tektur">{{ company.formatted_phone_number }}</a>
+                                    <a href="tel:{{ company.phone_number }}" class="font-semibold text-3xl lg:text-xl font-tektur">{{ company.formatted_phone_number }}</a>
                                 </div>
                             </div>
                             <span class="h-[60px] w-[1px] bg-slate-500 block"></span>
@@ -323,7 +323,7 @@
                                 </a>
                                 <div class="flex flex-col">
                                     <p class="text-4xl lg:text-xl text-gray-600">{% trans 'Наша почта' %}:</p>
-                                    <a href="mailto:{{ company.email }}" class="font-semibold text-4xl lg:text-xl font-tektur">{{ company.email }}</a>
+                                    <a href="mailto:{{ company.email }}" class="font-semibold text-3xl lg:text-xl font-tektur">{{ company.email }}</a>
                                 </div>
                             </div>
                         </div>
