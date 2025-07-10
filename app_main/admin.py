@@ -163,7 +163,7 @@ class ProductAdmin(ModelAdmin):
     inlines = [ProductPropertyInline, ProductPhotoInline]
     autocomplete_fields = ('company', 'category')
     prepopulated_fields = {
-        'slug_en': ('name_en',),
+        'slug_en': ('name_ru',),
         'slug_ru': ('name_ru',),
     }
     list_display = ('name', 'get_image', 'created_at')
@@ -316,7 +316,7 @@ class CompanyFeedbackAdmin(ModelAdmin):
 class ServiceAdmin(ModelAdmin):
     inlines = [ServicePhotoInline]
     prepopulated_fields = {
-        'slug_en': ('name_en',),
+        'slug_en': ('name_ru',),
         'slug_ru': ('name_ru',),
     }
     autocomplete_fields = ('company',)
