@@ -5,7 +5,7 @@
 <link rel="canonical" href="{{ request.build_absolute_uri }}">
 {% endblock meta %}
 
-<header class="bg-white shadow-sm px-10 py-2.5" id="nav" role="banner">
+<header class="fixed top-[72px] left-0 w-full z-40 transition-transform duration-300 translate-y-0 bg-white shadow-sm px-10 py-2.5" id="nav" role="banner">
     <div class="mx-auto px-4 py-3">
         <div class="grid grid-cols-4 flex flex-col md:flex-row justify-between items-center">
             <!-- Logo and Company Name -->
@@ -15,7 +15,7 @@
                 </div>
                 <div>
                     <h1 class="text-md 2xl:text-2xl font-bold font-tektur">{{ company.name }}</h1>
-                    <p class="text-gray-600 text-xs 2xl:text-md">{{ company.short_description }}</p>
+                    <p class="text-gray-600 text-xs lg:text-lg">{{ company.short_description }}</p>
                 </div>
             </div>
 

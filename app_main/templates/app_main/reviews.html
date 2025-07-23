@@ -11,33 +11,34 @@
 {% endblock meta %}
 
 {% block content %}
-<section class="py-5 md:py-20 bg-[#f1f1f1] px-4 md:px-0">
+<section class="py-5 lg:py-20 bg-[#f1f1f1] px-4 lg:px-0">
     <div class="container mx-auto flex flex-col gap-10">
         <!-- Breadcrumbs -->
-        <div class="flex flex-row items-center gap-2">
-            <a href="{% url 'index' %}" class="text-sm md:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+        <div class="flex flex-row items-center gap-2 mb-10 lg:mb-0">
+            <a href="{% url 'index' %}" class="text-3xl lg:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
             <span class="font-semibold">/</span>
-            <a href="#1" class="text-sm md:text-lg font-semibold text-orange-500">{% trans 'О нас' %}</a>
+            <a href="#1" class="text-3xl lg:text-lg font-semibold text-orange-500">{% trans 'О нас' %}</a>
             <span class="font-semibold">/</span>
-            <a href="#!" class="text-sm md:text-lg font-semibold text-gray-800">{% trans 'Отзывы' %}</a>
+            <a href="#!" class="text-3xl lg:text-lg font-semibold text-gray-800">{% trans 'Отзывы' %}</a>
         </div>
 
         <!-- Title -->
-        <h1 class="font-tektur font-semibold text-center md:text-start text-4xl md:text-7xl">{% trans 'Отзывы' %}</h1>
+        <h1 class="font-tektur font-semibold text-center lg:text-start text-7xl lg:text-7xl">{% trans 'Отзывы' %}</h1>
 
         <!-- Feedback Section -->
-        <div class="flex flex-col md:flex-row gap-10 md:gap-20 justify-between">
+        <div class="flex flex-col lg:flex-row gap-10 lg:gap-20 justify-between">
             <!-- Feedback List -->
-            <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
+            <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20">
                 {% for feedback in company.companyfeedback_set.all %}
                     {% if feedback.is_checked %}
-                        <div class="flex flex-col justify-between gap-2 md:gap-5">
-                            <p class="text-gray-900 text-xs md:text-lg min-h-40 max-h-80 overflow-y-auto">
+                        <div class="flex flex-col justify-between gap-10 lg:gap-5">
+                            <p class="text-gray-900 text-2xl lg:text-lg min-h-40 max-h-80 overflow-y-auto">
                                 {{ feedback.text }}
                             </p>
                             <div class="flex flex-row items-center gap-5">
-                                <img class="h-10 md:h-20 rounded-full" src="{% static 'images/user-default.png' %}" alt="{{ feedback.fullname }}">
-                                <p class="font-tektur font-semibold text-gray-900 text-lg md:text-xl">{{ feedback.fullname }}</p>
+                                <img class="h-10 lg:h-20 rounded-full" src="{% static 'images/user-default.png' %}" alt="{{ feedback.fullname }}">
+                                <p class="font-tektur font-semibold text-gray-900 text-3xl lg:text-xl">{{ feedback.fullname }}</p>
+                                <span class="text-xl lg:text-sm">{{ feedback.created_at }}</span>
                             </div>
                         </div>
                     {% endif %}
@@ -45,19 +46,19 @@
             </div>
 
             <!-- Feedback Form -->
-            <form action="" method="post" class="w-full md:w-1/3">
+            <form action="" method="post" class="mx-auto lg:mx-0 w-3/4 lg:w-1/3 my-20 lg:my-0 -order-1 lg:order-1">
                 {% csrf_token %}
                 <input type="hidden" name="company" value="{{ company.id }}">
-                <div class="flex flex-col gap-5">
+                <div class="flex flex-col gap-5 w-full">
                     <div class="flex flex-col gap-2">
-                        <label for="fullname" class="font-semibold">{% trans 'Полное имя' %}</label>
-                        <input required type="text" name="fullname" id="fullname" class="w-full py-2 px-4 text-md outline-none border border-gray-400 rounded">
+                        <label for="fullname" class="font-semibold text-3xl lg:text-base">{% trans 'Полное имя' %}</label>
+                        <input required type="text" name="fullname" id="fullname" class="w-full p-4 lg:py-2 lg:px-4 text-2xl lg:text-base outline-none border border-gray-400 rounded" placeholder="Алексндр Македонский">
                     </div>
                     <div class="flex flex-col gap-2">
-                        <label for="text" class="font-semibold">{% trans 'Отзыв' %}</label>
-                        <textarea required name="text" id="text" class="py-2 px-4 text-md outline-none border border-gray-400 resize-none w-full rounded" rows="5"></textarea>
+                        <label for="text" class="font-semibold text-3xl lg:text-base">{% trans 'Отзыв' %}</label>
+                        <textarea required name="text" id="text" class="p-4 lg:py-2 lg:px-4 text-2xl lg:text-base outline-none border border-gray-400 resize-none w-full rounded" rows="5" placeholder="Оставьте свое мнение ..."></textarea>
                     </div>
-                    <button type="submit" class="rounded-lg bg-blue-500 hover:bg-blue-600 hover:cursor-pointer text-white transition active:scale-90 max-w-max py-3 px-5 text-xl">
+                    <button type="submit" class="ms-auto w-full rounded-lg bg-blue-500 hover:bg-blue-600 hover:cursor-pointer text-white transition active:scale-90 max-w-max py-3 px-5 text-3xl lg:text-xl lg:max-w-max">
                         {% trans 'Оставить отзыв' %}
                     </button>
                 </div>

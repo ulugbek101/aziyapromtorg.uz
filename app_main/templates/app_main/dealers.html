@@ -9,54 +9,54 @@
 {% endblock meta %}
 
 {% block content %}
-<section class="py-5 md:py-20 bg-[#f1f1f1] px-4 md:px-0">
+<section class="py-5 lg:py-20 bg-[#f1f1f1] px-4 lg:px-0">
   <div class="container mx-auto flex flex-col gap-10">
-    <nav class="flex items-center justify-between text-sm md:text-base" aria-label="{% trans 'Хлебные крошки' %}">
+    <nav class="flex items-center justify-between text-sm lg:text-base" aria-label="{% trans 'Хлебные крошки' %}">
       <ol class="flex items-center gap-2" itemscope itemtype="https://schema.org/BreadcrumbList">
         <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
           <a href="{% url 'index' %}" class="text-orange-500 font-semibold hover:underline" itemprop="item">
-            <span itemprop="name">{% trans 'Главная' %}</span>
+            <span itemprop="name" class="text-3xl lg:text-base">{% trans 'Главная' %}</span>
           </a>
           <meta itemprop="position" content="1" />
         </li>
         <li class="font-semibold">/</li>
         <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <span class="text-gray-800 font-semibold" itemprop="name">{% trans 'Дилеры' %}</span>
+          <span class="text-gray-800 font-semibold text-3xl lg:text-base" itemprop="name">{% trans 'Дилеры' %}</span>
           <meta itemprop="position" content="2" />
         </li>
       </ol>
       <div class="flex gap-2 font-tektur">
-        <a href="{% url 'contacts' %}" class="transition active:scale-90 inline-block bg-red-500 hover:bg-red-600 text-white font-bold py-3 md:py-4 px-6 md:px-10 rounded text-lg md:text-xl">
+        <a href="{% url 'contacts' %}" class="transition active:scale-90 inline-block bg-red-500 hover:bg-red-600 text-white font-bold py-3 lg:py-4 px-6 lg:px-10 rounded text-lg lg:text-xl">
           {% trans 'Стать Дилером' %}
         </a>
-        <a href="{% url 'login' %}" class="transition active:scale-90 inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 md:py-4 px-6 md:px-10 rounded text-lg md:text-xl">
+        <a href="{% url 'login' %}" class="transition active:scale-90 inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 lg:py-4 px-6 lg:px-10 rounded text-lg lg:text-xl">
           {% trans 'Войти как Дилер' %}
         </a>
       </div>
     </nav>
 
     <header>
-      <h1 class="font-tektur font-semibold text-4xl md:text-7xl text-center md:text-left">
+      <h1 class="font-tektur font-semibold text-7xl lg:text-7xl text-center lg:text-left my-10 lg:my-0">
         {% trans 'Наши Дилеры' %}
       </h1>
-      <p class="mt-2 max-w-2xl text-center md:text-left text-gray-600 text-lg">
+      <p class="mt-2 max-w-2xl text-justify lg:text-left text-gray-600 text-3xl lg:text-lg">
         {% trans 'Официальные представители и партнеры нашей компании. Выберите дилера и узнайте подробнее о его предложениях.' %}
       </p>
     </header>
 
     <section aria-labelledby="dealers-heading">
       <h2 id="dealers-heading" class="sr-only">{% trans 'Список дилеров' %}</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
         {% for dealer in dealers %}
-          <article class="flex flex-col border border-gray-300 rounded-lg overflow-hidden shadow-sm bg-white hover:shadow-md transition">
-            <a href="{% url 'dealer_detail' dealer_id=dealer.id %}" class="block">
+          <article class="flex flex-col border border-gray-300 rounded-lg overflow-hidden shadow-lg bg-white hover:shadow-xl transition">
+            <a href="{% url 'dealer_detail' dealer_id=dealer.id %}" class="block py-4">
               <img
                 src="{{ dealer.logo.url }}"
                 alt="{% blocktrans with name=dealer.name %}Логотип {{ name }}{% endblocktrans %}"
                 class="w-full h-48 object-cover hover:scale-105 transition duration-500 ease-in-out"
                 loading="lazy"
               >
-              <h3 class="py-4 px-6 text-center text-lg md:text-xl font-tektur">
+              <h3 class="py-6 px-6 text-center text-3xl lg:text-xl font-tektur">
                 {{ dealer.name }}
               </h3>
             </a>

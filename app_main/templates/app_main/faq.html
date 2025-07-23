@@ -11,36 +11,36 @@
 {% endblock meta %}
 
 {% block content %}
-  <section class="py-5 md:py-20 bg-[#f1f1f1] px-4 md:px-0">
-    <div class="container mx-auto flex flex-col gap-5 md:gap-10">
+  <section class="py-5 lg:py-20 bg-[#f1f1f1] px-4 lg:px-0">
+    <div class="container mx-auto flex flex-col gap-5 lg:gap-10">
       <div class="flex flex-row items-center gap-2">
-        <a href="{% url 'index' %}" class="text-xs md:text-lg font-semibold text-orange-500">
+        <a href="{% url 'index' %}" class="text-3xl lg:text-lg font-semibold text-orange-500">
           {% trans 'Главная' %}
         </a>
         <span class="font-semibold">/</span>
-        <a href="#1" class="text-xs md:text-lg font-semibold text-orange-500">
+        <a href="#!" class="text-3xl lg:text-lg font-semibold text-orange-500">
           {% trans 'О нас' %}
         </a>
         <span class="font-semibold">/</span>
-        <a href="#!" class="text-xs md:text-lg font-semibold text-gray-800">
+        <a href="#!" class="text-3xl lg:text-lg font-semibold text-gray-800">
           {% trans 'Вопросы и ответы' %}
         </a>
       </div>
 
-      <h1 class="font-tektur font-semibold text-4xl md:text-7xl text-center">
+      <h1 class="font-tektur font-semibold text-7xl lg:text-7xl text-center my-10 lg:my-0">
         {% trans 'Вопросы и ответы' %}
       </h1>
 
-      <br class="hidden md:block"><br class="hidden md:block">
+      <br class="hidden lg:block"><br class="hidden lg:block">
 
       <div class="flex flex-col gap-10">
         {% for faq in company.faq_set.all %}
-          <article class="flex flex-col gap-3 md:gap-5 w-full">
-            <h2 class="font-tektur text-gray-900 text-xl md:text-4xl font-bold">
+          <article class="flex flex-col gap-3 lg:gap-5 w-full">
+            <h2 class="font-tektur text-gray-900 text-4xl lg:text-4xl font-bold">
               {{ faq.question }}
             </h2>
             <hr>
-            <p class="md:max-w-[75%] w-full">
+            <p class="lg:max-w-[75%] w-full text-3xl lg:text-base">
               {{ faq.answer }}
             </p>
           </article>
