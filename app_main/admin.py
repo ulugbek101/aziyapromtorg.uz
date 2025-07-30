@@ -101,8 +101,9 @@ class ServicePhotoInline(TabularInline):
 @admin.register(Category)
 class CategoryAdmin(ModelAdmin):
     prepopulated_fields = {
-        'slug_en': ('name_en',),
+        'slug_en': ('name_ru',),
         'slug_ru': ('name_ru',),
+        'slug_uz': ('name_ru',),
     }
     search_fields = ('name_en', 'name_ru')
     ordering = ('created_at', 'name_en', 'name_ru')
@@ -147,7 +148,7 @@ class CategoryAdmin(ModelAdmin):
             return False
 
     def get_fieldsets(self, request, obj=None):
-        main_fields = ['company', 'name_en', 'name_ru', 'image', 'slug_en', 'slug_ru']
+        main_fields = ['company', 'name_en', 'name_ru', 'image', 'slug_en', 'slug_ru', 'slug_uz']
         if not request.user.is_superuser and 'company' in main_fields:
             main_fields.remove('company')
 
@@ -165,6 +166,7 @@ class ProductAdmin(ModelAdmin):
     prepopulated_fields = {
         'slug_en': ('name_ru',),
         'slug_ru': ('name_ru',),
+        'slug_uz': ('name_ru',),
     }
     list_display = ('name', 'get_image', 'created_at')
     search_fields = ('name',)
@@ -191,7 +193,7 @@ class ProductAdmin(ModelAdmin):
             return qs.none()
 
     def get_fieldsets(self, request: HttpRequest, obj=None) -> FieldsetsType:
-        main_fields = ['company', 'category', 'name_en', 'name_ru', 'slug_en', 'slug_ru', 'description_en',
+        main_fields = ['company', 'category', 'name_en', 'name_ru', 'slug_en', 'slug_ru', 'slug_uz', 'description_en',
                        'description_ru']
 
         if not request.user.is_superuser:
@@ -318,6 +320,7 @@ class ServiceAdmin(ModelAdmin):
     prepopulated_fields = {
         'slug_en': ('name_ru',),
         'slug_ru': ('name_ru',),
+        'slug_uz': ('name_ru',),
     }
     autocomplete_fields = ('company',)
     list_display = ('get_company_name', 'name_en', 'created_at')
@@ -359,7 +362,7 @@ class ServiceAdmin(ModelAdmin):
 
     def get_fieldsets(self, request: HttpRequest, obj=None):
         main_fields = [
-            'company', 'price', 'currency', 'name_en', 'name_ru', 'slug_en', 'slug_ru',
+            'company', 'price', 'currency', 'name_en', 'name_ru', 'slug_en', 'slug_ru', 'slug_uz',
             'description_en', 'description_ru',
         ]
 
