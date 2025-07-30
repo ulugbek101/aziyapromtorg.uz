@@ -1,0 +1,926 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-07-30 09:47+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+msgid "Добро пожаловать на административный сайт компании \"Allintorg\""
+msgstr "Allintorg kompaniyasining boshqaruv saytiga xush kelibsiz"
+
+msgid "Чат с"
+msgstr "Suhbat kim bilan:"
+
+msgid "Чат с клиентами в реальном времени"
+msgstr "Mijozlar bilan real vaqt rejimida suhbat"
+
+msgid "Онлайн"
+msgstr "Onlayn"
+
+msgid "Сообщение"
+msgstr "Xabar"
+
+msgid "Отправить"
+msgstr "Yuborish"
+
+msgid "Чаты"
+msgstr "Suhbatlar"
+
+msgid "Выйти"
+msgstr "Chiqish"
+
+msgid "Сертификат"
+msgstr "Sertifikat"
+
+msgid "Сертификаты"
+msgstr "Sertifikatlar"
+
+msgid "Время"
+msgstr "Vaqt"
+
+msgid "Соц. сети"
+msgstr "Ijtimoiy tarmoqlar"
+
+msgid "Доп. информация"
+msgstr "Qo‘shimcha ma’lumot"
+
+msgid "Обучение персонала"
+msgstr "Xodimlarni o‘qitish"
+
+msgid "Свойство продукта"
+msgstr "Mahsulot xususiyati"
+
+msgid "Свойства продукта"
+msgstr "Mahsulot xususiyatlari"
+
+msgid "Фото продукта"
+msgstr "Mahsulot rasmi"
+
+msgid "Фото услуг"
+msgstr "Xizmatlar rasmi"
+
+msgid "Фото услуги"
+msgstr "Xizmat rasmi"
+
+msgid "You cannot access categories without being assigned to a company."
+msgstr "Siz kompaniyaga biriktirilmaguningizcha kategoriyalarga kira olmaysiz."
+
+msgid "Основная информация"
+msgstr "Asosiy ma’lumot"
+
+msgid "Изображение"
+msgstr "Rasm"
+
+msgid "Вы не можете добавлять продукт, пока у вас нету компании"
+msgstr "Kompaniyangiz bo‘lmaguncha mahsulot qo‘sha olmaysiz"
+
+msgid "Основная информация о продукте"
+msgstr "Mahsulot haqida asosiy ma’lumot"
+
+msgid "Цена"
+msgstr "Narx"
+
+msgid "Рассрочка"
+msgstr "Bo‘lib to‘lash"
+
+msgid "Доставка"
+msgstr "Yetkazib berish"
+
+msgid "Детали"
+msgstr "Tafsilotlar"
+
+msgid "Вы не можете добавить часто задаваемы вопрос, пока у вас нет компании"
+msgstr "Kompaniyangiz bo‘lmaguncha tez-tez beriladigan savollarni qo‘sha olmaysiz"
+
+msgid "Вы не можете добавлять отзыв о компании, пока у вас нет компании"
+msgstr "Kompaniyangiz bo‘lmaguncha kompaniya haqida sharh qoldira olmaysiz"
+
+msgid "Компания"
+msgstr "Kompaniya"
+
+msgid "Вы не можете просматривать услуги, пока у вас нет компании"
+msgstr "Kompaniyangiz bo‘lmaguncha xizmatlarni ko‘ra olmaysiz"
+
+msgid "Понедельник - Пятница"
+msgstr "Dushanba - Juma"
+
+msgid "Понедельник - Суббота"
+msgstr "Dushanba - Shanba"
+
+msgid "Понедельник - Воскресенье"
+msgstr "Dushanba - Yakshanba"
+
+msgid "Дилер"
+msgstr "Diler"
+
+msgid "Владелец компании"
+msgstr "Kompaniya egasi"
+
+msgid "Название компании"
+msgstr "Kompaniya nomi"
+
+msgid "Например \"Murad Buildings\", не более чем 20 символов"
+msgstr "Masalan: \"Murad Buildings\", 20 ta belgidan oshmasin"
+
+msgid "Электронная почта"
+msgstr "Elektron pochta"
+
+msgid "Корпоративная почта компании, не более чем 100 символов"
+msgstr "Kompaniyaning korporativ pochtasi, 100 belgidan oshmasin"
+
+msgid "Краткое описание"
+msgstr "Qisqacha tavsif"
+
+msgid "Краткое описание компании, не более чем 50 символов"
+msgstr "Kompaniyaning qisqacha tavsifi, 50 belgidan oshmasin"
+
+msgid "Логотип"
+msgstr "Logotip"
+
+msgid "Логотип компании"
+msgstr "Kompaniya logotipi"
+
+msgid "Дата основания"
+msgstr "Tashkil etilgan sana"
+
+msgid "Дата основания компании, например: 2019-11-04"
+msgstr "Kompaniyaning tashkil etilgan sanasi, masalan: 2019-11-04"
+
+msgid "ИНН"
+msgstr "STIR"
+
+msgid "ИНН компании"
+msgstr "Kompaniyaning STIR raqami"
+
+msgid "Адрес"
+msgstr "Manzil"
+
+msgid "Адрес компании или офиса, не более чем 255 символов"
+msgstr "Kompaniya yoki ofis manzili, 255 belgidan oshmasin"
+
+msgid "Номер телефона"
+msgstr "Telefon raqami"
+
+msgid "Рабочий номер телефона, например: +998996937308, не более чем 13 символов"
+msgstr "Ishchi telefon raqami, masalan: +998996937308, 13 belgidan oshmasin"
+
+msgid "Рабочие дни"
+msgstr "Ish kunlari"
+
+msgid "Выберите рабочие дни"
+msgstr "Ish kunlarini tanlang"
+
+msgid "Начало рабочего дня"
+msgstr "Ish kuni boshlanishi"
+
+msgid "Начало рабочего дня компании, например 09:00"
+msgstr "Kompaniyada ish kuni boshlanishi, masalan: 09:00"
+
+msgid "Конец рабочего дня"
+msgstr "Ish kuni yakuni"
+
+msgid "Конец рабочего дня, например 18:00"
+msgstr "Ish kuni yakuni, masalan: 18:00"
+
+msgid "Телеграм страница, аккаунт или канал"
+msgstr "Telegram sahifa, akkaunt yoki kanal"
+
+msgid "Ссылка или имя пользователя в Telegram, например: https://t.me/thedevu101"
+msgstr "Telegramdagi havola yoki foydalanuvchi nomi, masalan: https://t.me/thedevu101"
+
+msgid "Инстаграм аккаунт"
+msgstr "Instagram akkaunti"
+
+msgid "Имя пользователя или ссылка на Instagram, например: https://www.instagram.com/the.dev.u"
+msgstr "Instagram foydalanuvchi nomi yoki havolasi, masalan: https://www.instagram.com/the.dev.u"
+
+msgid "Whatsapp аккаунт"
+msgstr "Whatsapp akkaunti"
+
+msgid "Аккаунт Whatsapp, https://wa.me/+998996937308"
+msgstr "Whatsapp akkaunti, https://wa.me/+998996937308"
+
+msgid "Описание 1"
+msgstr "Tavsif 1"
+
+msgid "Дополнительное описание компании, это будет показано в шапке главной страницы"
+msgstr "Kompaniyaning qo‘shimcha tavsifi, bu bosh sahifaning yuqori qismida ko‘rsatiladi"
+
+msgid "Описание 2"
+msgstr "Tavsif 2"
+
+msgid "Дополнительное описание компании, это будет показано в первой части основного описания компании в разделе \"Немного о нас\""
+msgstr "Kompaniyaning qo‘shimcha tavsifi, bu \"Biz haqimizda\" bo‘limining birinchi qismida ko‘rsatiladi"
+
+msgid "Описание 3"
+msgstr "Tavsif 3"
+
+msgid "Дополнительное описание компании, это будет показано во второй части основного описания компании в разделе \"Немного о нас\""
+msgstr "Kompaniyaning qo‘shimcha tavsifi, bu \"Biz haqimizda\" bo‘limining ikkinchi qismida ko‘rsatiladi"
+
+msgid "Основная компания (НЕ ДИЛЕР)"
+msgstr "Asosiy kompaniya (DILER EMAS)"
+
+msgid "Ставьте галочку только в том случае, если эта компания - главная, НЕ ДИЛЕР !"
+msgstr "Faqat ushbu kompaniya asosiy va DILER EMAS bo‘lsa, belgi qo‘ying!"
+
+msgid "Имеется ли возможность обучения персонала после оказания ваших услуг клиенту, эта возможность покажется на сайте для клиентов"
+msgstr "Xizmatlar ko‘rsatilgandan so‘ng mijozlar uchun xodimlarni o‘qitish imkoniyati mavjudmi — bu sayt orqali ko‘rsatiladi"
+
+msgid "Описание обучения"
+msgstr "O‘qitish tavsifi"
+
+msgid "Напишите кратко о том, как вы обучите персонал и за какое время, не более чем 100 символов, оно покажется только если включена опция \"Обучение персонала\""
+msgstr "Xodimlarni qanday va qancha vaqt ichida o‘qitishingizni qisqacha yozing (100 ta belgidan oshmasin). Bu faqat \"Xodimlarni o‘qitish\" yoqilgan bo‘lsa ko‘rsatiladi"
+
+msgid "Время создания"
+msgstr "Yaratilgan vaqti"
+
+msgid "Время обновления"
+msgstr "Yangilangan vaqti"
+
+msgid "Компании"
+msgstr "Kompaniyalar"
+
+msgid "Укажите компанию, к которой относится данный сертификат"
+msgstr "Mazkur sertifikat tegishli bo‘lgan kompaniyani ko‘rsating"
+
+msgid "Изображение сертификата"
+msgstr "Sertifikat rasmi"
+
+msgid "Загрузите изображение сертификата"
+msgstr "Sertifikat rasmini yuklang"
+
+msgid "Укажите, к какой компании относится данный вопрос"
+msgstr "Mazkur savol qaysi kompaniyaga tegishli ekanligini ko‘rsating"
+
+msgid "Заголовок вопроса"
+msgstr "Savol sarlavhasi"
+
+msgid "Краткий зашоловок вопросы, не более 250 символов"
+msgstr "Savolning qisqa sarlavhasi, 250 belgidan oshmasin"
+
+msgid "Ответ"
+msgstr "Javob"
+
+msgid "Ответ на вопрос, ограничений на длину - нет"
+msgstr "Savolga javob, uzunligida cheklov yo‘q"
+
+msgid "Доставщик"
+msgstr "Yetkazib beruvchi"
+
+msgid "Укажите тип доставки, или кто доставит"
+msgstr "Yetkazib berish turini yoki kim yetkazishini ko‘rsating"
+
+msgid "Срок минимальной доставки"
+msgstr "Eng kam yetkazish muddati"
+
+msgid "Укажите срок минимальной доставки (дни), например: 3"
+msgstr "Eng kam yetkazish muddatini kiriting (kunlarda), masalan: 3"
+
+msgid "Срок максимальной доставки"
+msgstr "Eng ko‘p yetkazish muddati"
+
+msgid "Укажите срок максимальной доставки (дни), например: 5"
+msgstr "Eng ko‘p yetkazish muddatini kiriting (kunlarda), masalan: 5"
+
+msgid "Цена услуги"
+msgstr "Xizmat narxi"
+
+msgid ""
+"Цена услуги, не более 12 цифр, например: 999999999999.00, оставьте пустой "
+"если хотите показать текст \"Обговаривается\" на странице услуги"
+msgstr ""
+"Xizmat narxi, 12 ta raqamdan oshmasligi kerak, masalan: 999999999999.00. Agar sahifada \"Kelishiladi\" deb yozilishini istasangiz, bu maydonni bo‘sh qoldiring"
+
+msgid "Валюта, на котором будет оказваться услуга"
+msgstr "Xizmat ko‘rsatiladigan valyuta"
+
+msgid "Тип сервиса"
+msgstr "Xizmat turi"
+
+msgid "Укажите, к какому сервису относится данное фото"
+msgstr "Bu surat qaysi xizmatga tegishli ekanligini ko‘rsating"
+
+msgid "Все категории товаров"
+msgstr "Barcha mahsulot toifalari"
+
+msgid ""
+"Все категории товаров на сайте %(company.name)s. Найдите нужную категорию и "
+"выберите из множества товаров."
+msgstr ""
+"%(company.name)s saytida barcha mahsulot toifalari. Kerakli toifani toping va mahsulotlar orasidan tanlang."
+
+msgid "Хлебные крошки"
+msgstr "Navigatsiya izi (Breadcrumbs)"
+
+msgid "Главная"
+msgstr "Bosh sahifa"
+
+msgid "Все категории"
+msgstr "Barcha toifalar"
+
+msgid "Изображение категории %(name)s"
+msgstr "%(name)s toifasi rasmi"
+
+msgid "Кол-во товаров"
+msgstr "Mahsulotlar soni"
+
+msgid "Товары"
+msgstr "Mahsulotlar"
+
+msgid ""
+"Товары в категории %(name)s на сайте %(company.name)s. Просмотрите каталог и "
+"выберите нужный товар."
+msgstr ""
+"%(company.name)s saytida %(name)s toifasidagi mahsulotlar. Katalogni ko‘rib chiqing va kerakli mahsulotni tanlang."
+
+msgid "Фото товара %(name)s"
+msgstr "%(name)s mahsulotining surati"
+
+msgid "Пусто"
+msgstr "Bo‘sh"
+
+msgid "Товаров не найдено"
+msgstr "Hech qanday mahsulot topilmadi"
+
+msgid "Контакты | Адрес, телефон, email, реквизиты компании"
+msgstr "Aloqa | Manzil, telefon, email, kompaniya rekvizitlari"
+
+msgid ""
+"Контактная информация: телефон, адрес, email, режим работы, ИНН компании. "
+"Свяжитесь с нами для консультации и заказов."
+msgstr ""
+"Aloqa ma'lumotlari: telefon, manzil, email, ish vaqti, kompaniya INN. Maslahat va buyurtma uchun biz bilan bog‘laning."
+
+msgid "контакты, телефон, адрес, email, ИНН, компания"
+msgstr "aloqa, telefon, manzil, email, INN, kompaniya"
+
+msgid "О нас"
+msgstr "Biz haqimizda"
+
+msgid "Контакты"
+msgstr "Aloqa"
+
+msgid "с"
+msgstr "dan"
+
+msgid "до"
+msgstr "gacha"
+
+msgid "Кабинет дилера"
+msgstr "Diler kabineti"
+
+msgid "Информация о дилере %(name)s: график работы, ИНН, описание услуг."
+msgstr "Diler %(name)s haqida ma'lumot: ish jadvali, INN, xizmatlar tavsifi."
+
+msgid "Дилеры"
+msgstr "Dilerlar"
+
+msgid "Логотип %(name)s"
+msgstr "%(name)s logotipi"
+
+msgid "Рабочие дни и часы"
+msgstr "Ish kunlari va vaqtlari"
+
+msgid "Дилеры - Наши партнеры и представители"
+msgstr "Dilerlar — Bizning hamkorlarimiz va vakillarimiz"
+
+msgid ""
+"Страница со списком официальных дилеров и партнеров нашей компании. Найдите "
+"ближайшего дилера и свяжитесь с ним напрямую."
+msgstr ""
+"Kompaniyamizning rasmiy dilerlari va hamkorlari ro‘yxati sahifasi. Eng yaqin dilerni toping va to‘g‘ridan-to‘g‘ri bog‘laning."
+
+msgid "Стать Дилером"
+msgstr "Diler bo‘lish"
+
+msgid "Войти как Дилер"
+msgstr "Diler sifatida kirish"
+
+msgid "Наши Дилеры"
+msgstr "Bizning Dilerlarimiz"
+
+msgid ""
+"Официальные представители и партнеры нашей компании. Выберите дилера и "
+"узнайте подробнее о его предложениях."
+msgstr ""
+"Kompaniyamizning rasmiy vakillari va hamkorlari. Dilerni tanlang va uning takliflari haqida batafsil ma'lumot oling."
+
+msgid "Список дилеров"
+msgstr "Dilerlar ro‘yxati"
+
+msgid "Дилеры пока не добавлены."
+msgstr "Hozircha dilerlar qo‘shilmagan."
+
+msgid "Часто задаваемые вопросы | Вопросы и ответы о компании и услугах"
+msgstr "Ko‘p so‘raladigan savollar | Kompaniya va xizmatlar haqida savol-javoblar"
+
+msgid ""
+"Вопросы и ответы о компании, услугах, доставке и оплате. Узнайте больше о "
+"нашей работе и условиях сотрудничества."
+msgstr ""
+"Kompaniya, xizmatlar, yetkazib berish va to‘lovlar haqidagi savol-javoblar. Bizning ish faoliyatimiz va hamkorlik shartlari haqida ko‘proq bilib oling."
+
+msgid "вопросы и ответы, FAQ, доставка, оплата, услуги, компания"
+msgstr "savol-javoblar, FAQ, yetkazib berish, to‘lov, xizmatlar, kompaniya"
+
+msgid "Вопросы и ответы"
+msgstr "Savol-javoblar"
+
+msgid "Галерея"
+msgstr "Galereya"
+
+msgid "Главная страница"
+msgstr "Bosh sahifa"
+
+msgid ""
+"Оптовая и розничная продажа промышленного оборудования и металлопроката в "
+"Ташкенте. Трубы, арматура, листовой металл, уголок, швеллер, двутавр, "
+"профнастил, станки и оборудование для производства. Широкий ассортимент, "
+"доставка по Узбекистану, консультации специалистов. Главная страница "
+"компании — оборудование, услуги, преимущества, отзывы и контактная форма для "
+"ваших заявок."
+msgstr ""
+"Toshkentda sanoat uskunalari va metall mahsulotlarini ulgurji va chakana savdosi. Quvurlar, armatura, listli metall, burchak, shveller, dvutavr, profnastil, stanoklar va ishlab chiqarish uskunalari. Keng assortiment, O‘zbekiston bo‘yicha yetkazib berish, mutaxassislar maslahatlari. Kompaniyaning bosh sahifasi — uskunalar, xizmatlar, afzalliklar, sharhlar va aloqa shakli."
+
+msgid ""
+"промышленное оборудование, металлопрокат, трубы, арматура, уголок, швеллер, "
+"двутавр, профнастил, листовой металл, оцинкованный лист, толстолистовой "
+"металл, станки, оборудование для производства, металлоконструкции, Ташкент, "
+"Узбекистан, запчасти для станков, металлобаза, оптовая продажа металла, "
+"металлопрокат Ташкент, продажа труб, промышленное оборудование Ташкент, "
+"заводское оборудование, строительное оборудование, поставка по Узбекистану, "
+"цены на металл, купить металл в Ташкенте, проволока ГОСТ 7348-81, арматурный "
+"канат ГОСТ 13840-68, стальные канаты ГОСТ 7669-80, экскаваторы, бульдозеры, "
+"насосы, спецтехника, оборудование, услуги, промышленное оборудование, "
+"компания, доставка, обучение персонала, отзывы, контактная форма"
+msgstr ""
+"sanoat uskunalari, metall mahsulotlar, quvurlar, armatura, burchak, shveller, dvutavr, profnastil, listli metall, ruxlangan list, qalin listli metall, stanoklar, ishlab chiqarish uskunalari, metall konstruksiyalar, Toshkent, O‘zbekiston, stanoklar uchun ehtiyot qismlar, metall bazasi, metallni ulgurji savdosi, metall mahsulotlar Toshkent, quvurlar savdosi, sanoat uskunalari Toshkent, zavod uskunalari, qurilish uskunalari, O‘zbekiston bo‘yicha yetkazib berish, metall narxlari, Toshkentda metall sotib olish, GOST 7348-81 sim, GOST 13840-68 armatura to‘ri, GOST 7669-80 po‘lat to‘rlar, ekskavatorlar, buldozerlar, nasoslar, maxsus texnika, uskunalar, xizmatlar, sanoat uskunalari, kompaniya, yetkazib berish, xodimlarni o‘qitish, sharhlar, aloqa shakli"
+
+
+msgid "Наше оборудование и услуги поможет вам достичь новых высот!"
+msgstr "Uskunalarimiz va xizmatlarimiz sizga yangi cho‘qqilarga erishishda yordam beradi!"
+
+msgid "Оставить заявку"
+msgstr "Ariza qoldirish"
+
+msgid "популярная продукция"
+msgstr "Ommabop mahsulotlar"
+
+msgid "почему мы ?"
+msgstr "Nega aynan biz?"
+
+msgid ""
+"Потому что мы ценим ваше время и бюджет, предлагаем прозрачные условия "
+"сотрудничества, четкое соблюдение сроков и оптимальное соотношение цены и "
+"качества. Доверьтесь нам и убедитесь сами!"
+msgstr ""
+"Chunki biz sizning vaqtingiz va byudjetingizni qadrlaymiz, hamkorlikning ochiq shartlarini, "
+"aniq muddatlarga rioya qilishni va narx hamda sifatning optimal muvozanatini taklif qilamiz. "
+"Bizga ishoning va bunga o'zingiz ishonch hosil qiling!"
+
+msgid "Высокое качество"
+msgstr "Yuqori sifat"
+
+msgid ""
+"Поставляем только надежное и проверенное оборудование, соответствующее "
+"высоким стандартам качества."
+msgstr "Faqat ishonchli va sinovdan o‘tgan, yuqori sifat standartlariga javob beradigan uskunalarni yetkazib beramiz."
+
+msgid "Доступные цены"
+msgstr "Qulay narxlar"
+
+msgid ""
+"Предлагаем выгодные цены на все виды промышленного оборудования. Работаем "
+"напрямую с производителями!"
+msgstr "Barcha turdagi sanoat uskunalariga foydali narxlarni taklif qilamiz. Ishlab chiqaruvchilar bilan to‘g‘ridan-to‘g‘ri ishlaymiz!"
+
+msgid "Быстрая доставка"
+msgstr "Tez yetkazib berish"
+
+msgid ""
+"Сотрудничаем с надежными транспортными компаниями и гарантируем быструю "
+"доставку!"
+msgstr "Ishonchli transport kompaniyalari bilan hamkorlik qilamiz va tez yetkazib berishni kafolatlaymiz!"
+
+msgid "Широкий ассортимент"
+msgstr "Keng assortiment"
+
+msgid ""
+"Предлагаем обширный выбор промышленного оборудования от ведущих "
+"производителей."
+msgstr "Yetakchi ishlab chiqaruvchilarning sanoat uskunalaridan keng tanlovni taklif qilamiz."
+
+msgid "немного о нас"
+msgstr "Biz haqimizda qisqacha"
+
+msgid "Подробнее"
+msgstr "Batafsil"
+
+msgid "Телефон:"
+msgstr "Telefon:"
+
+msgid "Наши лицензии и сертификаты"
+msgstr "Bizning litsenziyalarimiz va sertifikatlarimiz"
+
+msgid "часто задаваемые вопросы"
+msgstr "Ko‘p so‘raladigan savollar"
+
+msgid ""
+"Остались вопросы ? Здесь вы найдете ответы на самые частые вопросы наших "
+"клиентов. Если вы не нашли нужную информацию, свяжитесь с нами, и мы с "
+"удовольствием вам поможем!"
+msgstr ""
+"Savollaringiz qoldimi? Bu yerda mijozlarimizning eng ko‘p berilgan savollariga javob topasiz. "
+"Agar kerakli ma'lumotni topa olmasangiz, biz bilan bog‘laning — mamnuniyat bilan yordam beramiz!"
+
+msgid "Остались вопросы ? Свяжитесь с Нами !"
+msgstr "Savollaringiz qoldimi? Biz bilan bog‘laning!"
+
+msgid "Ваше имя"
+msgstr "Ismingiz"
+
+msgid "Ваш номер телефона"
+msgstr "Telefon raqamingiz"
+
+msgid "Ваш почтовый адрес: example@example.com"
+msgstr "Elektron pochtangiz: example@example.com"
+
+msgid "Тема обращения"
+msgstr "Murojaat mavzusi"
+
+msgid "Я согласен(а) с обработкой персональных данных"
+msgstr "Shaxsiy ma’lumotlarimni qayta ishlashga roziman"
+
+msgid "Телефон"
+msgstr "Telefon"
+
+msgid "Наша почта"
+msgstr "Bizning pochta manzilimiz"
+
+msgid "отзывы"
+msgstr "Sharhlar"
+
+msgid "Успешно отправлено!"
+msgstr "Muvaffaqiyatli yuborildi!"
+
+msgid "Ответим в течение 24 часов!"
+msgstr "24 soat ichida javob beramiz!"
+
+msgid "Ошибка!"
+msgstr "Xatolik!"
+
+msgid "Что-то пошло не так, попробуйте позже..."
+msgstr "Nimadir noto‘g‘ri ketdi, iltimos, keyinroq urinib ko‘ring..."
+
+msgid "Хорошо"
+msgstr "Yaxshi"
+
+msgid "Товар"
+msgstr "Mahsulot"
+
+msgid "Информация о товаре"
+msgstr "Mahsulot haqida ma’lumot"
+
+msgid "Навигация по хлебным крошкам"
+msgstr "Breadcrumb navigatsiyasi"
+
+msgid "Поставщик"
+msgstr "Yetkazib beruvchi"
+
+msgid "шт"
+msgstr "dona"
+
+msgid "Обговаривается по телефону"
+msgstr "Telefon orqali kelishiladi"
+
+msgid "мес."
+msgstr "oy"
+
+msgid ""
+"\n"
+"                                                От %(min)s до %(max)s "
+"рабочих дней\n"
+"                                            "
+msgstr ""
+"\n"
+"                                                %(min)s dan %(max)s ish kunigacha\n"
+"                                            "
+
+msgid ""
+"\n"
+"                                                До %(range)s км.\n"
+"                                            "
+msgstr ""
+"\n"
+"                                                %(range)s km gacha\n"
+"                                            "
+
+msgid "БЕСПЛАТНО"
+msgstr "BEKORGA"
+
+msgid "Купить в рассрочку"
+msgstr "Bo‘lib to‘lash orqali sotib olish"
+
+msgid "Купить в один клик"
+msgstr "Bir marta bosish orqali sotib olish"
+
+msgid "Связаться"
+msgstr "Bog‘lanish"
+
+
+#: app_main/templates/app_main/requisites.html:5
+#: app_main/templates/app_main/requisites.html:22
+#: app_main/templates/app_main/requisites.html:26
+#: templates/components/_footer.html:53
+#: templates/components/_main_header.html:32 templates/components/_nav.html:103
+msgid "Реквизиты"
+msgstr "Rekvizitlar"
+
+#: app_main/templates/app_main/requisites.html:9
+#, python-format
+msgid ""
+"Реквизиты и юридическая информация компании %(name)s. Адрес, ИНН и "
+"контактные данные."
+msgstr "Kompaniya %(name)sning rekvizitlari va yuridik ma’lumotlari. Manzil, STIR va kontakt ma’lumotlari."
+
+#: app_main/templates/app_main/requisites.html:10
+#, python-format
+msgid "реквизиты, юридическая информация, адрес компании, ИНН, %(name)s"
+msgstr "rekvizitlar, yuridik ma'lumot, kompaniya manzili, INN, %(name)s"
+
+#: app_main/templates/app_main/requisites.html:31
+#, python-format
+msgid ""
+"\n"
+"                    %(name)s\n"
+"                "
+msgstr ""
+"\n"
+"                    %(name)s\n"
+"                "
+
+#: app_main/templates/app_main/requisites.html:37
+msgid "Юридический адрес"
+msgstr "Yuridik manzil"
+
+#: app_main/templates/app_main/reviews.html:5
+#: app_main/templates/app_main/reviews.html:22
+#: app_main/templates/app_main/reviews.html:26
+#: templates/components/_dealer_nav.html:16
+#: templates/components/_main_header.html:33 templates/components/_nav.html:105
+msgid "Отзывы"
+msgstr "Fikrlar"
+
+#: app_main/templates/app_main/reviews.html:9
+msgid ""
+"Отзывы клиентов о компании. Читайте реальные впечатления и оставьте свой "
+"отзыв."
+msgstr "Kompaniya haqidagi mijozlar fikrlari. Haqiqiy taassurotlarni o‘qing va o‘z fikringizni qoldiring."
+
+
+#: app_main/templates/app_main/reviews.html:10
+msgid "отзывы, мнения клиентов, комментарии, обратная связь, впечатления"
+msgstr "fikrlar, izohlar, qayta bog'lanish, hissiyotlar"
+
+#: app_main/templates/app_main/reviews.html:54
+#: templates/components/_chat.html:35
+msgid "Полное имя"
+msgstr "To'liq ism"
+
+#: app_main/templates/app_main/reviews.html:58
+msgid "Отзыв"
+msgstr "Fikr"
+
+#: app_main/templates/app_main/reviews.html:62
+msgid "Оставить отзыв"
+msgstr "Fikr qoldirish"
+
+#: app_main/templates/app_main/service_detail.html:5
+msgid "Услуга"
+msgstr "Xizmat"
+
+#: app_main/templates/app_main/service_detail.html:9
+#, python-format
+msgid ""
+"Подробности об услуге: %(name)s. Описание, фото, цена, варианты "
+"предоставления услуги."
+msgstr ""
+"Xizmat tafsilotlari: %(name)s. Tavsifi, fotosuratlari, narxi, ko‘rsatish usullari."
+
+#: app_main/templates/app_main/service_detail.html:10
+#, python-format
+msgid " услуги, %(name)s, цена услуги, заказать услугу, %(name)s в Узбекистане"
+msgstr " xizmatlar, %(name)s, xizmat narxi, xizmatga buyurtma berish, %(name)s O‘zbekistonda"
+
+#: app_main/templates/app_main/service_detail.html:20
+#: app_main/templates/app_main/services.html:14
+#: templates/components/_footer.html:48
+#: templates/components/_main_header.html:38 templates/components/_nav.html:107
+msgid "Услуги"
+msgstr "Xizmatlar"
+
+#: app_main/templates/app_main/service_detail.html:44
+msgid "Цена:"
+msgstr "Narx:"
+
+#: app_main/templates/app_main/service_detail.html:47
+msgid "Цена обговаривается по телефону"
+msgstr "Narx telefon orqali kelishiladi"
+
+#: app_main/templates/app_main/services.html:4
+#: app_main/templates/app_main/services.html:18
+msgid "Все услуги"
+msgstr "Barcha xizmatlar"
+
+#: app_main/views.py:28
+msgid "Отзыв отправлен, благодарим вас за ваше мнение"
+msgstr "Fikringiz yuborildi, bildirgan fikringiz uchun rahmat"
+
+#: app_main/views.py:35
+msgid "Форма заполнена неверно"
+msgstr "Forma noto'g'ri to'ldirilgan"
+
+#: app_users/admin.py:29
+msgid "Personal info"
+msgstr "Shaxsiy ma'lumotlar"
+
+#: app_users/admin.py:30
+msgid "Important dates"
+msgstr "Muhim sanalar"
+
+#: app_users/admin.py:31
+msgid "Permissions"
+msgstr "Ruxsatlar"
+
+#: app_users/templates/app_users/login.html:2
+#: app_users/templates/app_users/login.html:13
+msgid "Вход в кабинет"
+msgstr "Kabinetga kirish"
+
+#: app_users/templates/app_users/login.html:20
+#: app_users/templates/app_users/login.html:29
+msgid "Имя пользователя"
+msgstr "Username"
+
+#: app_users/templates/app_users/login.html:33
+#: app_users/templates/app_users/login.html:41
+msgid "Пароль"
+msgstr "Parol"
+
+#: app_users/templates/app_users/login.html:53
+msgid "Войти"
+msgstr "Kirish"
+
+#: app_users/views.py:26
+msgid "Неверный email или пароль"
+msgstr "Email yoki Parol xato"
+
+#: templates/base.html:12
+msgid "AZIYA PROM TORG – промышленное оборудование и металлопрокат в Ташкенте"
+msgstr "AZIYA PROM TORG – Toshkentdagi sanoat uskunalari va metall prokati"
+
+#: templates/base.html:13
+msgid ""
+"Продажа труб, арматуры, листового металла, станков и спецтехники. Доставка "
+"по Узбекистану, конкурентные цены и профессиональные консультации."
+msgstr ""
+"Trubalar, armatura, metall listlar, stanoklar va maxsus texnika savdosi. "
+"O‘zbekiston bo‘ylab yetkazib berish, raqobatbardosh narxlar va professional maslahatlar."
+
+#: templates/base.html:17
+msgid "Спецтехника: экскаваторы, канаты"
+msgstr "Maxsustexnika"
+
+#: templates/base.html:19
+msgid "Продукция промышленного оборудования и металлопроката"
+msgstr "Продукция промышленного оборудования и металлопроката"
+
+#: templates/base.html:24
+msgid "AZIYA PROM TORG – промоборудование и металлопродукция"
+msgstr "AZIYA PROM TORG – sanoat uskunalari va metall mahsulotlari"
+
+#: templates/base.html:25
+msgid ""
+"Трубы, арматура, листовой металл, станки и спецтехника с доставкой по "
+"Узбекистану."
+msgstr ""
+"Trubalar, armatura, listovoy metallar, stanoklar va maxsus texnika butun O'zbekiston bo'yicha"
+
+#: templates/components/_chat.html:5
+msgid "chat"
+msgstr "chat"
+
+#: templates/components/_chat.html:12
+msgid "keyboard_arrow_left"
+msgstr "keyboard_arrow_left"
+
+#: templates/components/_chat.html:15
+msgid "Админ"
+msgstr "Admin"
+
+#: templates/components/_chat.html:17
+msgid "Online"
+msgstr "Onlayn"
+
+#: templates/components/_chat.html:21
+msgid "Offline"
+msgstr "Offlayn"
+
+#: templates/components/_chat.html:34
+msgid "Что бы начать беседу, давайте сперва познакомимся"
+msgstr "Suxbatni boshlashdan avval, keling tanishib olamiz"
+
+#: templates/components/_chat.html:38
+msgid "Необходимо минимум 3 символа"
+msgstr "Eng kamida 3 ta belgi kerak"
+
+#: templates/components/_chat.html:50
+msgid "send"
+msgstr "yuborish"
+
+#: templates/components/_chat_list.html:12
+msgid "назад"
+msgstr "orqaga"
+
+#: templates/components/_chat_list.html:19
+msgid "Нет переписок 🙂"
+msgstr "Yozishmalar mavjud emas"
+
+#: templates/components/_dealer_nav.html:5
+msgid "LOGO"
+msgstr "LOGO"
+
+#: templates/components/_dealer_nav.html:14
+msgid "Категории"
+msgstr "Kategoriyalar"
+
+#: templates/components/_dealer_nav.html:17
+msgid "Данные компании"
+msgstr "Kompaniya ma'lumotlari"
+
+#: templates/components/_footer.html:18
+msgid "Заказать консультацию"
+msgstr "Konsultatsiya so'rash"
+
+#: templates/components/_footer.html:31
+msgid "Для общих вопросов"
+msgstr "Umumiy savollar uchun"
+
+#: templates/components/_footer.html:55
+#: templates/components/_main_header.html:54 templates/components/_nav.html:113
+msgid "Продукция"
+msgstr "Maxsulotlar"
+
+#: templates/components/_footer.html:94
+msgid "Все права защищены"
+msgstr "Barcha huquqlar himoyalangan"
+
+#: templates/components/_main_header.html:4
+#, python-format
+msgid ""
+"%(name)s - официальный сайт. Услуги, контакты, дилеры и продукция компании."
+msgstr ""
+"%(name)s - rasmiy sayt. Xizmatlar, kontaktlar, kompaniya dillerlari va maxsulotlari"
+
+#: templates/components/_main_header.html:23 templates/components/_nav.html:11
+msgid "Главная навигация"
+msgstr "Asosiy navigatsiya"
+
+#: templates/components/_nav.html:5
+#, python-format
+msgid "%(name)s — официальный сайт. Адрес, контакты, соцсети, рабочие часы."
+msgstr "%(name)s - ning rasmiy sahifasi. Manzil, kontaktlar, ijtimoiy tarmoqlar, ish soatlari"
+
+#: templates/components/_nav.html:24
+msgid "Меню"
+msgstr "Menyu"
+
+#: templates/components/_nav.html:63 templates/components/_nav.html:139
+msgid "Выбор языка"
+msgstr "Til tanlah"
+
+#: templates/components/_nav.html:85
+msgid "Мобильное меню"
+msgstr "Mobil menyu"
+
+#: templates/components/_nav.html:93
+msgid "Закрыть меню"
+msgstr "Menyuni yopish"
+
+#: templates/components/_nav.html:99
+msgid "Навигация по сайту"
+msgstr "Sayt bo'yicha navigatsiya"
