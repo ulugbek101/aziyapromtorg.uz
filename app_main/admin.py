@@ -19,7 +19,8 @@ class CompanyScopedAdmin(ModelAdmin):
     """
     Base admin that limits dealers to records of their own company.
 
-    Superusers see and edit everything; a dealer without a company sees an empty list and cannot add.
+    Superusers see and edit everything; a dealer without a company sees an empty list and cannot add;
+    staff who are not dealers (chat operators) see every company's records but cannot add.
     `company_lookup` is the ORM path from the model to its company.
 
     Example:
@@ -36,6 +37,8 @@ class CompanyScopedAdmin(ModelAdmin):
             return qs
         company = user_company(request)
         if company is None:
+            if not request.user.is_dealer:
+                return qs
             messages.error(request, self.no_company_message)
             return qs.none()
         return qs.filter(**{self.company_lookup: company})

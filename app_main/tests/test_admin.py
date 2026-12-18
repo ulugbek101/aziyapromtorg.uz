@@ -1,4 +1,4 @@
-"""Admin pages for superusers and dealers."""
+"""Admin pages for superusers, dealers and chat operators."""
 from django.contrib import admin
 from django.contrib.auth.models import Permission
 from django.test import TestCase
@@ -81,3 +81,27 @@ class DealerAdminTests(TestCase):
         self.assertEqual(self.client.get(reverse('admin:app_main_product_changelist')).status_code, 200)
         self.assertEqual(self.client.get(reverse('admin:app_main_product_add')).status_code, 403)
         self.assertEqual(Product.objects.count(), 2)
+
+
+class OperatorAdminTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.operator = make_user('operator')
+        company = make_company(make_user('owner', dealer=True), name='MAIN')
+        cls.product = make_product(company, slug='p1')
+        codes = ['view_product', 'view_companyfeedback', 'change_companyfeedback']
+        cls.operator.user_permissions.set(
+            Permission.objects.filter(content_type__app_label='app_main', codename__in=codes))
+
+    def test_operator_sees_all_products_but_cannot_add(self):
+        self.client.force_login(self.operator)
+        response = self.client.get(reverse('admin:app_main_product_changelist'))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(list(response.context['cl'].result_list), [self.product])
+        self.assertEqual(self.client.get(reverse('admin:app_main_product_add')).status_code, 403)
+
+    def test_operator_has_no_user_or_chat_admin(self):
+        self.client.force_login(self.operator)
+        self.assertEqual(self.client.get(reverse('admin:app_users_customusermodel_changelist')).status_code, 403)
+        self.assertEqual(self.client.get(reverse('admin:app_chat_chatsession_changelist')).status_code, 403)
+        self.assertEqual(self.client.get(reverse('chat_list')).status_code, 200)
