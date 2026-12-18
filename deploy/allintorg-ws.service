@@ -6,9 +6,11 @@ After=network.target postgresql.service redis-server.service
 User=allintorg
 Group=www-data
 UMask=0007
+RuntimeDirectory=allintorg-ws
+RuntimeDirectoryMode=0750
 WorkingDirectory=/home/allintorg
 ExecStart=/home/allintorg/.venv/bin/daphne \
-          -u /run/allintorg-ws.sock \
+          -u /run/allintorg-ws/daphne.sock \
           PROJECT.asgi:application
 Restart=on-failure
 RestartSec=5

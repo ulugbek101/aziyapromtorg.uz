@@ -150,7 +150,7 @@ See [`.env.example`](.env.example). Key variables: `DJANGO_SECRET_KEY`, `DEBUG`,
 The server runs the app under its own Linux user (`allintorg`) from `/home/allintorg`:
 
 - `allintorg.service` — Gunicorn on `/run/allintorg.sock` (HTTP);
-- `allintorg-ws.service` — Daphne on `/run/allintorg-ws.sock` (WebSocket, `/ws/`), see [`deploy/`](deploy/);
+- `allintorg-ws.service` — Daphne on `/run/allintorg-ws/daphne.sock` (WebSocket, `/ws/`), see [`deploy/`](deploy/);
 - Nginx serves `/static/` and `/media/` and proxies the rest (config in `deploy/nginx-allintorg.conf`);
 - Redis (database 3) keeps chat presence and the channel layer.
 
