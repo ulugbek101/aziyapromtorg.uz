@@ -183,11 +183,11 @@ class ProductAdmin(ModelAdmin):
     get_image.short_description = _('Изображение')
 
     def get_queryset(self, request):
-        qs = super().get_queryset(request)
+        qs = super().get_queryset(request).prefetch_related('productphoto_set')
         if request.user.is_superuser:
             return qs
         try:
-            return super().get_queryset(request).filter(category__company=request.user.company)
+            return qs.filter(category__company=request.user.company)
         except:
             messages.error(request, _("Вы не можете добавлять продукт, пока у вас нету компании"))
             return qs.none()
