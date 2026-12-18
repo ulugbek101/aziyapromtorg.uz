@@ -154,14 +154,14 @@ The server runs the app under its own Linux user (`allintorg`) from `/home/allin
 - Nginx serves `/static/` and `/media/` and proxies the rest (config in `deploy/nginx-allintorg.conf`);
 - Redis (database 3) keeps chat presence and the channel layer.
 
-Deploy a checkout with:
+Deploy a branch with:
 
 ```bash
-bash deploy/deploy.sh /path/to/checkout
+bash /home/allintorg/deploy/deploy.sh main
 ```
 
-It syncs the code, installs requirements, runs migrations and `collectstatic`, installs the units and the nginx
-site, and restarts both services. HTTPS via certbot (`certbot --nginx`).
+It pulls the branch, installs requirements, runs migrations, `collectstatic` and `compilemessages`, installs the
+daphne unit and the nginx site, and restarts both services. HTTPS via certbot (`certbot --nginx`).
 
 ## License
 

@@ -4,9 +4,9 @@ After=network.target postgresql.service redis-server.service
 
 [Service]
 User=allintorg
-Group=allintorg
+Group=www-data
+UMask=0007
 WorkingDirectory=/home/allintorg
-EnvironmentFile=/home/allintorg/.env
 ExecStart=/home/allintorg/.venv/bin/daphne \
           -u /run/allintorg-ws.sock \
           PROJECT.asgi:application
