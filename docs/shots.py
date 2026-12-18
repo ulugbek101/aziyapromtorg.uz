@@ -1,12 +1,10 @@
 """
-Takes the README and guide screenshots from the local docker stack with Playwright.
+Takes the README screenshots from the local docker stack with Playwright.
 
 Example:
     python docs/shots.py                 # writes docs/screenshots/*.png
-    python docs/shots.py --guide         # also writes docs/guide/img/*.png used by the PDF guide
 """
 import os
-import sys
 import time
 from pathlib import Path
 
@@ -15,7 +13,6 @@ from playwright.sync_api import sync_playwright
 BASE = os.environ.get('SHOTS_BASE', 'http://localhost:8080')
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'screenshots'
-GUIDE = ROOT / 'guide' / 'img'
 DESKTOP = {'width': 1440, 'height': 900}
 MOBILE = {'width': 390, 'height': 844, 'device_scale_factor': 2, 'is_mobile': True, 'has_touch': True}
 
@@ -89,7 +86,7 @@ def operator_reply(admin, text='Добрый день! Да, канат ГОСТ
     time.sleep(1.2)
 
 
-def main(guide=False):
+def main():
     username, password = env_value('DJANGO_SUPERUSER_USERNAME'), env_value('DJANGO_SUPERUSER_PASSWORD')
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -156,31 +153,8 @@ def main(guide=False):
         first_product = admin.get_attribute('#result_list a[href*="/change/"]', 'href')
         shot(admin, first_product.replace(BASE, ''), 'admin-product')
 
-        if guide:
-            guide_shots(page, mpage, admin, madmin, mvisitor)
         browser.close()
 
 
-def guide_shots(page, mpage, admin, madmin, mvisitor):
-    """Extra screenshots for the PDF guide."""
-    shot(page, '/ru/', 'g-home', GUIDE, full=True)
-    shot(mpage, '/ru/', 'g-home-mobile', GUIDE, full=True)
-    shot(page, '/ru/categories/', 'g-categories', GUIDE)
-    shot(page, '/ru/product/kanat-talevyj/', 'g-product', GUIDE, full=True)
-    shot(page, '/ru/users/login/', 'g-login', GUIDE)
-    shot(admin, '/ru/chat/chat-list/', 'g-chat-admin', GUIDE)
-    shot(admin, '/ru/admin/', 'g-admin-dashboard', GUIDE, before=lambda pg: pg.click('button[x-on\\:click*="sidebar"]', timeout=3000) if pg.query_selector('button[x-on\\:click*="sidebar"]') else None)
-    shot(admin, '/ru/admin/app_main/product/', 'g-admin-products', GUIDE)
-    shot(admin, '/ru/admin/app_main/product/add/', 'g-admin-product-add', GUIDE, full=True)
-    shot(admin, '/ru/admin/app_main/category/', 'g-admin-categories', GUIDE)
-    shot(admin, '/ru/admin/app_main/service/', 'g-admin-services', GUIDE)
-    shot(admin, '/ru/admin/app_main/company/', 'g-admin-companies', GUIDE)
-    shot(admin, '/ru/admin/app_main/faq/', 'g-admin-faq', GUIDE)
-    shot(admin, '/ru/admin/app_main/companyfeedback/', 'g-admin-reviews', GUIDE)
-    shot(admin, '/ru/admin/app_users/customusermodel/', 'g-admin-users', GUIDE)
-    shot(admin, '/ru/admin/app_users/customusermodel/add/', 'g-admin-user-add', GUIDE, full=True)
-    shot(admin, '/ru/admin/app_chat/chatsession/', 'g-admin-chat-sessions', GUIDE)
-
-
 if __name__ == '__main__':
-    main(guide='--guide' in sys.argv)
+    main()

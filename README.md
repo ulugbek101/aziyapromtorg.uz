@@ -88,7 +88,7 @@ templates/      base layout, shared components (nav, drawer, footer, chat widget
 static-dev/     source static files: css/, js/ (chat-widget, chat-admin, slider, faq), images/
 docker/         nginx config for the compose stack
 deploy/         production files: daphne unit, nginx site, deploy.sh
-docs/           screenshots
+docs/           screenshots (shots.py) and the PDF user guide generator (guide/)
 locale/         translations (ru, uz, en)
 ```
 
@@ -129,6 +129,20 @@ http://127.0.0.1:8000/ — the site redirects to the default language prefix (`/
 
 Create the main company in the admin and tick **"Основная компания (НЕ ДИЛЕР)"**: the site header, services, FAQ,
 certificates, reviews and the contact form recipient are read from that company.
+
+## User guide (PDF)
+
+`docs/guide/build_guide.py` renders an illustrated guide for every role (visitor, chat operator, dealer,
+superuser) in Russian and Uzbek. It takes annotated screenshots from the local Docker stack and lays
+them out with Chromium:
+
+```bash
+pip install playwright pypdf && playwright install chromium
+python docs/guide/build_guide.py shots            # screenshots -> docs/guide/dist/
+GUIDE_CREDENTIALS=creds.json python docs/guide/build_guide.py pdf   # guide-ru.pdf, guide-uz.pdf
+```
+
+`creds.json` lists the accounts printed in the first chapter; `docs/guide/dist/` is ignored by git.
 
 ## Roles
 

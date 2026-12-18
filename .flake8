@@ -3,3 +3,4 @@ max-line-length = 120
 exclude = .venv,static,media,locale,*/migrations/*
 per-file-ignores =
     app_main/templatetags/icons.py:E501
+    docs/guide/build_guide.py:E501

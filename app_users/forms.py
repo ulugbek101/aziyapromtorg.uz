@@ -5,7 +5,8 @@ from unfold.forms import UserChangeForm, UserCreationForm
 
 User = get_user_model()
 
-DEALER_MODELS = ('companyfeedback', 'productfeedback', 'faq', 'service', 'category', 'product', 'certificate')
+DEALER_MODELS = ('companyfeedback', 'productfeedback', 'faq', 'service', 'category', 'product', 'certificate',
+                 'productproperty', 'productphoto', 'servicephoto')
 DEALER_PERMISSIONS = [f'{action}_{model}' for model in DEALER_MODELS for action in ('add', 'view', 'change', 'delete')]
 DEALER_PERMISSIONS += ['add_company', 'view_company', 'change_company']
 
@@ -13,7 +14,8 @@ ACTION_LABELS = {'add': 'Добавлять', 'view': 'Смотреть', 'chang
 MODEL_LABELS = {
     'companyfeedback': 'отзыв о компании', 'productfeedback': 'отзыв о продукте', 'faq': 'вопрос и ответ',
     'service': 'услугу', 'company': 'компанию', 'category': 'категорию', 'product': 'продукт',
-    'certificate': 'сертификат',
+    'certificate': 'сертификат', 'productproperty': 'свойство продукта', 'productphoto': 'фото продукта',
+    'servicephoto': 'фото услуги',
 }
 
 
