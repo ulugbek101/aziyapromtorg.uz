@@ -1,0 +1,17 @@
+[Unit]
+Description=allintorg daphne daemon (WebSocket chat for aziyapromtorg.uz)
+After=network.target postgresql.service redis-server.service
+
+[Service]
+User=allintorg
+Group=allintorg
+WorkingDirectory=/home/allintorg
+EnvironmentFile=/home/allintorg/.env
+ExecStart=/home/allintorg/.venv/bin/daphne \
+          -u /run/allintorg-ws.sock \
+          PROJECT.asgi:application
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

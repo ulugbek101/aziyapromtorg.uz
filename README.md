@@ -1,7 +1,7 @@
 # aziyapromtorg.uz
 
 Corporate website of **AZIYA PROM TORG** — industrial equipment, metal products and related services in Tashkent.
-Built with Django 5.1, served in Russian, Uzbek and English.
+Built with Django 5.1, served in Russian, Uzbek and English, with a real-time support chat.
 
 Live: https://aziyapromtorg.uz
 
@@ -10,122 +10,158 @@ Live: https://aziyapromtorg.uz
 
 ## Screenshots
 
-| Home | Home (mobile) |
-| --- | --- |
-| ![Home](docs/screenshots/home.png) | ![Home mobile](docs/screenshots/home-mobile.png) |
+| Home | Home (mobile) | Menu (mobile) |
+| --- | --- | --- |
+| ![Home](docs/screenshots/home.png) | ![Home mobile](docs/screenshots/home-mobile.png) | ![Mobile menu](docs/screenshots/mobile-menu.png) |
 
-| Categories | Products of a category |
-| --- | --- |
-| ![Categories](docs/screenshots/categories.png) | ![Category products](docs/screenshots/category-products.png) |
+| Categories | Products of a category | Product |
+| --- | --- | --- |
+| ![Categories](docs/screenshots/categories.png) | ![Category products](docs/screenshots/category-products.png) | ![Product](docs/screenshots/product.png) |
 
-| Product | Services |
-| --- | --- |
-| ![Product](docs/screenshots/product.png) | ![Services](docs/screenshots/services.png) |
+| Product (mobile) | Services | Service |
+| --- | --- | --- |
+| ![Product mobile](docs/screenshots/product-mobile.png) | ![Services](docs/screenshots/services.png) | ![Service](docs/screenshots/service-detail.png) |
 
-| Service | Reviews |
-| --- | --- |
-| ![Service](docs/screenshots/service-detail.png) | ![Reviews](docs/screenshots/reviews.png) |
+| Reviews | FAQ | Contacts |
+| --- | --- | --- |
+| ![Reviews](docs/screenshots/reviews.png) | ![FAQ](docs/screenshots/faq.png) | ![Contacts](docs/screenshots/contacts.png) |
 
-| FAQ | Contacts |
-| --- | --- |
-| ![FAQ](docs/screenshots/faq.png) | ![Contacts](docs/screenshots/contacts.png) |
+| Dealers | Dealer | Login |
+| --- | --- | --- |
+| ![Dealers](docs/screenshots/dealers.png) | ![Dealer](docs/screenshots/dealer-detail.png) | ![Login](docs/screenshots/login.png) |
 
-| Dealers | Dealer |
-| --- | --- |
-| ![Dealers](docs/screenshots/dealers.png) | ![Dealer](docs/screenshots/dealer-detail.png) |
+| Chat widget | Chat widget (mobile) | Operator chat |
+| --- | --- | --- |
+| ![Chat widget](docs/screenshots/chat-widget.png) | ![Chat widget mobile](docs/screenshots/chat-widget-mobile.png) | ![Operator chat](docs/screenshots/chat-admin.png) |
 
-| Login | Admin login |
-| --- | --- |
-| ![Login](docs/screenshots/login.png) | ![Admin login](docs/screenshots/admin-login.png) |
+| Operator chat (mobile) | Admin dashboard | Admin: product |
+| --- | --- | --- |
+| ![Operator chat mobile](docs/screenshots/chat-admin-mobile.png) | ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Admin product](docs/screenshots/admin-product.png) |
 
 ## Features
 
 - Product catalog: categories, products with photos, properties, prices in USD/UZS, discounts, installments, delivery.
 - Services with photo galleries.
 - Company page: certificates, FAQ, customer reviews (moderated before publishing), requisites, contacts.
+- Contact form on the home page mailed to the company address through SMTP (rate limited per IP).
 - Dealers: dealer list and dealer pages; dealers manage their own content through the admin.
-- Live chat between site visitors and the administrator (Django Channels, WebSocket).
-- Admin panel on django-unfold with per-dealer data isolation.
+- Live support chat (Django Channels over WebSocket, Redis):
+  - visitors see whether operators are online, queue position and typing indicators;
+  - several operators work at once, each serving `CHAT_ADMIN_MAX_ACTIVE` chats; new requests go to the least
+    loaded free operator or wait in a queue and are handed over as soon as someone is free;
+  - operators who go offline release their chats back to the front of the queue after a grace period;
+  - operator page with lists "My chats / Queue / Closed", browser notifications and sound.
+- Admin panel on django-unfold restyled in the site colors, with per-dealer data isolation.
 - Three languages (ru, uz, en) with django-modeltranslation and `i18n_patterns`.
+- Mobile-first responsive layout, inline SVG icons, hashed static files for long caching.
 - USD→UZS price conversion from an external exchange-rate API (cached for 30 minutes).
 
 ## Stack
 
 | Layer | Technology |
 | --- | --- |
-| Backend | Python 3.10+, Django 5.1, Django REST Framework |
-| Realtime | Django Channels 4, Daphne |
+| Backend | Python 3.10+, Django 5.1 |
+| Realtime | Django Channels 4, channels-redis, Daphne |
 | Admin | django-unfold |
 | i18n | django-modeltranslation |
-| Database | PostgreSQL (SQLite when `DEBUG=true`) |
-| Frontend | Django templates, Tailwind CSS (prebuilt in `static-dev`) |
-| Production | Gunicorn + Nginx, Let's Encrypt |
+| Database / cache | PostgreSQL (SQLite when `DEBUG=true`), Redis |
+| Frontend | Django templates, Tailwind CSS, vanilla JS |
+| Production | Gunicorn (HTTP) + Daphne (WebSocket) behind Nginx, Let's Encrypt |
+| Local | Docker Compose (`docker-compose.yml`) |
 
 ## Project layout
 
 ```
-PROJECT/      settings, urls, asgi/wsgi
-app_main/     companies, categories, products, services, FAQ, reviews, certificates
-app_users/    custom user model, login/logout
-app_chat/     chat sessions, messages, WebSocket consumer
-templates/    base layout and shared components
-static-dev/   source static files (collected into static/)
-locale/       translations (ru, uz, en)
+PROJECT/        settings, urls, asgi (HTTP + WebSocket routing), wsgi
+app_main/       companies, categories, products, services, FAQ, reviews, contact form
+  services.py   contact form validation and mailing
+  templatetags/ inline SVG icons ({% icon 'phone' %})
+  tests/        page, admin and contact form tests
+app_users/      custom user model (is_dealer), login/logout, user admin
+app_chat/       live chat
+  models.py     ChatSession, ChatMessage
+  services.py   presence in Redis, queue, dispatch, serialization
+  consumers.py  VisitorConsumer, AdminConsumer (WebSocket)
+  views.py      operator page, visitor session bootstrap
+  tests/        service, view and WebSocket tests
+templates/      base layout, shared components (nav, drawer, footer, chat widget), admin overrides
+static-dev/     source static files: css/, js/ (chat-widget, chat-admin, slider, faq), images/
+docker/         nginx config for the compose stack
+deploy/         production files: daphne unit, nginx site, deploy.sh
+docs/           screenshots
+locale/         translations (ru, uz, en)
 ```
 
-## Local setup
+## Run locally with Docker
 
 ```bash
-git clone git@github.com:ulugbek101/aziyapromtorg.uz.git
-cd aziyapromtorg.uz
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\Activate
+cp .env.example .env          # fill DJANGO_SECRET_KEY and DB_*
+docker compose up --build
+docker compose exec web python manage.py createsuperuser
+```
+
+Site: http://localhost:8080 (change `HTTP_PORT` in `.env`). Containers: `aziyapromtorg-db`, `aziyapromtorg-redis`,
+`aziyapromtorg-web` (gunicorn), `aziyapromtorg-ws` (daphne), `aziyapromtorg-nginx`. Migrations and `collectstatic`
+run on start. After changing templates or static files rebuild the image:
+
+```bash
+docker compose build web && docker compose up -d web ws
+```
+
+Tests (uses a separate Redis database so local chat presence is untouched):
+
+```bash
+docker compose exec -e REDIS_URL=redis://redis:6379/5 web python manage.py test
+```
+
+## Run locally without Docker
+
+```bash
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\Activate
 pip install -r requirements.txt
+cp .env.example .env                                   # DEBUG=true uses SQLite
+python manage.py migrate && python manage.py createsuperuser
+python manage.py runserver                             # HTTP + WebSocket (daphne is the dev server)
 ```
 
-Create `.env` in the project root:
-
-```text
-# Django
-DJANGO_SECRET_KEY=change-me
-DEBUG=true
-ALLOWED_HOSTS=127.0.0.1,localhost
-
-# Database (used when DEBUG=false; SQLite is used while DEBUG=true)
-DB_NAME=allintorg
-DB_USER=allintorg_user
-DB_PASSWORD=change-me
-DB_HOST=localhost
-DB_PORT=5432
-
-# Email
-EMAIL_HOST_USER=
-EMAIL_HOST_PASSWORD=
-
-# Utils
-CURRENCY_EXCHANGE_URL=https://cbu.uz/ru/arkhiv-kursov-valyut/json/USD/
-```
-
-Then:
-
-```bash
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver
-```
-
-Open http://127.0.0.1:8000/ — the site redirects to the default language prefix (`/ru/`).
+Redis must be running for the chat (`REDIS_URL`, default `redis://127.0.0.1:6379/3`). Open
+http://127.0.0.1:8000/ — the site redirects to the default language prefix (`/ru/`).
 
 Create the main company in the admin and tick **"Основная компания (НЕ ДИЛЕР)"**: the site header, services, FAQ,
-certificates and reviews are read from that company.
+certificates, reviews and the contact form recipient are read from that company.
+
+## Roles
+
+| Role | How it is set | Access |
+| --- | --- | --- |
+| Visitor | — | public pages, reviews form, contact form, chat widget |
+| Chat operator | `is_staff`, not `is_dealer` | login → operator chat page `/chat/chat-list/`; admin sections by permissions |
+| Dealer | `is_staff` + `is_dealer`, owns a company | login → admin limited to the own company's records |
+| Superuser | `is_superuser` | everything, including users and chat history |
+
+## Environment
+
+See [`.env.example`](.env.example). Key variables: `DJANGO_SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `DB_*`,
+`REDIS_URL`, `CHAT_ADMIN_MAX_ACTIVE`, `EMAIL_*` and `DEFAULT_FROM_EMAIL` (contact form letters),
+`CURRENCY_EXCHANGE_URL`.
 
 ## Production
 
-- `DEBUG=false`, PostgreSQL credentials and the real domains in `ALLOWED_HOSTS`.
-- `python manage.py collectstatic` (static root is `static/`), `python manage.py migrate`.
-- Gunicorn with `PROJECT.wsgi:application` behind Nginx, which serves `/static/` and `/media/` directly.
-- The service runs under its own Linux user; Nginx only needs read access to `static/` and `media/` and the socket.
-- HTTPS via certbot (`certbot --nginx`).
+The server runs the app under its own Linux user (`allintorg`) from `/home/allintorg`:
+
+- `allintorg.service` — Gunicorn on `/run/allintorg.sock` (HTTP);
+- `allintorg-ws.service` — Daphne on `/run/allintorg-ws.sock` (WebSocket, `/ws/`), see [`deploy/`](deploy/);
+- Nginx serves `/static/` and `/media/` and proxies the rest (config in `deploy/nginx-allintorg.conf`);
+- Redis (database 3) keeps chat presence and the channel layer.
+
+Deploy a checkout with:
+
+```bash
+bash deploy/deploy.sh /path/to/checkout
+```
+
+It syncs the code, installs requirements, runs migrations and `collectstatic`, installs the units and the nginx
+site, and restarts both services. HTTPS via certbot (`certbot --nginx`).
 
 ## License
 

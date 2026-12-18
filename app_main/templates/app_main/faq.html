@@ -12,35 +12,35 @@
 
 {% block content %}
   <section class="py-5 lg:py-20 bg-[#f1f1f1] px-4 lg:px-0">
-    <div class="container mx-auto flex flex-col gap-5 lg:gap-10">
+    <div class="container mx-auto flex flex-col gap-4 lg:gap-10">
       <div class="flex flex-row items-center gap-2">
-        <a href="{% url 'index' %}" class="text-3xl lg:text-lg font-semibold text-orange-500">
+        <a href="{% url 'index' %}" class="text-sm lg:text-lg font-semibold text-orange-500">
           {% trans 'Главная' %}
         </a>
         <span class="font-semibold">/</span>
-        <a href="#!" class="text-3xl lg:text-lg font-semibold text-orange-500">
+        <a href="#!" class="text-sm lg:text-lg font-semibold text-orange-500">
           {% trans 'О нас' %}
         </a>
         <span class="font-semibold">/</span>
-        <a href="#!" class="text-3xl lg:text-lg font-semibold text-gray-800">
+        <a href="#!" class="text-sm lg:text-lg font-semibold text-gray-800">
           {% trans 'Вопросы и ответы' %}
         </a>
       </div>
 
-      <h1 class="font-tektur font-semibold text-7xl lg:text-7xl text-center my-10 lg:my-0">
+      <h1 class="font-tektur font-semibold text-2xl md:text-4xl lg:text-7xl text-center my-2 lg:my-0">
         {% trans 'Вопросы и ответы' %}
       </h1>
 
       <br class="hidden lg:block"><br class="hidden lg:block">
 
-      <div class="flex flex-col gap-10">
+      <div class="flex flex-col gap-6 lg:gap-10">
         {% for faq in company.faq_set.all %}
           <article class="flex flex-col gap-3 lg:gap-5 w-full">
-            <h2 class="font-tektur text-gray-900 text-4xl lg:text-4xl font-bold">
+            <h2 class="font-tektur text-gray-900 text-lg lg:text-4xl font-bold">
               {{ faq.question }}
             </h2>
             <hr>
-            <p class="lg:max-w-[75%] w-full text-3xl lg:text-base">
+            <p class="lg:max-w-[75%] w-full text-base">
               {{ faq.answer }}
             </p>
           </article>

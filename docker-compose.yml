@@ -1,0 +1,104 @@
+# Full local stack in one command:
+#     cp .env.example .env        # once
+#     docker compose up --build
+# Site: http://localhost:8080  (HTTP_PORT in .env changes the port)
+#
+# Containers are grouped under the project name "aziyapromtorg":
+#   aziyapromtorg-db     PostgreSQL 16
+#   aziyapromtorg-redis  Redis 7 (channel layer for the live chat)
+#   aziyapromtorg-web    Django under Gunicorn (HTTP)
+#   aziyapromtorg-ws     Django under Daphne (WebSocket chat)
+#   aziyapromtorg-nginx  Nginx: static, media, / -> web, /ws/ -> ws
+#
+# Data lives in named volumes (pg_data, media) and survives `docker compose down`.
+
+name: aziyapromtorg
+
+services:
+
+  db:
+    image: postgres:16-alpine
+    container_name: aziyapromtorg-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: aziyapromtorg-redis
+    restart: unless-stopped
+    command: redis-server --save "" --loglevel warning
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    image: aziyapromtorg
+    container_name: aziyapromtorg-web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - media:/app/media
+      - static:/app/static
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput &&
+             gunicorn PROJECT.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 60 --access-logfile - --error-logfile -"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  ws:
+    image: aziyapromtorg
+    container_name: aziyapromtorg-ws
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - media:/app/media
+    command: daphne -b 0.0.0.0 -p 8001 PROJECT.asgi:application
+    depends_on:
+      web:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: aziyapromtorg-nginx
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - static:/app/static:ro
+      - media:/app/media:ro
+    depends_on:
+      - web
+      - ws
+
+volumes:
+  pg_data:
+  media:
+  static:

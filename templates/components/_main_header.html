@@ -5,13 +5,13 @@
 <link rel="canonical" href="{{ request.build_absolute_uri }}">
 {% endblock meta %}
 
-<header class="fixed top-[72px] left-0 w-full z-40 transition-transform duration-300 translate-y-0 bg-white shadow-sm px-10 py-2.5" id="nav" role="banner">
+<header class="fixed top-16 lg:top-[46px] 2xl:top-[66px] left-0 w-full z-40 transition-transform duration-300 translate-y-0 bg-white shadow-sm px-10 py-2.5" id="nav" role="banner">
     <div class="mx-auto px-4 py-3">
         <div class="grid grid-cols-4 flex flex-col md:flex-row justify-between items-center">
             <!-- Logo and Company Name -->
             <div class="col-span-1 flex flex-row items-center justify-start mb-4 md:mb-0">
-                <div class="w-18 h-10 2xl:w-16 2xl:h-16 rounded-full bg-gray-200 flex items-center justify-center mr-2 2xl:mr-4 border border-gray-300 rounded-full overflow-hidden">
-                    <img src="{{ company.logo.url }}" alt="{% blocktrans with name=company.name %}Логотип {{ name }}{% endblocktrans %}">
+                <div class="w-12 h-12 2xl:w-16 2xl:h-16 shrink-0 rounded-full bg-white flex items-center justify-center mr-3 2xl:mr-4 border border-gray-300 overflow-hidden">
+                    <img src="{{ company.logo.url }}" alt="{% blocktrans with name=company.name %}Логотип {{ name }}{% endblocktrans %}" class="w-full h-full object-contain p-0.5">
                 </div>
                 <div>
                     <h1 class="text-md 2xl:text-2xl font-bold font-tektur">{{ company.name }}</h1>
@@ -58,7 +58,7 @@
             <!-- Phone -->
             <a href="tel:{{ company.phone_number }}" class="hidden md:col-span-1 md:flex md:flex-row md:justify-end items-center">
                 <div class="w-10 h-10 2xl:w-16 2xl:h-16 rounded-full bg-red-500 flex items-center justify-center mr-3">
-                    <span class="material-icons !text-xl 2xl:!text-3xl text-white">call</span>
+                    <svg class="w-5 h-5 2xl:w-7 2xl:h-7 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
                 </div>
                 <div>
                     <p class="text-sm 2xl:text-xl text-gray-600">{% trans "Телефон" %}:</p>

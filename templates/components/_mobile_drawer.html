@@ -1,0 +1,89 @@
+{% load icons %}
+{% load i18n %}
+{% get_available_languages as LANGUAGES %}
+{% get_current_language as CURRENT_LANGUAGE %}
+
+<!-- Drawer (slide-in, < 2xl) -->
+<div id="mobile-drawer"
+     class="fixed inset-0 z-[70] flex flex-col bg-white transform -translate-x-full transition-transform duration-300 lg:hidden"
+     role="dialog" aria-modal="true" aria-label="{% trans 'Мобильное меню' %}" aria-hidden="true">
+
+  <div class="flex items-center justify-between h-16 px-4 lg:px-10 border-b border-gray-200 shrink-0">
+    <div class="flex items-center gap-3 min-w-0">
+      <span class="w-10 h-10 rounded-full bg-white border border-gray-200 overflow-hidden flex items-center justify-center shrink-0">
+        <img src="{{ company.logo.url }}" alt="{% blocktrans with name=company.name %}Логотип {{ name }}{% endblocktrans %}" class="w-full h-full object-contain p-0.5"/>
+      </span>
+      <span class="font-semibold font-tektur text-lg truncate text-gray-900">{{ company.name }}</span>
+    </div>
+    <button id="drawer-close" type="button" class="w-11 h-11 rounded-lg flex items-center justify-center text-2xl text-gray-800 hover:bg-gray-100 active:scale-95 transition"
+            aria-label="{% trans 'Закрыть меню' %}">
+      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-4 lg:px-10 py-4 flex flex-col gap-6" role="menu" aria-label="{% trans 'Навигация по сайту' %}">
+    <div class="flex flex-col divide-y divide-gray-200 text-lg font-tektur">
+      {% url 'index' as url_index %}
+      {% url 'requisites' as url_requisites %}
+      {% url 'reviews' as url_reviews %}
+      {% url 'services' as url_services %}
+      {% url 'contacts' as url_contacts %}
+      {% url 'faq' as url_faq %}
+      {% url 'categories' as url_categories %}
+      {% url 'dealers' as url_dealers %}
+      <a href="{{ url_index }}" class="py-3 font-medium text-gray-800 hover:text-red-500 {% if request.path == url_index %}text-red-500{% endif %}">{% trans 'Главная' %}</a>
+      <a href="{{ url_categories }}" class="py-3 font-medium text-gray-800 hover:text-red-500 {% if 'categor' in request.path or 'product' in request.path %}text-red-500{% endif %}">{% trans 'Продукция' %}</a>
+      <a href="{{ url_services }}" class="py-3 font-medium text-gray-800 hover:text-red-500 {% if 'service' in request.path %}text-red-500{% endif %}">{% trans 'Услуги' %}</a>
+      <a href="{{ url_dealers }}" class="py-3 font-medium text-gray-800 hover:text-red-500 {% if 'dealer' in request.path %}text-red-500{% endif %}">{% trans 'Дилеры' %}</a>
+      <a href="{{ url_faq }}" class="py-3 font-medium text-gray-800 hover:text-red-500 {% if 'faq' in request.path %}text-red-500{% endif %}">{% trans 'Вопросы и ответы' %}</a>
+      <a href="{{ url_reviews }}" class="py-3 font-medium text-gray-800 hover:text-red-500 {% if 'reviews' in request.path %}text-red-500{% endif %}">{% trans 'Отзывы' %}</a>
+      <a href="{{ url_requisites }}" class="py-3 font-medium text-gray-800 hover:text-red-500 {% if 'requisites' in request.path %}text-red-500{% endif %}">{% trans 'Реквизиты' %}</a>
+      <a href="{{ url_contacts }}" class="py-3 font-medium text-gray-800 hover:text-red-500 {% if 'contacts' in request.path %}text-red-500{% endif %}">{% trans 'Контакты' %}</a>
+    </div>
+
+    <div class="rounded-2xl bg-gray-100 p-4 flex flex-col gap-4">
+      <a href="tel:{{ company.phone_number }}" class="flex items-center gap-3">
+        <span class="w-11 h-11 rounded-full bg-red-500 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+        </span>
+        <span class="flex flex-col">
+          <span class="text-sm text-gray-600">{% trans 'Телефон' %}:</span>
+          <span class="font-semibold font-tektur text-lg text-gray-900">{{ company.formatted_phone_number }}</span>
+        </span>
+      </a>
+      <div class="flex items-center gap-3 text-gray-700">
+        <span class="w-11 h-11 rounded-full bg-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <span class="flex flex-col">
+          <span class="text-sm text-gray-600">{{ company.get_work_days_display }}</span>
+          <span class="font-semibold text-base">{{ company.work_start_time|time:"H:i" }} – {{ company.work_end_time|time:"H:i" }}</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-3 text-gray-700">
+        <span class="w-11 h-11 rounded-full bg-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        </span>
+        <span class="text-sm">{{ company.address }}</span>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-4 pb-4">
+      <div class="flex items-center gap-4 text-2xl">
+        <a href="{{ company.telegram }}" class="text-gray-400 hover:text-blue-500" aria-label="Telegram">{% icon 'telegram' 'w-7 h-7' %}</a>
+        <a href="{{ company.instagram }}" class="text-gray-400 hover:text-red-600" aria-label="Instagram">{% icon 'instagram' 'w-7 h-7' %}</a>
+        <a href="{{ company.whatsapp }}" class="text-gray-400 hover:text-green-700" aria-label="WhatsApp">{% icon 'whatsapp' 'w-7 h-7' %}</a>
+      </div>
+      <div class="flex items-center gap-1" role="radiogroup" aria-label="{% trans 'Выбор языка' %}">
+        {% for code, lang in LANGUAGES %}
+          <form method="post" action="{% url 'set_language' %}">
+            {% csrf_token %}
+            <input type="hidden" name="language" value="{{ code }}">
+            <button type="submit" class="rounded-lg px-3 py-2 text-sm font-semibold transition hover:bg-orange-200 {% if code == CURRENT_LANGUAGE %}bg-orange-500 text-white hover:bg-orange-500{% else %}text-gray-700{% endif %}"
+                    aria-pressed="{% if code == CURRENT_LANGUAGE %}true{% else %}false{% endif %}">{{ code|upper }}</button>
+          </form>
+        {% endfor %}
+      </div>
+    </div>
+  </nav>
+</div>

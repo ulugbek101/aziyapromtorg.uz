@@ -1,65 +1,66 @@
-{% load i18n static %}  {# keep your existing loads #}
-
+{% load icons %}
+{% load i18n static %}
 
 {% block meta %}
 <meta name="description" content="{% blocktrans with name=company.name %}{{ name }} — официальный сайт. Адрес, контакты, соцсети, рабочие часы.{% endblocktrans %}">
 <link rel="canonical" href="{{ request.build_absolute_uri }}">
 {% endblock meta %}
 
-<!-- Top‑level nav wrapper -->
-<nav id="site-nav" class="fixed top-0 w-full z-50 transition-transform duration-300 translate-y-0 bg-white border-b border-gray-200 text-gray-600 !h-[150px] xl:!h-auto" role="navigation"
+{% get_available_languages as LANGUAGES %}
+{% get_current_language as CURRENT_LANGUAGE %}
+
+<nav id="site-nav" class="fixed top-0 w-full z-50 transition-transform duration-300 translate-y-0 bg-white border-b border-gray-200 text-gray-600" role="navigation"
      aria-label="{% trans 'Главная навигация' %}">
 
-  <!-- ─────────── ① MOBILE HEADER (visible < 2xl) ─────────── -->
-    <div class="flex items-center justify-between px-10 py-1 2xl:hidden h-full">
-      <!-- Logo + company name -->
-      <div class="flex flex-row items-center gap-2 sm:flex-row sm:items-center space-x-2">
-          <img src="{{ company.logo.url }}"
-              alt="{% blocktrans with name=company.name %}Логотип {{ name }}{% endblocktrans %}"
-              class="w-28 h-28 rounded-full"/>
-          <span class="font-semibold text-4xl whitespace-nowrap">{{ company.name }}</span>
-      </div>
+  <!-- Compact header (visible < 2xl) -->
+  <div class="flex items-center justify-between h-16 px-4 lg:hidden">
+    <a href="{% url 'index' %}" class="flex items-center gap-3 min-w-0">
+<span class="w-10 h-10 rounded-full bg-white border border-gray-200 overflow-hidden flex items-center justify-center shrink-0">
+        <img src="{{ company.logo.url }}" alt="{% blocktrans with name=company.name %}Логотип {{ name }}{% endblocktrans %}" class="w-full h-full object-contain p-0.5"/>
+      </span>
+      <span class="font-semibold font-tektur text-lg truncate text-gray-900">{{ company.name }}</span>
+    </a>
 
-      <!-- Burger button -->
-      <button id="burger-btn" class="text-6xl focus:outline-none" aria-label="{% trans 'Меню' %}">
-        <i class="fas fa-bars"></i>
+    <div class="flex items-center gap-2">
+      <a href="tel:{{ company.phone_number }}" class="w-10 h-10 rounded-full bg-red-500 text-white flex items-center justify-center active:scale-95 transition"
+         aria-label="{% trans 'Телефон' %}">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+      </a>
+      <button id="burger-btn" type="button" class="w-11 h-11 rounded-lg flex items-center justify-center text-2xl text-gray-800 hover:bg-gray-100 active:scale-95 transition focus:outline-none"
+              aria-label="{% trans 'Меню' %}" aria-controls="mobile-drawer" aria-expanded="false">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
+    </div>
   </div>
 
-  <!-- ─────────── ② DESKTOP BAR (visible at ≥2xl) ─────────── -->
-  <div
-    class="hidden 2xl:grid 2xl:grid-cols-4 2xl:items-center 2xl:justify-between 2xl:px-14 2xl:py-4">
-
-    <!-- ① Social links -->
-    <div class="col-span-1 flex items-center space-x-4">
+  <!-- Desktop bar (visible at ≥2xl) -->
+  <div class="hidden lg:grid lg:grid-cols-4 lg:items-center lg:justify-between lg:px-6 lg:h-11 2xl:px-14 2xl:h-[66px] text-sm 2xl:text-base">
+    <div class="col-span-1 flex items-center space-x-4 whitespace-nowrap">
       <span>{% trans 'Соц. сети' %}:</span>
       <div class="flex items-center gap-3">
         <a href="{{ company.telegram }}" class="text-gray-400 hover:text-blue-500 text-2xl" aria-label="Telegram">
-          <i class="fa-solid fa-paper-plane"></i>
+          {% icon 'telegram' 'w-6 h-6' %}
         </a>
         <span class="w-1 h-1 rounded-full bg-black opacity-50"></span>
         <a href="{{ company.instagram }}" class="text-gray-400 hover:text-red-600 text-2xl" aria-label="Instagram">
-          <i class="fab fa-instagram"></i>
+          {% icon 'instagram' 'w-6 h-6' %}
         </a>
         <span class="w-1 h-1 rounded-full bg-black opacity-50"></span>
         <a href="{{ company.whatsapp }}" class="text-gray-400 hover:text-green-700 text-2xl" aria-label="WhatsApp">
-          <i class="fab fa-whatsapp"></i>
+          {% icon 'whatsapp' 'w-6 h-6' %}
         </a>
       </div>
     </div>
 
-    <!-- ② Work hours + language switcher -->
     <div class="col-span-2 flex items-center gap-6 justify-center">
       <div class="flex items-center gap-3">
-        <i class="far fa-clock text-orange-500 text-2xl" aria-hidden="true"></i>
-        <span>
+        {% icon 'clock' 'w-6 h-6 text-orange-500 shrink-0' %}
+        <span class="whitespace-nowrap">
           {{ company.get_work_days_display }}, {{ company.work_start_time|time:"H:i" }} –
           {{ company.work_end_time|time:"H:i" }}
         </span>
       </div>
 
-      {% get_available_languages as LANGUAGES %}
-      {% get_current_language as CURRENT_LANGUAGE %}
       <div class="flex items-center font-semibold rounded" role="radiogroup" aria-label="{% trans 'Выбор языка' %}">
         {% for code, lang in LANGUAGES %}
           <form method="post" action="{% url 'set_language' %}"
@@ -72,84 +73,12 @@
       </div>
     </div>
 
-    <!-- ③ Address -->
-    <div class="col-span-1 flex items-center justify-end gap-2">
-      <i class="fas fa-map-marker-alt text-red-500 text-2xl" aria-hidden="true"></i>
-      <span>{{ company.address }}</span>
+    <div class="col-span-1 flex items-center justify-end gap-2 min-w-0">
+      {% icon 'map-pin' 'w-6 h-6 text-red-500 shrink-0' %}
+      <span class="truncate" title="{{ company.address }}">{{ company.address }}</span>
     </div>
   </div>
 
-  <!-- ─────────── ③ MOBILE DRAWER (slide‑in) ─────────── -->
-  <div
-    id="mobile-drawer"
-    class="z-50 fixed inset-y-0 left-0 h-full w-full bg-white transform -translate-x-full transition-transform duration-300 2xl:hidden" style="height: 100vh" role="dialog" aria-modal="true" aria-label="{% trans 'Мобильное меню' %}">
-
-    <!-- Drawer header -->
-    <div class="flex items-center justify-between px-10 py-1 border-b h-[150px]">
-      <div class="flex flex-row gap-2 items-center space-x-2">
-        <img src="{{ company.logo.url }}" alt="{% blocktrans with name=company.name %}Логотип {{ name }}{% endblocktrans %}" class="w-28 h-28 rounded-full" />
-        <span class="font-semibold text-4xl">{{ company.name }}</span>
-      </div>
-      <button id="drawer-close" class="text-7xl" aria-label="{% trans 'Закрыть меню' %}">
-        <i class="fas fa-times"></i>
-      </button>
-    </div>
-
-    <!-- Drawer links -->
-    <nav class="h-3/4 w-full flex flex-col justify-between mt-10 space-y-10 px-14 py-6 overflow-y-auto bg-white[=]" role="menu" aria-label="{% trans 'Навигация по сайту' %}">
-      <div class="flex flex-col gap-10 text-5xl">
-          <a href="{% url 'index' %}"      class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Главная'   %}</a>
-          <hr class="">
-          <a href="{% url 'requisites' %}"     class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Реквизиты'     %}</a>
-          <hr class="">
-          <a href="{% url 'reviews' %}"     class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Отзывы'     %}</a>
-          <hr class="">
-          <a href="{% url 'services' %}"  class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Услуги'    %}</a>
-          <hr class="">
-          <a href="{% url 'contacts' %}"  class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Контакты'  %}</a>
-          <hr class="">
-          <a href="{% url 'faq' %}"  class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Вопросы и ответы'  %}</a>
-          <hr class="">
-          <a href="{% url 'categories' %}"  class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Продукция'  %}</a>
-          <hr class="">
-          <a href="{% url 'dealers' %}"  class="font-medium text-gray-700 hover:text-orange-500">{% trans 'Дилеры'  %}</a>
-          <hr class="">
-      </div>
-
-      <div class="mt-10">
-        <div class="flex flex-col items-center gap-5">
-          <a href="tel:+998712097020" class="flex flex-row items-center">
-            <div class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center mr-3">
-              <span class="material-icons !text-sm text-white" aria-hidden="true">call</span>
-            </div>
-            <div class="flex flex-col gap-3">
-              <p class="text-5xl text-gray-600">{% trans 'Телефон' %}:</p>
-              <p class="font-semibold text-5xl font-tektur">+998 (71) 209-70-20</p>
-            </div>
-          </a>
-          <div class="w-full mb-4 text-4xl">
-            <p class="text-center">{{ company.get_work_days_display }}</p>
-              <br>
-            <p class="text-center flex flex-row gap-3 items-center justify-center">
-              <i class="far fa-clock text-orange-500 text-5xl" aria-hidden="true"></i> {{ company.work_start_time|time:"H:i" }} – {{ company.work_end_time|time:"H:i" }}
-            </p>
-          </div>
-        </div>
-        <div class="border-t pt-3 w-full text-3xl">
-          <div class="flex justify-center space-x-3" role="radiogroup" aria-label="{% trans 'Выбор языка' %}">
-            {% for code, lang in LANGUAGES %}
-              <form method="post" action="{% url 'set_language' %}"
-                    class="rounded p-3 transition hover:bg-orange-200 {% if code == CURRENT_LANGUAGE %}bg-orange-500 text-white hover:bg-orange-500{% endif %}">
-                {% csrf_token %}
-                <input type="hidden" name="language" value="{{ code }}">
-                <button class="text-4xl font-semibold" type="submit" aria-pressed="{% if code == CURRENT_LANGUAGE %}true{% else %}false{% endif %}">{{ code|upper }}</button>
-              </form>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-    </nav>
-  </div>
 </nav>
 
 <script>
@@ -157,19 +86,21 @@
         const burger = document.getElementById('burger-btn');
         const drawer = document.getElementById('mobile-drawer');
         const closeBtn = document.getElementById('drawer-close');
+        if (!burger || !drawer) return;
 
-        if (burger && drawer) {
-            burger.addEventListener('click', () => {
-                drawer.classList.remove('-translate-x-full');
-                drawer.classList.add('translate-x-0');
-            });
-        }
+        const setOpen = (open) => {
+            drawer.classList.toggle('-translate-x-full', !open);
+            drawer.classList.toggle('translate-x-0', open);
+            drawer.setAttribute('aria-hidden', String(!open));
+            burger.setAttribute('aria-expanded', String(open));
+            document.body.classList.toggle('overflow-hidden', open);
+        };
 
-        if (closeBtn && drawer) {
-            closeBtn.addEventListener('click', () => {
-                drawer.classList.remove('translate-x-0');
-                drawer.classList.add('-translate-x-full');
-            });
-        }
+        burger.addEventListener('click', () => setOpen(true));
+        closeBtn && closeBtn.addEventListener('click', () => setOpen(false));
+        drawer.querySelectorAll('a[href]').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') setOpen(false);
+        });
     });
 </script>

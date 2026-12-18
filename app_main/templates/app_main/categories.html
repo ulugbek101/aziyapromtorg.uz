@@ -12,25 +12,23 @@
 
 {% block content %}
 <section class="py-5 lg:py-20 bg-[#f1f1f1] px-4 lg:px-0" role="region" aria-labelledby="all-categories-heading">
-    <div class="container mx-auto flex flex-col gap-5 lg:gap-10">
+    <div class="container mx-auto flex flex-col gap-4 lg:gap-10">
         <nav aria-label="{% trans 'Хлебные крошки' %}" class="flex flex-row items-center gap-2">
-            <a href="{% url 'index' %}" class="text-3xl lg:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+            <a href="{% url 'index' %}" class="text-sm lg:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
             <span class="font-semibold">/</span>
-            <a href="#!" class="text-3xl lg:text-lg font-semibold text-gray-800" aria-current="page">{% trans 'Все категории' %}</a>
+            <a href="#!" class="text-sm lg:text-lg font-semibold text-gray-800" aria-current="page">{% trans 'Все категории' %}</a>
         </nav>
 
-        <h2 id="all-categories-heading" class="font-tektur font-semibold text-4xl lg:text-7xl text-center my-10 lg:my-0">
+        <h2 id="all-categories-heading" class="font-tektur font-semibold text-2xl md:text-4xl lg:text-7xl text-center my-2 lg:my-0">
             {% trans 'Все категории' %}
         </h2>
 
-        <div class="grid grid-cols-3 lg:grid-cols-5 gap-5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-5">
             {% for category in categories %}
-                <a href="{% url 'category_products' category.slug %}" class="h-96 w-full relative flex flex-col gap-2 border border-gray-300 rounded-2xl overflow-hidden active:scale-100 hover:cursor-pointer hover:scale-105 transition">
-                    <img class="h-2/3" src="{{ category.image.url }}" alt="{% blocktrans with name=category.name %}Изображение категории {{ name }}{% endblocktrans %}" style="background: white;">
-                    <span class="flex flex-col gap-2">
-                        <span class="text-center lg:text-xl text-2xl font-tektur font-semibold py-2 px-4">{{ category.name }}</span>
-                    </span>
-                    <span class="text-center text-lg lg:text-xs absolute right-2 bottom-2">
+                <a href="{% url 'category_products' category.slug %}" class="h-64 lg:h-96 w-full flex flex-col border border-gray-300 rounded-2xl overflow-hidden bg-white active:scale-100 hover:cursor-pointer hover:scale-105 transition">
+                    <img class="h-36 lg:h-60 w-full object-cover shrink-0" src="{{ category.image.url }}" alt="{% blocktrans with name=category.name %}Изображение категории {{ name }}{% endblocktrans %}" style="background: white;">
+                    <span class="flex-1 flex items-center justify-center text-center lg:text-xl text-base font-tektur font-semibold py-2 px-3 line-clamp-2">{{ category.name }}</span>
+                    <span class="text-center text-xs text-gray-500 pb-2 px-2 shrink-0">
                         {% trans 'Кол-во товаров' %}: {{ category.product_count }}
                     </span>
                 </a>

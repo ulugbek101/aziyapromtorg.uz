@@ -12,34 +12,34 @@
 
 {% block content %}
 <section class="py-5 lg:py-20 bg-[#f1f1f1] px-4 lg:px-0">
-    <div class="container mx-auto flex flex-col gap-5 lg:gap-10">
+    <div class="container mx-auto flex flex-col gap-4 lg:gap-10">
         <!-- Breadcrumbs -->
         <div class="flex flex-row items-center gap-2">
-            <a href="{% url 'index' %}" class="text-3xl xl:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
+            <a href="{% url 'index' %}" class="text-sm xl:text-lg font-semibold text-orange-500">{% trans 'Главная' %}</a>
             <span class="font-semibold">/</span>
-            <a href="#!" class="text-3xl xl:text-lg font-semibold text-orange-500">{% trans 'О нас' %}</a>
+            <a href="#!" class="text-sm xl:text-lg font-semibold text-orange-500">{% trans 'О нас' %}</a>
             <span class="font-semibold">/</span>
-            <a href="#!" class="text-3xl xl:text-lg font-semibold text-gray-800">{% trans 'Реквизиты' %}</a>
+            <a href="#!" class="text-sm xl:text-lg font-semibold text-gray-800">{% trans 'Реквизиты' %}</a>
         </div>
 
         <!-- Page Title -->
-        <h1 class="font-tektur font-semibold text-6xl lg:text-7xl my-20 lg:my-0">{% trans 'Реквизиты' %}</h1>
+        <h1 class="font-tektur font-semibold text-2xl md:text-4xl lg:text-7xl my-2 lg:my-0">{% trans 'Реквизиты' %}</h1>
 
         <!-- Company Info -->
-        <div class="flex flex-col gap-4 lg:gap-8 w-full lg:w-1/2 mb-20 lg:mb-0">
-            <h2 class="text-5xl lg:text-4xl font-semibold">
+        <div class="flex flex-col gap-4 lg:gap-8 w-full lg:w-1/2 mb-4 lg:mb-0">
+            <h2 class="text-xl lg:text-4xl font-semibold">
                 {% blocktrans with name=company.name %}
                     {{ name }}
                 {% endblocktrans %}
             </h2>
             <div class="flex flex-col gap-3">
                 <div class="flex flex-row items-start lg:items-center justify-between w-full">
-                    <p class="text-2xl lg:text-lg w-1/2 lg:w-full">{% trans 'Юридический адрес' %}:</p>
-                    <p class="text-2xl lg:text-lg w-1/2 lg:w-full">{{ company.address }}</p>
+                    <p class="text-base lg:text-lg w-1/2 lg:w-full">{% trans 'Юридический адрес' %}:</p>
+                    <p class="text-base lg:text-lg w-1/2 lg:w-full">{{ company.address }}</p>
                 </div>
                 <div class="flex flex-row items-start lg:items-center justify-between w-full">
-                    <p class="text-2xl lg:text-lg w-1/2 lg:w-full">{% trans 'ИНН' %}:</p>
-                    <p class="text-2xl lg:text-lg w-1/2 lg:w-full">{{ company.inn }}</p>
+                    <p class="text-base lg:text-lg w-1/2 lg:w-full">{% trans 'ИНН' %}:</p>
+                    <p class="text-base lg:text-lg w-1/2 lg:w-full">{{ company.inn }}</p>
                 </div>
             </div>
         </div>

@@ -1,3 +1,4 @@
+"""User admin, visible to superusers only."""
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
@@ -14,7 +15,9 @@ admin.site.unregister(Group)
 
 @admin.register(User)
 class MyUserAdmin(BaseUserAdmin, ModelAdmin):
-    add_form = CustomUserCreationForm  # To create user
+    """User admin with the dealer flag and a dealer-only permission picker."""
+
+    add_form = CustomUserCreationForm
     form = CustomUserChangeForm
 
     add_fieldsets = (

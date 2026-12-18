@@ -1,70 +1,70 @@
-from django.shortcuts import render, get_object_or_404, redirect
-from django.http import JsonResponse
-from django.utils import timezone
+"""HTTP views of the live chat: the admin page and the visitor session bootstrap."""
+import json
+
 from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.utils.translation import gettext as _
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+
+from .models import ChatSession
+from .services import is_chat_admin
 
 
-from app_chat.models import ChatSession, ChatMessage, UnreadMessage
+@login_required(login_url='login')
+def chat_room(request):
+    """
+    Admin chat page; dealers and anonymous users are redirected away.
 
-
-@login_required(login_url="login")
-def chat_list(request):
-    if not request.user.is_staff or not request.user.is_superuser:
-        return redirect("index")
-    return render(request, 'app_chat/chat_list.html')
-
-
-@login_required(login_url="login")
-def chat_detail(request, ip: str):
-    if not request.user.is_staff or not request.user.is_superuser:
-        return redirect("index")
-
-    session = get_object_or_404(ChatSession, ip=ip)
-
-    # session.unread_messages.all().delete()
-    # session.save()
-
-    all_messages = ChatMessage.objects.filter(session=session)
-    # read_messages = all_messages.filter(is_read=True)
-    # breakpoint()
-
-    for message in all_messages:
-        unread_message, created = UnreadMessage.objects.get_or_create(session=message.session, message=message)
-        message.is_read = True
-
-        unread_message.save()
-        message.save()
-
-    chat_data = {
-        "ip": session.ip,
-        "fullname": session.fullname if session.fullname else 'неизвестный пользователь',
-        "last_online": session.last_online,
-        "messages": all_messages,
-        "unread_messages": session.unread_messages.all(),
-    }
-
+    Example:
+        GET /ru/chat/chat-list/?token=<session token>
+    """
+    if not is_chat_admin(request.user):
+        return redirect('index')
     context = {
-        "chat_data": chat_data,
+        'open_token': request.GET.get('token', ''),
     }
-    return render(request, 'app_chat/chat_detail.html', context)
+    return render(request, 'app_chat/chat.html', context)
 
 
-def initiate_user(request):
-    ip = request.GET.get("ip")
-    full_name = request.GET.get("fullName")
+@login_required(login_url='login')
+def chat_detail(request, token):
+    """
+    Legacy link to one chat; redirects to the chat page with the token in the query string.
 
-    if not ip or not full_name:
-        return JsonResponse({"status": 400, "detail": "Insufficient data"})
+    Example:
+        GET /ru/chat/chat-detail/<token>/
+    """
+    return redirect(f"{reverse('chat_list')}?token={token}")
 
-    session, created = ChatSession.objects.get_or_create(ip=ip)
-    session.fullname = full_name
-    session.last_online = timezone.now()
-    session.save()
 
-    return JsonResponse({
-        "status": "ok",
-        "details": {
-            "ip": f"{session.ip}",
-            "full_name": f"{session.fullname}",
-        }
-    })
+@csrf_exempt
+@require_POST
+def start_chat(request):
+    """
+    Creates or resumes a visitor session and returns its token, name and status as JSON.
+
+    Example:
+        POST /ru/chat/start/ {"fullname": "Иван Петров", "token": ""}
+    """
+    try:
+        payload = json.loads(request.body or b'{}')
+    except ValueError:
+        payload = {}
+    fullname = str(payload.get('fullname', '')).strip()[:100]
+    token = str(payload.get('token', '')).strip()
+
+    session = None
+    if token:
+        session = ChatSession.objects.filter(token=token).first()
+    if session is None:
+        if len(fullname) < 3:
+            return JsonResponse({'detail': _('Необходимо минимум 3 символа')}, status=400)
+        session = ChatSession.objects.create(fullname=fullname)
+    elif fullname and fullname != session.fullname:
+        session.fullname = fullname
+        session.save(update_fields=['fullname', 'updated'])
+
+    return JsonResponse({'token': str(session.token), 'fullname': session.fullname, 'status': session.status})

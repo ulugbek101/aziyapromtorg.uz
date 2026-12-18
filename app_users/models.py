@@ -1,8 +1,11 @@
+"""User model."""
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 
 
 class CustomUserModel(AbstractUser):
+    """Site user; `is_dealer` marks dealers, who manage their own company in the admin."""
+
     is_dealer = models.BooleanField(default=False, verbose_name='Статус дилера',
                                     help_text='Является ли пользователь дилером')
     created = models.DateTimeField(auto_now_add=True)

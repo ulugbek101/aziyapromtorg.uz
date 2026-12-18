@@ -1,80 +1,80 @@
-from django.contrib import admin
-from django.contrib import messages
-from django.http import HttpRequest
+"""Admin for the catalog, company data and feedback; dealers only see their own company's records."""
+from django.contrib import admin, messages
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin, TabularInline
-from unfold.typing import FieldsetsType
 
-from .forms import CustomCompanyCreateForm
-from .models import Company, Certificate, Product, ProductFeedback, ProductPhoto, ProductProperty, FAQ, DeliveryType, \
-    CompanyFeedback, Category, ServicePhoto, Service
-
-
-class CertificateInline(TabularInline):
-    model = Certificate
-    extra = 1  # Displaying 1 empty form for certificates
-    fields = ('image',)  # Only image field
-    verbose_name = _('Сертификат')
-    verbose_name_plural = _('Сертификаты')
-    classes = ['collapse']  # Add styles if you're using Unfold
+from .models import (
+    Category, Certificate, Company, CompanyFeedback, DeliveryType, FAQ, Product, ProductFeedback, ProductPhoto,
+    ProductProperty, Service, ServicePhoto,
+)
 
 
-@admin.register(Company)
-class CompanyAdmin(ModelAdmin):
-    autocomplete_fields = ['owner']
-    form = CustomCompanyCreateForm
-    inlines = [CertificateInline]
-    ordering = ('name', 'created_at')
-    list_filter = ('created_at', 'updated_at')
-    list_per_page = 50
-    search_fields = ('name', 'phone_number', 'email', 'short_description')
+def user_company(request):
+    """Returns the company owned by the current user, or None for users without one."""
+    return getattr(request.user, 'company', None)
 
-    def get_list_display(self, request):
-        fields = ['name', 'owner', 'created_at', 'updated_at']
-        if not request.user.is_superuser and 'owner' in fields:
-            fields.remove('owner')
-        return fields
+
+class CompanyScopedAdmin(ModelAdmin):
+    """
+    Base admin that limits dealers to records of their own company.
+
+    Superusers see and edit everything; a dealer without a company sees an empty list and cannot add.
+    `company_lookup` is the ORM path from the model to its company.
+
+    Example:
+        >>> class FAQAdmin(CompanyScopedAdmin):
+        ...     company_lookup = 'company'
+    """
+
+    company_lookup = 'company'
+    no_company_message = _('Раздел недоступен, пока у вас нет компании')
 
     def get_queryset(self, request):
         qs = super().get_queryset(request)
         if request.user.is_superuser:
             return qs
-        return qs.filter(owner=request.user)
+        company = user_company(request)
+        if company is None:
+            messages.error(request, self.no_company_message)
+            return qs.none()
+        return qs.filter(**{self.company_lookup: company})
 
-    def get_fieldsets(self, request: HttpRequest, obj=None) -> FieldsetsType:
-        main_fields = [
-            'owner', 'name', 'email', 'is_main_company', 'address_en', 'address_ru', 'short_description_en',
-            'short_description_ru', 'logo', 'established_date', 'inn', 'phone_number', 'work_days'
-        ]
+    def has_add_permission(self, request):
+        if request.user.is_superuser:
+            return super().has_add_permission(request)
+        return user_company(request) is not None and super().has_add_permission(request)
 
-        if not request.user.is_superuser:
-            for field in ['owner', 'is_main_company']:
-                if field in main_fields:
-                    main_fields.remove(field)
+    def get_exclude(self, request, obj=None):
+        if not request.user.is_superuser and self.company_lookup == 'company':
+            return ('company',)
+        return super().get_exclude(request, obj)
 
-        fields = [
-            (None, {'fields': main_fields}),
-            (_('Время'), {'fields': ('work_start_time', 'work_end_time')}),
-            (_('Соц. сети'), {'fields': ('telegram', 'instagram', 'whatsapp')}),
-            (_('Доп. информация'), {
-                'fields': (
-                    'description_1_en', 'description_1_ru',
-                    'description_2_en', 'description_2_ru',
-                    'description_3_en', 'description_3_ru'
-                )
-            }),
-            (_('Обучение персонала'), {
-                'fields': ('is_employee_study', 'employee_study_description_en', 'employee_study_description_ru')
-            }),
-        ]
-        return fields
+    def save_model(self, request, obj, form, change):
+        if not request.user.is_superuser and not obj.pk and self.company_lookup == 'company':
+            obj.company = user_company(request)
+        super().save_model(request, obj, form, change)
+
+    def without_company_field(self, request, fields):
+        """Drops the company field from `fields` for dealers, who cannot pick another company."""
+        if request.user.is_superuser:
+            return list(fields)
+        return [name for name in fields if name != 'company']
+
+
+class CertificateInline(TabularInline):
+    model = Certificate
+    extra = 1
+    fields = ('image',)
+    verbose_name = _('Сертификат')
+    verbose_name_plural = _('Сертификаты')
+    classes = ['collapse']
 
 
 class ProductPropertyInline(TabularInline):
     model = ProductProperty
     extra = 1
-    fields = ('key_en', 'key_ru', 'value_en', 'value_ru')
+    fields = ('key_en', 'key_ru', 'key_uz', 'value_en', 'value_ru', 'value_uz')
     verbose_name = _('Свойство продукта')
     verbose_name_plural = _('Свойства продукта')
     classes = ['collapse']
@@ -98,184 +98,129 @@ class ServicePhotoInline(TabularInline):
     classes = ['collapse']
 
 
+@admin.register(Company)
+class CompanyAdmin(ModelAdmin):
+    """Company profile; a dealer edits only the company they own."""
+
+    autocomplete_fields = ['owner']
+    inlines = [CertificateInline]
+    ordering = ('name', 'created_at')
+    list_filter = ('created_at', 'updated_at')
+    list_per_page = 50
+    search_fields = ('name', 'phone_number', 'email', 'short_description')
+
+    def get_list_display(self, request):
+        if request.user.is_superuser:
+            return ['name', 'owner', 'created_at', 'updated_at']
+        return ['name', 'created_at', 'updated_at']
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        if request.user.is_superuser:
+            return qs
+        return qs.filter(owner=request.user)
+
+    def get_fieldsets(self, request, obj=None):
+        main_fields = [
+            'owner', 'name', 'email', 'is_main_company', 'address_en', 'address_ru', 'address_uz',
+            'short_description_en', 'short_description_ru', 'short_description_uz', 'logo', 'established_date',
+            'inn', 'phone_number', 'work_days',
+        ]
+        if not request.user.is_superuser:
+            main_fields = [name for name in main_fields if name not in ('owner', 'is_main_company')]
+        return [
+            (None, {'fields': main_fields}),
+            (_('Время'), {'fields': ('work_start_time', 'work_end_time')}),
+            (_('Соц. сети'), {'fields': ('telegram', 'instagram', 'whatsapp')}),
+            (_('Доп. информация'), {'fields': (
+                'description_1_en', 'description_1_ru', 'description_1_uz',
+                'description_2_en', 'description_2_ru', 'description_2_uz',
+                'description_3_en', 'description_3_ru', 'description_3_uz',
+            )}),
+            (_('Обучение персонала'), {'fields': (
+                'is_employee_study', 'employee_study_description_en', 'employee_study_description_ru',
+                'employee_study_description_uz',
+            )}),
+        ]
+
+
 @admin.register(Category)
-class CategoryAdmin(ModelAdmin):
-    prepopulated_fields = {
-        'slug_en': ('name_ru',),
-        'slug_ru': ('name_ru',),
-        'slug_uz': ('name_ru',),
-    }
-    search_fields = ('name_en', 'name_ru')
+class CategoryAdmin(CompanyScopedAdmin):
+    """Product categories with auto-filled slugs for every language."""
+
+    prepopulated_fields = {'slug_en': ('name_ru',), 'slug_ru': ('name_ru',), 'slug_uz': ('name_ru',)}
+    search_fields = ('name_en', 'name_ru', 'name_uz')
     ordering = ('created_at', 'name_en', 'name_ru')
     autocomplete_fields = ('company',)
 
     def get_list_display(self, request):
-        fields = ['name', 'company', 'created_at', 'updated_at']
-        if not request.user.is_superuser and 'company' in fields:
-            fields.remove('company')
-        return fields
+        return self.without_company_field(request, ['name', 'company', 'created_at', 'updated_at'])
 
     def get_list_filter(self, request):
-        fields = ['name', 'name_en', 'name_ru', 'company', 'created_at', 'updated_at']
-        if not request.user.is_superuser and 'company' in fields:
-            fields.remove('company')
-        return fields
-
-    def get_queryset(self, request):
-        qs = super().get_queryset(request)
-        if request.user.is_superuser:
-            return qs
-        try:
-            return qs.filter(company=request.user.company)
-        except AttributeError:
-            messages.error(request, _("You cannot access categories without being assigned to a company."))
-            return qs.none()
-
-    def get_exclude(self, request, obj=None):
-        if not request.user.is_superuser:
-            return ('company',)
-        return super().get_exclude(request, obj)
-
-    def save_model(self, request, obj, form, change):
-        if not request.user.is_superuser and not obj.pk:
-            obj.company = request.user.company
-        super().save_model(request, obj, form, change)
-
-    def has_add_permission(self, request):
-        try:
-            return bool(request.user.company) and super().has_add_permission(request)
-        except AttributeError:
-            return False
+        return self.without_company_field(request, ['company', 'created_at', 'updated_at'])
 
     def get_fieldsets(self, request, obj=None):
-        main_fields = ['company', 'name_en', 'name_ru', 'image', 'slug_en', 'slug_ru', 'slug_uz']
-        if not request.user.is_superuser and 'company' in main_fields:
-            main_fields.remove('company')
-
-        return [
-            (_('Основная информация'), {
-                'fields': main_fields
-            }),
-        ]
+        fields = ['company', 'name_en', 'name_ru', 'name_uz', 'image', 'slug_en', 'slug_ru', 'slug_uz']
+        return [(_('Основная информация'), {'fields': self.without_company_field(request, fields)})]
 
 
 @admin.register(Product)
-class ProductAdmin(ModelAdmin):
+class ProductAdmin(CompanyScopedAdmin):
+    """Products with properties and photos as inlines."""
+
+    company_lookup = 'company'
     inlines = [ProductPropertyInline, ProductPhotoInline]
     autocomplete_fields = ('company', 'category')
-    prepopulated_fields = {
-        'slug_en': ('name_ru',),
-        'slug_ru': ('name_ru',),
-        'slug_uz': ('name_ru',),
-    }
-    list_display = ('name', 'get_image', 'created_at')
-    search_fields = ('name',)
+    prepopulated_fields = {'slug_en': ('name_ru',), 'slug_ru': ('name_ru',), 'slug_uz': ('name_ru',)}
+    list_display = ('name', 'get_image', 'category', 'in_stock', 'created_at')
+    search_fields = ('name', 'description')
     ordering = ('created_at',)
-    list_filter = ('created_at', 'updated_at')
+    list_filter = ('category', 'created_at', 'updated_at')
 
+    @admin.display(description=_('Изображение'))
     def get_image(self, obj):
-        image_obj = obj.productphoto_set.first()
-        if image_obj and image_obj.image:
-            return format_html(f'<img src="{image_obj.image.url}" style="height: 80px;"/>', )
-        else:
-            return "-"
-
-    get_image.short_description = _('Изображение')
+        photo = obj.productphoto_set.first()
+        if photo and photo.image:
+            return format_html('<img src="{}" style="height: 60px; border-radius: 6px;"/>', photo.image.url)
+        return '-'
 
     def get_queryset(self, request):
-        qs = super().get_queryset(request).prefetch_related('productphoto_set')
-        if request.user.is_superuser:
-            return qs
-        try:
-            return qs.filter(category__company=request.user.company)
-        except:
-            messages.error(request, _("Вы не можете добавлять продукт, пока у вас нету компании"))
-            return qs.none()
+        return super().get_queryset(request).select_related('category').prefetch_related('productphoto_set')
 
-    def get_fieldsets(self, request: HttpRequest, obj=None) -> FieldsetsType:
-        main_fields = ['company', 'category', 'name_en', 'name_ru', 'slug_en', 'slug_ru', 'slug_uz', 'description_en',
-                       'description_ru']
-
-        if not request.user.is_superuser:
-            main_fields.remove('company')
-
-        fields = [
-            (_('Основная информация о продукте'), {
-                'fields': main_fields,
-            }),
-            (_('Цена'), {
-                'fields': ('price', 'currency', 'is_discounted', 'discount_price'),
-            }),
-            (_('Рассрочка'), {
-                'fields': ('has_installment', 'installement_price', 'max_installment_period')
-            }),
-            (_('Доставка'), {
-                'fields': ('has_delivery', 'delivery_type', 'delivery_free_range')
-            }),
-            (_('Детали'), {
-                'fields': ('in_stock',),
-            }),
+    def get_fieldsets(self, request, obj=None):
+        main_fields = [
+            'company', 'category', 'name_en', 'name_ru', 'name_uz', 'slug_en', 'slug_ru', 'slug_uz',
+            'description_en', 'description_ru', 'description_uz',
         ]
-        return fields
-
-    def save_model(self, request, obj, form, change):
-        if not request.user.is_superuser and not obj.pk:
-            obj.company = request.user.company
-
-        super().save_model(request, obj, form, change)
-
-    def has_add_permission(self, request):
-        try:
-            company = request.user.company
-            return super().has_add_permission(request)
-        except:
-            return False
+        return [
+            (_('Основная информация о продукте'), {'fields': self.without_company_field(request, main_fields)}),
+            (_('Цена'), {'fields': ('price', 'currency', 'is_discounted', 'discount_price')}),
+            (_('Рассрочка'), {'fields': ('has_installment', 'installement_price', 'max_installment_period')}),
+            (_('Доставка'), {'fields': ('has_delivery', 'delivery_type', 'delivery_free_range')}),
+            (_('Детали'), {'fields': ('in_stock',)}),
+        ]
 
 
 @admin.register(ProductFeedback)
-class ProductFeedbackAdmin(ModelAdmin):
+class ProductFeedbackAdmin(CompanyScopedAdmin):
+    """Feedback left for a product; scoped through the product's company."""
+
+    company_lookup = 'product__company'
     autocomplete_fields = ('product',)
-    list_display = ('product', 'created_at')
-    search_fields = ('product__name',)
+    list_display = ('product', 'fullname', 'created_at')
+    search_fields = ('product__name', 'fullname', 'text')
     ordering = ('-created_at',)
     list_filter = ('created_at', 'updated_at')
 
-    def has_add_permission(self, request):
-        try:
-            company = request.user.company
-            if company.product_set.count() == 0:
-                # messages.warning(request, _("У вас нет продуктов для добавления отзыва"))
-                return False
-            return True
-        except:
-            return False
-
 
 @admin.register(FAQ)
-class FAQAdmin(ModelAdmin):
+class FAQAdmin(CompanyScopedAdmin):
+    """Questions shown on the FAQ page."""
+
     autocomplete_fields = ('company',)
-    list_display = ('question',)
+    list_display = ('question', 'created_at')
     search_fields = ('question', 'answer')
     list_filter = ('created_at', 'updated_at')
-
-    def has_add_permission(self, request):
-        try:
-            company = request.user.company
-            return super().has_add_permission(request)
-        except:
-            return False
-
-    def get_queryset(self, request):
-        qs = super().get_queryset(request)
-
-        if request.user.is_superuser:
-            return qs
-
-        try:
-            return qs.filter(company=request.user.company)
-        except:
-            messages.error(request, _("Вы не можете добавить часто задаваемы вопрос, пока у вас нет компании"))
-            return qs.none()
 
 
 @admin.register(DeliveryType)
@@ -286,91 +231,39 @@ class DeliveryTypeAdmin(ModelAdmin):
 
 
 @admin.register(CompanyFeedback)
-class CompanyFeedbackAdmin(ModelAdmin):
+class CompanyFeedbackAdmin(CompanyScopedAdmin):
+    """Reviews left on the site; `is_checked` publishes a review."""
+
     autocomplete_fields = ('company',)
-    list_display = ('company', 'is_checked', 'created_at')
-    search_fields = ('company__name',)
+    list_display = ('fullname', 'company', 'is_checked', 'created_at')
+    list_editable = ('is_checked',)
+    search_fields = ('company__name', 'fullname', 'text')
     ordering = ('-created_at',)
-    list_filter = ('created_at', 'updated_at')
-
-    def has_add_permission(self, request):
-        try:
-            company = request.user.company
-            return super().has_add_permission(request)
-        except:
-            return False
-
-    def get_queryset(self, request):
-        qs = super().get_queryset(request)
-
-        if request.user.is_superuser:
-            return qs
-
-        try:
-            company = request.user.company
-            return qs.filter(company=company)
-        except:
-            messages.error(request, _("Вы не можете добавлять отзыв о компании, пока у вас нет компании"))
-            return qs.none()
+    list_filter = ('is_checked', 'created_at', 'updated_at')
 
 
 @admin.register(Service)
-class ServiceAdmin(ModelAdmin):
+class ServiceAdmin(CompanyScopedAdmin):
+    """Services with photos as an inline."""
+
     inlines = [ServicePhotoInline]
-    prepopulated_fields = {
-        'slug_en': ('name_ru',),
-        'slug_ru': ('name_ru',),
-        'slug_uz': ('name_ru',),
-    }
+    prepopulated_fields = {'slug_en': ('name_ru',), 'slug_ru': ('name_ru',), 'slug_uz': ('name_ru',)}
     autocomplete_fields = ('company',)
-    list_display = ('get_company_name', 'name_en', 'created_at')
-    search_fields = ('company__name', 'name_en', 'name_ru', 'description_en', 'description_ru')
+    list_display = ('name', 'get_company_name', 'price', 'currency', 'created_at')
+    search_fields = ('company__name', 'name_en', 'name_ru', 'name_uz', 'description_en', 'description_ru')
     ordering = ('-created_at',)
     list_filter = ('created_at', 'updated_at')
 
+    @admin.display(description=_('Компания'), ordering='company__name')
     def get_company_name(self, obj):
         return obj.company.name
 
-    get_company_name.short_description = _('Компания')
-    get_company_name.admin_order_field = 'company__name'
-
-    def has_add_permission(self, request):
-        try:
-            return bool(request.user.company) and super().has_add_permission(request)
-        except AttributeError:
-            return False
-
     def get_queryset(self, request):
-        qs = super().get_queryset(request)
-        if request.user.is_superuser:
-            return qs
-        try:
-            return qs.filter(company=request.user.company)
-        except AttributeError:
-            messages.error(request, _("Вы не можете просматривать услуги, пока у вас нет компании"))
-            return qs.none()
+        return super().get_queryset(request).select_related('company')
 
-    def get_exclude(self, request, obj=None):
-        if not request.user.is_superuser:
-            return ('company',)
-        return super().get_exclude(request, obj)
-
-    def save_model(self, request, obj, form, change):
-        if not request.user.is_superuser and not obj.pk:
-            obj.company = request.user.company
-        super().save_model(request, obj, form, change)
-
-    def get_fieldsets(self, request: HttpRequest, obj=None):
-        main_fields = [
-            'company', 'price', 'currency', 'name_en', 'name_ru', 'slug_en', 'slug_ru', 'slug_uz',
-            'description_en', 'description_ru',
+    def get_fieldsets(self, request, obj=None):
+        fields = [
+            'company', 'price', 'currency', 'name_en', 'name_ru', 'name_uz', 'slug_en', 'slug_ru', 'slug_uz',
+            'description_en', 'description_ru', 'description_uz',
         ]
-
-        if not request.user.is_superuser:
-            main_fields.remove('company',)
-
-        return [
-            (_('Основная информация'), {
-                'fields': main_fields,
-            }),
-        ]
+        return [(_('Основная информация'), {'fields': self.without_company_field(request, fields)})]
