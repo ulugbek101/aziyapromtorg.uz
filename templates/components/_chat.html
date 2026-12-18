@@ -1,55 +1,70 @@
 {% load i18n %}
-<div class="fixed right-2 md:right-4 bottom-2 md:bottom-4 z-10 flex justify-end">
-    <div id="openChatModalBtn"
-         class="rounded-full px-2 py-1.5 md:py-3 md:px-4 bg-red-500 hover:ring-3 hover:ring-gray-500 hover:cursor-pointer max-w-max active:scale-80 select-none hover:bg-red-600 transition hover:scale-85 flex items-center">
-        <span class="!text-xs md:!text-xl material-icons text-white font-semibold">{% trans "chat" %}</span>
-    </div>
-    <div id="chatModal"
-         class="hidden absolute bottom-0 right-0 p-4 rounded-2xl bg-white absolute w-[25rem] h-[40rem] flex flex-col justify-between gap-2">
-        <div class="w-full border-b border-b-gray-800 pb-2 flex flex-row items-center gap-2">
-            <div id="closeChatModalBtn"
-                 class="hover:cursor-pointer hover:bg-gray-500 hover:text-white hover:border-white active:scale-95 transition flex items-center rounded-full border-2 font-semibold border-gray-800 max-w-max p-2 text-gray-800">
-                <span class="material-icons">{% trans "keyboard_arrow_left" %}</span>
-            </div>
-            <div class="flex flex-col">
-                <p class="text-sm font-semibold uppercase">{% trans 'Админ' %}</p>
-                <div id="adminStatusContainer1" class="hidden flex flex-row items-center gap-1">
-                    <p class="text-green-500 text-sm">{% trans "Online" %}</p>
-                    <span class="animate-ping p-1 bg-green-500 rounded-full"></span>
-                </div>
-                <div id="adminStatusContainer2" class="flex flex-row items-center gap-1">
-                    <p class="text-red-500 text-sm">{% trans "Offline" %}</p>
-                    <span class="p-1 bg-red-500 rounded-full"></span>
-                </div>
-            </div>
-        </div>
-        <div class="h-full overflow-y-auto">
-            <div class="flex flex-col gap-2 text-white" id="chatMessagesContainer">
-                <!-- Chat messages here -->
-            </div>
-        </div>
-        <form action="" method="post"
-              id="userDataForm"
-              class="flex flex-col gap-3 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full px-4">
-            <h2 class="text-gray-800 font-semibold text-center text-2xl">{% trans 'Что бы начать беседу, давайте сперва познакомимся' %}</h2>
-            <input id="chatMemberFullName" type="text" name="chatFullName" placeholder="{% trans 'Полное имя' %}"
-                   class="w-full outline-none rounded-xl border-2 border-gray-800 font-semibold py-1 px-2">
-            <p id="chatMemberFullNameError"
-               class="text-sm font-semibold text-red-500 hidden">{% trans 'Необходимо минимум 3 символа' %}</p>
-            <button id="initiateChatBtn" type="button"
-                    class="hover:cursor-pointer py-2 px-4 w-full bg-red-500 hover:bg-red-600 transition active:scale-95 text-center text-md text-white font-semibold rounded-2xl">{% trans 'Отправить' %}</button>
-        </form>
-        <div id="userChatWindow" class="hidden flex flex-row items-center gap-1">
-            <textarea rows="2" type="text" placeholder="{% trans 'Сообщение' %}"
-                      id="socketMessage"
-                      class="w-full py-1 px-2 resize-none rounded-xl outline-none border-2 border-gray-500 font-semibold"
-                      name="chatMessage"></textarea>
-            <button type="button"
-                    id="sendMessageToSocketBtn"
-                    class="px-4 py-4 hover:cursor-pointer bg-blue-500 hover:bg-blue-600 transition active:scale-95 rounded-xl text-white font-semibold flex items-center">
-                <span class="material-icons -rotate-45">{% trans "send" %}</span>
+<div id="chatWidget" class="fixed right-3 md:right-4 bottom-3 md:bottom-4 z-[60] flex flex-col items-end gap-3"
+     data-start-url="{% url 'chat_start' %}">
+    <div id="chatPanel"
+         class="hidden fixed inset-0 w-full h-dvh md:static md:w-[25rem] md:h-[36rem] md:max-h-[calc(100dvh-6rem)] bg-white md:rounded-2xl md:shadow-2xl md:border md:border-gray-200 flex-col overflow-hidden">
+        <div class="flex flex-row items-center gap-3 px-3 md:px-4 py-3 bg-gray-900 text-white">
+            <button id="chatCloseBtn" type="button" aria-label="{% trans 'Свернуть чат' %}"
+                    class="w-9 h-9 shrink-0 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition active:scale-95">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
+            <div class="flex flex-col leading-tight min-w-0">
+                <p class="text-sm font-semibold font-tektur uppercase tracking-wide truncate">AZIYA PROM TORG</p>
+                <div id="chatStatus" class="flex flex-row items-center gap-1.5 text-xs text-gray-300">
+                    <span id="chatStatusDot" class="w-2 h-2 rounded-full bg-gray-400 shrink-0"></span>
+                    <span id="chatStatusText" class="truncate">{% trans 'Подключение…' %}</span>
+                </div>
+            </div>
         </div>
+
+        <div id="chatQueueNote" class="hidden px-4 py-2 text-xs font-medium bg-amber-50 text-amber-800 border-b border-amber-100"></div>
+
+        <div id="chatBody" class="relative flex-1 overflow-y-auto px-3 py-3 bg-gray-50">
+            <div id="chatMessages" class="flex flex-col gap-2"></div>
+            <div id="chatTyping" class="hidden mt-2 text-xs text-gray-500 italic"></div>
+
+            <form id="chatNameForm" class="absolute inset-0 bg-white flex flex-col justify-center items-center gap-4 px-6">
+                <span class="w-16 h-16 rounded-full bg-red-50 text-red-500 flex items-center justify-center">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                </span>
+                <h2 class="text-gray-800 font-semibold text-center text-lg">{% trans 'Что бы начать беседу, давайте сперва познакомимся' %}</h2>
+                <input id="chatNameInput" type="text" name="fullname" autocomplete="name" maxlength="100"
+                       placeholder="{% trans 'Полное имя' %}"
+                       class="w-full outline-none rounded-xl border-2 border-gray-300 focus:border-gray-800 py-2.5 px-3 text-base">
+                <p id="chatNameError" class="hidden text-sm font-semibold text-red-500">{% trans 'Необходимо минимум 3 символа' %}</p>
+                <button type="submit"
+                        class="py-2.5 px-4 w-full bg-red-500 hover:bg-red-600 transition active:scale-95 text-white font-semibold rounded-xl">{% trans 'Начать чат' %}</button>
+            </form>
+        </div>
+
+        <form id="chatComposer" class="hidden flex-row items-end gap-2 p-3 border-t border-gray-200 bg-white">
+            <textarea id="chatInput" rows="1" maxlength="4000" placeholder="{% trans 'Сообщение' %}"
+                      class="w-full py-2.5 px-3 resize-none rounded-xl outline-none border-2 border-gray-300 focus:border-gray-800 text-base md:text-sm max-h-32"></textarea>
+            <button id="chatSendBtn" type="submit" aria-label="{% trans 'Отправить' %}"
+                    class="w-11 h-11 shrink-0 bg-red-500 hover:bg-red-600 transition active:scale-95 rounded-full text-white flex items-center justify-center">
+                <svg class="w-5 h-5 translate-x-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 9.5 9 15"/><path d="M21 3 3 10l7 4 4 7 7-18Z"/></svg>
+            </button>
+        </form>
     </div>
-    <span id="chatWindowPing" class="hidden animate-ping bg-gray-800 w-3 h-3 md:w-10 md:h-10 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10"></span>
+
+    <button id="chatOpenBtn" type="button" aria-label="{% trans 'Открыть чат' %}"
+            class="relative w-14 h-14 rounded-full bg-red-500 hover:bg-red-600 shadow-lg shadow-red-500/30 transition active:scale-95 flex items-center justify-center text-white">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        <span id="chatUnreadBadge" class="hidden absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-gray-900 text-white text-xs font-bold flex items-center justify-center ring-2 ring-white"></span>
+    </button>
 </div>
+
+<script id="chatI18n" type="application/json">{
+    "connecting": "{% trans 'Подключение…' as t %}{{ t|escapejs }}",
+    "adminOnline": "{% trans 'Админ онлайн' as t %}{{ t|escapejs }}",
+    "adminOffline": "{% trans 'Админ оффлайн' as t %}{{ t|escapejs }}",
+    "online": "{% trans 'онлайн' as t %}{{ t|escapejs }}",
+    "offline": "{% trans 'оффлайн' as t %}{{ t|escapejs }}",
+    "typing": "{% trans 'печатает…' as t %}{{ t|escapejs }}",
+    "queued": "{% trans 'Вы в очереди, позиция' as t %}{{ t|escapejs }}",
+    "queuedNote": "{% trans 'Все админы сейчас заняты. Ваше сообщение в очереди, ответим как только освободится админ.' as t %}{{ t|escapejs }}",
+    "offlineNote": "{% trans 'Сейчас никого нет онлайн. Напишите сообщение, оно будет ждать в очереди, и мы ответим, как только появимся.' as t %}{{ t|escapejs }}",
+    "closed": "{% trans 'Чат завершён. Напишите, если остались вопросы.' as t %}{{ t|escapejs }}",
+    "reconnecting": "{% trans 'Переподключение…' as t %}{{ t|escapejs }}",
+    "admin": "{% trans 'Админ' as t %}{{ t|escapejs }}"
+}</script>

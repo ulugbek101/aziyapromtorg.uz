@@ -1,42 +1,48 @@
+"""Login and logout for dealers and chat admins."""
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.views import LogoutView
 from django.shortcuts import redirect, render
-from django.urls import reverse_lazy, reverse
+from django.urls import reverse, reverse_lazy
 from django.utils.translation import gettext_lazy as _
 
 
 def get_redirect_url_for_user(user):
+    """
+    Returns where a user lands after login: dealers go to the admin, chat admins to the chat.
+
+    Example:
+        >>> get_redirect_url_for_user(dealer)
+        '/ru/admin/'
+    """
     if getattr(user, 'is_dealer', False):
         return reverse('admin:index')
-    else:
-        return reverse('chat_list')
+    return reverse('chat_list')
 
 
 def user_login(request):
-    if request.method == 'POST':
-        username = request.POST.get('username')
-        password = request.POST.get('password')
+    """
+    Renders the login page and signs the user in on a valid POST.
 
-        user = authenticate(request, username=username, password=password)
+    Example:
+        POST /ru/users/login/ with username and password.
+    """
+    if request.method == 'POST':
+        user = authenticate(request, username=request.POST.get('username'), password=request.POST.get('password'))
         if user is not None:
             login(request, user)
             return redirect(get_redirect_url_for_user(user))
-        else:
-            messages.error(request, _('Неверный email или пароль'))
-
+        messages.error(request, _('Неверный email или пароль'))
     return render(request, 'app_users/login.html')
 
 
 class CustomLogoutView(LogoutView):
-    def dispatch(self, request, *args, **kwargs):
-        # Get user info before logout happens
-        user = request.user
+    """Logs out and sends staff back to the login page, everyone else to the home page."""
 
+    def dispatch(self, request, *args, **kwargs):
+        user = request.user
         if user.is_authenticated and (user.is_staff or user.is_superuser):
             self.next_page = reverse_lazy('login')
         else:
             self.next_page = reverse_lazy('index')
-
-        # Now proceed with the default logout behavior
         return super().dispatch(request, *args, **kwargs)

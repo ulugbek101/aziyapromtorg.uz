@@ -1,64 +1,76 @@
+"""Live chat models."""
+import uuid
+
+from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class ChatSession(models.Model):
-    ip = models.GenericIPAddressField(
-        verbose_name="IP адрес",
-        blank=True,
-        null=True
+    """One visitor conversation, identified by a token stored in the visitor browser."""
+
+    class Status(models.TextChoices):
+        NEW = 'new', _('Без обращения')
+        WAITING = 'waiting', _('В очереди')
+        ACTIVE = 'active', _('В работе')
+        CLOSED = 'closed', _('Завершён')
+
+    token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False, verbose_name=_('Токен'))
+    fullname = models.CharField(max_length=100, verbose_name=_('Полное имя'))
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.NEW, verbose_name=_('Статус'))
+    admin = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True, blank=True,
+        on_delete=models.SET_NULL,
+        related_name='chat_sessions',
+        verbose_name=_('Админ'),
     )
-    fullname = models.CharField(
-        verbose_name="Полное имя",
-        max_length=100,
-        blank=True, null=True
-    )
-    last_online = models.DateTimeField(
-        verbose_name="Время последнего захода",
-        blank=True, null=True
-    )
-    created = models.DateTimeField(
-        verbose_name="Время создания",
-        auto_now_add=True
-    )
+    queued_at = models.DateTimeField(null=True, blank=True, verbose_name=_('В очереди с'))
+    assigned_at = models.DateTimeField(null=True, blank=True, verbose_name=_('Назначен'))
+    closed_at = models.DateTimeField(null=True, blank=True, verbose_name=_('Завершён'))
+    last_online = models.DateTimeField(null=True, blank=True, verbose_name=_('Время последнего захода'))
+    created = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
+    updated = models.DateTimeField(auto_now=True, verbose_name=_('Время обновления'))
 
     def __str__(self):
-        return self.ip
+        return f"{self.fullname} ({self.get_status_display()})"
 
     class Meta:
-        ordering = ["created"]
-        verbose_name = "Сессия"
-        verbose_name_plural = "Сессии"
+        ordering = ['created']
+        verbose_name = _('Сессия чата')
+        verbose_name_plural = _('Сессии чата')
 
 
 class ChatMessage(models.Model):
+    """A single message in a chat session from the visitor, an admin or the system."""
+
+    class Sender(models.TextChoices):
+        VISITOR = 'visitor', _('Посетитель')
+        ADMIN = 'admin', _('Админ')
+        SYSTEM = 'system', _('Система')
+
     session = models.ForeignKey(
-        to=ChatSession,
+        ChatSession,
         on_delete=models.CASCADE,
-        verbose_name="Сессия"
+        related_name='messages',
+        verbose_name=_('Сессия'),
     )
-    sender = models.CharField(
-        verbose_name="Отправитель",
-        max_length=50
+    sender_type = models.CharField(max_length=10, choices=Sender.choices, verbose_name=_('Отправитель'))
+    admin = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True, blank=True,
+        on_delete=models.SET_NULL,
+        related_name='chat_messages',
+        verbose_name=_('Админ'),
     )
-    content = models.TextField(
-        verbose_name="Сообщение"
-    )
-    is_read = models.BooleanField(default=False, verbose_name="Прочитано")
-    created = models.DateTimeField(
-        verbose_name="Время создания",
-        auto_now_add=True
-    )
+    content = models.TextField(verbose_name=_('Сообщение'))
+    is_read = models.BooleanField(default=False, verbose_name=_('Прочитано'))
+    created = models.DateTimeField(auto_now_add=True, verbose_name=_('Время создания'))
 
     def __str__(self):
-        return f"{self.sender} - {self.content} - {self.created} - {self.is_read}"
+        return f"{self.get_sender_type_display()}: {self.content[:50]}"
 
     class Meta:
-        ordering = ["created"]
-        verbose_name = "Сообщение"
-        verbose_name_plural = "Сообщения"
-
-
-class UnreadMessage(models.Model):
-    session = models.ForeignKey(to=ChatSession, on_delete=models.CASCADE, related_name='unread_messages')
-    message = models.ForeignKey(to=ChatMessage, on_delete=models.CASCADE)
-
+        ordering = ['created']
+        verbose_name = _('Сообщение')
+        verbose_name_plural = _('Сообщения')

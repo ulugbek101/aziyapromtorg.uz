@@ -1,3 +1,4 @@
+"""Catalog models: companies, categories, products, services and feedback."""
 import uuid
 import re
 
@@ -15,35 +16,35 @@ class CurrencyChoices(models.TextChoices):
 
 def get_product_upload_path(instance, filename):
     """
-    Generates unique product image name for uploaded product image
+    Returns a unique upload path for a product photo under the company folder.
 
-    Args:
-        :param instance: the model itself
-        :param filename: uploading image
+    Example:
+        >>> get_product_upload_path(photo, 'rope.jpg')
+        'AZIYA_PROM_TORG/products/439ab34c8f.jpg'
     """
-
     ext = filename.split('.')[-1]
-    filename = f"{uuid.uuid4().hex}.{ext}"  # e.g., 439ab34c8f.jpg
+    filename = f"{uuid.uuid4().hex}.{ext}"
     company = re.sub(r'[^\w-]', '_', instance.product.company.name)
     return f"{company}/products/{filename}"
 
 
 def get_service_upload_path(instance, filename):
     """
-    Generates unique product image name for uploaded product image
+    Returns a unique upload path for a service photo under the company folder.
 
-    Args:
-        :param instance: the model itself
-        :param filename: uploading image
+    Example:
+        >>> get_service_upload_path(photo, 'crane.jpg')
+        'AZIYA_PROM_TORG/products/439ab34c8f.jpg'
     """
-
     ext = filename.split('.')[-1]
-    filename = f"{uuid.uuid4().hex}.{ext}"  # e.g., 439ab34c8f.jpg
+    filename = f"{uuid.uuid4().hex}.{ext}"
     company = re.sub(r'[^\w-]', '_', instance.service.company.name)
     return f"{company}/products/{filename}"
 
 
 class Company(models.Model):
+    """A company shown on the site: the main one (is_main_company) or a dealer owned by a user."""
+
     class WorkDays(models.TextChoices):
         MON_FRI = 'Пн-Пт', _('Понедельник - Пятница')
         MON_SAT = 'Пн-Сб', _('Понедельник - Суббота')
@@ -189,6 +190,8 @@ class Company(models.Model):
 
 
 class Certificate(models.Model):
+    """A certificate image attached to a company."""
+
     company = models.ForeignKey(
         'Company',
         on_delete=models.CASCADE,
@@ -214,6 +217,8 @@ class Certificate(models.Model):
 
 
 class FAQ(models.Model):
+    """A question and answer shown in the FAQ section."""
+
     company = models.ForeignKey(
         to=Company,
         verbose_name=_('Компания'),
@@ -242,6 +247,8 @@ class FAQ(models.Model):
 
 
 class DeliveryType(models.Model):
+    """A delivery option that products can reference."""
+
     name = models.CharField(
         max_length=200,
         verbose_name=_('Доставщик'),
@@ -270,6 +277,8 @@ class DeliveryType(models.Model):
 
 
 class Category(models.Model):
+    """A product category with a translated name and slug."""
+
     company = models.ForeignKey(
         to=Company,
         verbose_name=_('Компания'),
@@ -306,6 +315,8 @@ class Category(models.Model):
 
 
 class Product(models.Model):
+    """A catalog product with price, discount, installment and delivery details."""
+
     company = models.ForeignKey(
         to=Company,
         verbose_name=_('Компания'),
@@ -411,6 +422,8 @@ class Product(models.Model):
 
 
 class ProductProperty(models.Model):
+    """A key/value characteristic of a product, e.g. "Material: steel"."""
+
     product = models.ForeignKey(
         to=Product,
         on_delete=models.CASCADE,
@@ -444,6 +457,8 @@ class ProductProperty(models.Model):
 
 
 class ProductPhoto(models.Model):
+    """A photo of a product; the first one is the thumbnail."""
+
     product = models.ForeignKey(
         to=Product,
         verbose_name=_('Продукт'),
@@ -467,6 +482,8 @@ class ProductPhoto(models.Model):
 
 
 class ProductFeedback(models.Model):
+    """A visitor review for a product, published once is_checked is set."""
+
     product = models.ForeignKey(
         to=Product,
         verbose_name=_('Продукт'),
@@ -501,6 +518,8 @@ class ProductFeedback(models.Model):
 
 
 class CompanyFeedback(models.Model):
+    """A visitor review for a company, published once is_checked is set."""
+
     company = models.ForeignKey(
         to=Company,
         verbose_name=_('Компания'),
@@ -535,6 +554,8 @@ class CompanyFeedback(models.Model):
 
 
 class Service(models.Model):
+    """A service offered by a company, shown on the services pages."""
+
     company = models.ForeignKey(
         'Company',
         on_delete=models.CASCADE,
@@ -582,6 +603,8 @@ class Service(models.Model):
 
 
 class ServicePhoto(models.Model):
+    """A photo of a service; the first one is the thumbnail."""
+
     service = models.ForeignKey(
         to=Service,
         verbose_name=_('Тип сервиса'),

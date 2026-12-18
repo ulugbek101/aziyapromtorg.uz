@@ -179,3 +179,9 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# collected static files (collectstatic on deploy / in the container)
+static/
+
+# generated client guide (contains credentials)
+docs/guide/dist/

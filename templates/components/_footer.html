@@ -1,11 +1,12 @@
+{% load icons %}
 {% load i18n %}
-<footer class="py-5 lg:py-10 2xl:py-20 bg-[#f1f1f1] flex flex-col gap-10 md:gap-20">
+<footer class="py-8 lg:py-10 2xl:py-20 bg-[#f1f1f1] flex flex-col gap-8 md:gap-20">
     <div class="px-4 w-full flex flex-col md:flex-row justify-center">
-        <div class="flex flex-col items-center justify-center gap-10 lg:items-start lg:flex-row">
+        <div class="flex flex-col items-center justify-center gap-8 lg:gap-10 lg:items-start lg:flex-row">
             <div class="flex flex-col gap-5 w-full xl:w-1/3 flex-wrap text-center">
                 <div class="flex flex-col gap-2">
-                    <p class="text-3xl lg:text-xl font-semibold">{% trans 'Адрес' %}:</p>
-                    <span class="text-2xl lg:text-lg">
+                    <p class="text-lg lg:text-xl font-semibold">{% trans 'Адрес' %}:</p>
+                    <span class="text-base lg:text-lg">
                         {% if dealer %}
                             {{ dealer.address }}
                         {% else %}
@@ -14,11 +15,11 @@
                     </span>
                 </div>
                 <div class="flex flex-col gap-2">
-                    <p class="font-light text-2xl lg:text-xl">
+                    <p class="font-light text-base lg:text-xl">
                         {% trans 'Заказать консультацию' %}:
-                        <br class="hidden lg:block">
+                        <br>
                         <a href="tel:{% if dealer %}{{ dealer.phone_number }}{% else %}{{ company.phone_number }}{% endif %}" class="font-normal transition hover:text-red-400">
-                            <span class="font-semibold font-tektur text-3xl lg:text-xl">
+                            <span class="font-semibold font-tektur text-lg lg:text-xl">
                                 {% if dealer %}
                                     {{ dealer.formatted_phone_number }}
                                 {% else %}
@@ -27,11 +28,11 @@
                             </span>
                         </a>
                     </p>
-                    <p class="font-light text-2xl lg:text-xl">
+                    <p class="font-light text-base lg:text-xl">
                         {% trans 'Для общих вопросов' %}:
-                        <br class="hidden lg:block">
+                        <br>
                         <a href="mailto:{% if dealer %}{{ dealer.email }}{% else %}{{ company.email }}{% endif %}" class="font-normal transition hover:text-red-400">
-                            <span class="text-3xl lg:text-xl font-semibold font-tektur">
+                            <span class="text-lg lg:text-xl font-semibold font-tektur">
                                 {% if dealer %}
                                     {{ dealer.email }}
                                 {% else %}
@@ -43,16 +44,16 @@
                 </div>
             </div>
 
-            <div class="flex flex-col items-center gap-5 w-full xl:w-1/6">
-                <a href="{% url 'index' %}" class="transition hover:text-orange-500 text-3xl lg:text-sm text-center">{% trans 'Главная' %}</a>
-                <a href="#nav" class="transition hover:text-orange-500 text-3xl lg:text-sm text-center">{% trans 'Услуги' %}</a>
-                <a href="{% url 'faq' %}" class="transition hover:text-orange-500 text-3xl lg:text-sm text-center">{% trans 'Вопросы и ответы' %}</a>
+            <div class="flex flex-col items-center gap-3 lg:gap-5 w-full xl:w-1/6">
+                <a href="{% url 'index' %}" class="transition hover:text-orange-500 text-base lg:text-sm text-center">{% trans 'Главная' %}</a>
+                <a href="#nav" class="transition hover:text-orange-500 text-base lg:text-sm text-center">{% trans 'Услуги' %}</a>
+                <a href="{% url 'faq' %}" class="transition hover:text-orange-500 text-base lg:text-sm text-center">{% trans 'Вопросы и ответы' %}</a>
             </div>
 
-            <div class="flex flex-col items-center gap-5 w-full xl:w-1/6">
-                <a href="{% url 'requisites' %}" class="transition hover:text-orange-500 text-3xl lg:text-sm text-center">{% trans 'Реквизиты' %}</a>
-                <a href="{% url 'contacts' %}" class="transition hover:text-orange-500 text-3xl lg:text-sm text-center">{% trans 'Контакты' %}</a>
-                <a href="{% url 'categories' %}" class="transition hover:text-orange-500 text-3xl lg:text-sm text-center">{% trans 'Продукция' %}</a>
+            <div class="flex flex-col items-center gap-3 lg:gap-5 w-full xl:w-1/6">
+                <a href="{% url 'requisites' %}" class="transition hover:text-orange-500 text-base lg:text-sm text-center">{% trans 'Реквизиты' %}</a>
+                <a href="{% url 'contacts' %}" class="transition hover:text-orange-500 text-base lg:text-sm text-center">{% trans 'Контакты' %}</a>
+                <a href="{% url 'categories' %}" class="transition hover:text-orange-500 text-base lg:text-sm text-center">{% trans 'Продукция' %}</a>
             </div>
         </div>
 
@@ -83,18 +84,18 @@
 
     <div class="container px-4 2xl:px-0 w-full m-auto flex flex-row items-center gap-2">
         <span class="w-full h-[2px] bg-gray-300"></span>
-        <a href="#nav" class="rounded-full py-2 px-3 flex items-center text-white max-w-max bg-red-500 transition hover:cursor-pointer hover:scale-85 hover:ring-3 hover:ring-gray-400">
-            <span class="material-icons !text-5xl lg:!text-2xl">keyboard_arrow_up</span>
+        <a href="#nav" class="rounded-full w-11 h-11 flex items-center justify-center text-white max-w-max bg-red-500 transition hover:cursor-pointer hover:scale-85 hover:ring-3 hover:ring-gray-400">
+            {% icon 'chevron-up' 'w-6 h-6' '2.5' %}
         </a>
         <span class="w-full h-[2px] bg-gray-300"></span>
     </div>
 
     <div class="container px-4 2xl:px-0 m-auto flex flex-col lg:flex-row gap-2 lg:gap-0 items-center justify-between">
-        <span class="text-2xl lg:text-xl">{% trans 'ИНН' %}: {{ company.inn }}</span>
-        <span class="text-2xl lg:text-xl text-center lg:text-start">{% trans 'Все права защищены' %} © {{ company.established_date|date:"Y" }} - {{ current_year }}
+        <span class="text-sm lg:text-xl">{% trans 'ИНН' %}: {{ company.inn }}</span>
+        <span class="text-sm lg:text-xl text-center lg:text-start">{% trans 'Все права защищены' %} © {{ company.established_date|date:"Y" }} - {{ current_year }}
             <br class="lg:hidden">
             <br class="lg:hidden">
-            <span class="text-3xl lg:text-xl font-tektur font-semibold">
+            <span class="text-base lg:text-xl font-tektur font-semibold">
                 {{ company.name }}
             </span>
         </span>

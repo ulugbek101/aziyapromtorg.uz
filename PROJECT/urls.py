@@ -5,9 +5,9 @@ from django.conf.urls.static import static
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
-admin.site.site_header = 'Ваша админка'
-admin.site.site_title = 'Ваш админ портал'
-admin.site.index_title = _('Добро пожаловать на административный сайт компании "Allintorg"')
+admin.site.site_header = 'AZIYA PROM TORG'
+admin.site.site_title = _('Админ панель AZIYA PROM TORG')
+admin.site.index_title = _('Панель управления AZIYA PROM TORG')
 
 urlpatterns = [
     path('i18n/', include('django.conf.urls.i18n')),
@@ -20,5 +20,6 @@ urlpatterns += i18n_patterns(
     path('chat/', include('app_chat.urls')),
 )
 
-urlpatterns += static(prefix=settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-urlpatterns += static(prefix=settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+if settings.DEBUG:
+    urlpatterns += static(prefix=settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += static(prefix=settings.STATIC_URL, document_root=settings.STATIC_ROOT)

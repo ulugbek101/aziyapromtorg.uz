@@ -1,0 +1,139 @@
+{% extends 'users_base.html' %}
+{% load i18n static icons %}
+
+{% block title %}{% trans 'Чат с клиентами' %}{% endblock title %}
+
+{% block content %}
+<div id="adminChat" class="h-dvh flex flex-col bg-[#f1f1f1]" data-open-token="{{ open_token }}">
+    <header class="flex flex-row items-center justify-between gap-2 md:gap-4 px-3 md:px-5 h-16 bg-white border-b border-gray-200 shrink-0">
+        <div class="flex flex-row items-center gap-3 min-w-0">
+            <a href="{% url 'index' %}" class="w-10 h-10 shrink-0 rounded-full bg-white border border-gray-200 overflow-hidden flex items-center justify-center" title="{% trans 'На сайт' %}">
+                <img src="{% static 'images/logo.png' %}" alt="AZIYA PROM TORG" class="w-full h-full object-contain p-0.5">
+            </a>
+            <div class="flex flex-col leading-tight min-w-0">
+                <h1 class="font-tektur text-base md:text-lg font-semibold uppercase tracking-wide truncate text-gray-900">{% trans 'Чат с клиентами' %}</h1>
+                <div class="flex flex-row flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-500">
+                    <span id="chatConnState" class="flex flex-row items-center gap-1">
+                        <span id="chatConnDot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+                        <span id="chatConnText">{% trans 'Подключение…' %}</span>
+                    </span>
+                    <span class="hidden sm:inline">·</span>
+                    <span class="hidden sm:inline">{% trans 'Онлайн' %}:</span>
+                    <span id="chatAdminsOnline" class="hidden sm:flex flex-row flex-wrap gap-1"></span>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-row items-center gap-2 md:gap-3 shrink-0">
+            <span class="hidden md:inline text-sm font-semibold text-gray-700">{{ request.user.get_full_name|default:request.user.username }}</span>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="flex items-center gap-1.5 text-sm border-2 border-red-500 hover:bg-red-500 hover:text-white rounded-lg py-1.5 px-3 text-red-500 font-semibold active:scale-95 transition" title="{% trans 'Выйти' %}">
+                    {% icon 'log-out' 'w-4 h-4' %}
+                    <span class="hidden sm:inline">{% trans 'Выйти' %}</span>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <div class="flex flex-row flex-1 min-h-0">
+        <aside id="chatSidebar" class="w-full md:w-80 lg:w-96 shrink-0 border-r border-gray-200 bg-white flex md:flex flex-col overflow-y-auto">
+            <section>
+                <h2 class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-gray-500 bg-gray-50 border-b border-gray-200">
+                    {% trans 'Мои чаты' %} <span id="chatActiveCount" class="text-gray-400 font-semibold"></span>
+                </h2>
+                <div id="chatActiveList" class="flex flex-col"></div>
+                <p id="chatActiveEmpty" class="px-4 py-3 text-sm text-gray-400">{% trans 'Нет активных чатов' %}</p>
+            </section>
+            <section>
+                <h2 class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-gray-500 bg-gray-50 border-y border-gray-200">
+                    {% trans 'Очередь' %} <span id="chatQueueCount" class="min-w-5 h-5 px-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold hidden items-center justify-center"></span>
+                </h2>
+                <div id="chatQueueList" class="flex flex-col"></div>
+                <p id="chatQueueEmpty" class="px-4 py-3 text-sm text-gray-400">{% trans 'Очередь пуста' %}</p>
+            </section>
+            <section>
+                <h2 class="px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-gray-500 bg-gray-50 border-y border-gray-200">
+                    {% trans 'Завершённые' %}
+                </h2>
+                <div id="chatClosedList" class="flex flex-col"></div>
+                <p id="chatClosedEmpty" class="px-4 py-3 text-sm text-gray-400">{% trans 'Пока ничего' %}</p>
+            </section>
+        </aside>
+
+        <main id="chatMain" class="hidden md:flex flex-1 flex-col min-w-0">
+            <div id="chatPlaceholder" class="flex-1 flex flex-col items-center justify-center gap-3 text-gray-400 px-6 text-center">
+                <span class="w-16 h-16 rounded-full bg-white border border-gray-200 flex items-center justify-center text-red-500">
+                    {% icon 'headset' 'w-8 h-8' %}
+                </span>
+                <p class="text-sm">{% trans 'Выберите чат слева. Новый клиент откроется автоматически.' %}</p>
+            </div>
+
+            <div id="chatPane" class="hidden flex-1 flex-col min-h-0">
+                <div class="flex flex-row items-center justify-between gap-2 md:gap-4 px-3 md:px-5 py-2.5 bg-white border-b border-gray-200">
+                    <div class="flex flex-row items-center gap-2 md:gap-3 min-w-0">
+                        <button id="chatBackBtn" type="button" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-gray-300 active:scale-95 transition shrink-0" aria-label="{% trans 'Назад' %}">
+                            {% icon 'arrow-left' 'w-5 h-5' %}
+                        </button>
+                        <span id="chatPaneAvatar" class="hidden md:flex w-10 h-10 shrink-0 rounded-full bg-gray-900 text-white font-tektur font-bold items-center justify-center"></span>
+                        <div class="flex flex-col leading-tight min-w-0">
+                            <span id="chatPaneName" class="font-semibold truncate text-gray-900"></span>
+                            <span class="flex flex-row items-center gap-1.5 text-xs text-gray-500">
+                                <span id="chatPaneDot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+                                <span id="chatPaneStatus" class="truncate"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex flex-row items-center gap-2 shrink-0">
+                        <button id="chatTakeBtn" type="button" class="hidden text-xs md:text-sm bg-red-500 hover:bg-red-600 text-white rounded-lg py-2 px-3 md:px-4 font-semibold active:scale-95 transition">
+                            {% trans 'Взять в работу' %}
+                        </button>
+                        <button id="chatCloseBtn" type="button" class="hidden text-xs md:text-sm border-2 border-gray-800 hover:bg-gray-800 hover:text-white rounded-lg py-1.5 px-3 md:px-4 font-semibold active:scale-95 transition">
+                            {% trans 'Завершить' %}
+                        </button>
+                    </div>
+                </div>
+
+                <div id="chatPaneBody" class="flex-1 overflow-y-auto px-3 md:px-5 py-3">
+                    <div id="chatPaneMessages" class="flex flex-col gap-2"></div>
+                    <div id="chatPaneTyping" class="hidden mt-2 text-xs text-gray-500 italic"></div>
+                </div>
+
+                <form id="chatPaneComposer" class="flex flex-row items-end gap-2 p-2 md:p-3 bg-white border-t border-gray-200">
+                    <textarea id="chatPaneInput" rows="1" maxlength="4000" placeholder="{% trans 'Сообщение' %}"
+                              class="resize-none border-2 border-gray-300 focus:border-gray-800 w-full rounded-xl outline-none py-2.5 px-4 text-base max-h-40"></textarea>
+                    <button type="submit" class="w-11 h-11 shrink-0 rounded-full bg-red-500 hover:bg-red-600 active:scale-95 transition text-white flex items-center justify-center" aria-label="{% trans 'Отправить' %}">
+                        {% icon 'send' 'w-5 h-5 -translate-x-px' '2.2' %}
+                    </button>
+                </form>
+                <p id="chatPaneReadonly" class="hidden px-4 py-3 text-sm text-gray-600 bg-amber-50 border-t border-amber-100"></p>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script id="chatAdminI18n" type="application/json">{
+    "connected": "{% trans 'На связи' as t %}{{ t|escapejs }}",
+    "connecting": "{% trans 'Подключение…' as t %}{{ t|escapejs }}",
+    "reconnecting": "{% trans 'Переподключение…' as t %}{{ t|escapejs }}",
+    "nobody": "{% trans 'никого' as t %}{{ t|escapejs }}",
+    "online": "{% trans 'онлайн' as t %}{{ t|escapejs }}",
+    "offline": "{% trans 'оффлайн' as t %}{{ t|escapejs }}",
+    "typing": "{% trans 'печатает…' as t %}{{ t|escapejs }}",
+    "waiting": "{% trans 'в очереди' as t %}{{ t|escapejs }}",
+    "servedBy": "{% trans 'в работе у' as t %}{{ t|escapejs }}",
+    "closed": "{% trans 'завершён' as t %}{{ t|escapejs }}",
+    "readonlyQueue": "{% trans 'Чат в очереди. Нажмите «Взять в работу», чтобы ответить.' as t %}{{ t|escapejs }}",
+    "readonlyOther": "{% trans 'Этот чат ведёт другой админ.' as t %}{{ t|escapejs }}",
+    "readonlyClosed": "{% trans 'Чат завершён. Если клиент напишет снова, он попадёт в очередь.' as t %}{{ t|escapejs }}",
+    "busy": "{% trans 'У вас уже есть активный чат. Завершите его, и очередь перейдёт к вам.' as t %}{{ t|escapejs }}",
+    "visitor": "{% trans 'Клиент' as t %}{{ t|escapejs }}",
+    "you": "{% trans 'Вы' as t %}{{ t|escapejs }}",
+    "newMessage": "{% trans 'Новое сообщение' as t %}{{ t|escapejs }}",
+    "today": "{% trans 'Сегодня' as t %}{{ t|escapejs }}",
+    "yesterday": "{% trans 'Вчера' as t %}{{ t|escapejs }}"
+}</script>
+{% endblock content %}
+
+{% block scripts %}
+<script src="{% static 'js/chat-admin.js' %}"></script>
+{% endblock scripts %}

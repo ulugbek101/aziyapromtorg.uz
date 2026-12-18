@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load icons %}
 {% load i18n static %}
 
 {% block title %}
@@ -19,11 +20,11 @@
         }
     </style>
     <!-- Hero Section -->
-    <section class="hero-section text-white min-h-[900px] relative"
+    <section class="hero-section text-white min-h-[560px] lg:min-h-[900px] relative"
              style="background-repeat: no-repeat; background-size: cover;">
-        <div class="mx-auto px-4 lg:px-14 py-12 lg:py-16">
+        <div class="mx-auto px-4 lg:px-14 py-8 lg:py-16">
             <!-- Red Banner -->
-            <div class="inline-block text-white border-l-2 lg:border-l-4 border-red-500 inset-0 backdrop-blur-md bg-white/30 rounded-md lg:rounded-2xl px-2 lg:px-10 py-4 mb-4 lg:mb-8 shadow-lg">
+            <div class="inline-block text-white border-l-2 lg:border-l-4 border-red-500 inset-0 backdrop-blur-md bg-white/30 rounded-md lg:rounded-2xl px-3 lg:px-10 py-3 lg:py-4 mb-4 lg:mb-8 shadow-lg">
                 <div class="flex flex-row gap-3 items-center">
                     <svg class="w-full hidden lg:max-w-max lg:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 491.21 473.74" width="35px"
                          data-prefix="ip04xmcsw">
@@ -36,32 +37,32 @@
                                   fill="red"></path>
                         </g>
                     </svg>
-                    <p class="text-center lg:text-start text-4xl lg:text-3xl">{% trans 'Наше оборудование и услуги поможет вам достичь новых высот!' %}</p>
+                    <p class="text-center lg:text-start text-base md:text-xl lg:text-3xl">{% trans 'Наше оборудование и услуги поможет вам достичь новых высот!' %}</p>
                 </div>
             </div>
 
             <!-- Main Hero Text -->
-            <div class="flex flex-col justify-start gap-10 mt-10 lg:mt-0">
-                <h2 class="text-6xl text-center lg:text-start lg:text-6xl mb-4 leading-tight main-title font-tektur font-semibold max-w-1/3 break-words">
+            <div class="flex flex-col justify-start gap-6 lg:gap-10 mt-4 lg:mt-0">
+                <h2 class="text-3xl md:text-5xl text-center lg:text-start lg:text-6xl mb-2 lg:mb-4 leading-tight main-title font-tektur font-semibold lg:max-w-[60%]">
                     {{ company.short_description }}
                 </h2>
 
-                <div class="flex flex-row mt-2 lg:mt-8 gap-6">
+                <div class="flex flex-row mt-2 lg:mt-8 gap-4 lg:gap-6">
                     <div class="flex items-center">
-                        <img src="{% static 'images/image1.webp' %}" alt="" class="w-28 lg:w-30 lg:h-30">
+                        <img src="{% static 'images/image1.webp' %}" alt="" class="w-16 md:w-24 lg:w-30 lg:h-30">
                     </div>
                     <span class="w-[1px] bg-white"></span>
                     <div class="flex items-center">
-                        <p class="text-4xl lg:text-2xl max-w-3xl">
+                        <p class="text-base md:text-xl lg:text-2xl max-w-3xl">
                             {{ company.description_1 }}
                         </p>
                     </div>
                 </div>
 
                 <!-- CTA Button -->
-                <div class="mt-10 lg:mt-10 font-tektur">
+                <div class="mt-4 lg:mt-10 font-tektur">
                     <a href="#contactForm"
-                       class="uppercase inline-block bg-red-600 hover:bg-red-700 text-white font-bold py-6 lg:py-6 px-20 lg:px-20 rounded-xl lg:rounded-full w-full text-center lg:max-w-max text-5xl lg:text-2xl transition-colors duration-300">
+                       class="uppercase inline-block bg-red-600 hover:bg-red-700 text-white font-bold py-4 lg:py-6 px-8 lg:px-20 rounded-xl lg:rounded-full w-full text-center lg:max-w-max text-lg lg:text-2xl transition-colors duration-300">
                         {% trans 'Оставить заявку' %}
                     </a>
                 </div>
@@ -70,32 +71,32 @@
     </section>
 
     <main>
-        <section class="py-10 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
+        <section class="py-8 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
             <div class="flex flex-col gap-5 container m-auto">
-                <h2 class="uppercase text-center xl:text-start font-tektur text-7xl xl:text-7xl font-bold">
+                <h2 class="uppercase text-center xl:text-start font-tektur text-3xl md:text-5xl xl:text-7xl font-bold">
                     {% trans 'популярная продукция' %}
                 </h2>
                 <div id="slider-wrapper" class="overflow-hidden w-full relative">
-                    <div class="flex transition-all duration-500 ease-in-out lg:gap-5" id="slider-track">
+                    <div class="flex transition-all duration-500 ease-in-out gap-3 lg:gap-5" id="slider-track">
                         {% for product in products %}
-                            <div class="flex-shrink-0 w-1/2 lg:w-[calc(100%/3-1.25rem)] rounded-lg lg:rounded-lg border border-[#f1f1f1] flex flex-col">
+                            <div class="flex-shrink-0 w-[calc(100%-2rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(100%/3-0.84rem)] rounded-lg lg:rounded-lg border border-[#f1f1f1] flex flex-col">
                                 <div class="rounded-2xl border-2 border-[#f1f1f1] bg-white overflow-hidden">
-                                    <img class="w-full h-60 object-cover" src="{{ product.productphoto_set.first.image.url }}"
+                                    <img class="w-full h-48 lg:h-60 object-cover" src="{{ product.productphoto_set.first.image.url }}"
                                          alt="{{ product.name }}">
                                 </div>
                                 <div class="rounded-xl lg:rounded-2xl border-2 border-[#f1f1f1] bg-white px-4 lg:px-2 py-4 lg:py-5 flex flex-col justify-between flex-grow">
                                     <div class="flex flex-col gap-2">
-                                        <h2 class="text-5xl lg:text-2xl font-semibold font-tektur line-clamp-2">
+                                        <h2 class="text-lg lg:text-2xl font-semibold font-tektur line-clamp-2">
                                             {{ product.name }}
                                         </h2>
-                                        <p class="text-3xl lg:text-base line-clamp-3">
+                                        <p class="text-sm lg:text-base line-clamp-3">
                                             {{ product.description }}
                                         </p>
                                     </div>
                                     <div class="mt-4 flex justify-end">
                                         <a href="{% url 'product' slug=product.slug %}"
                                            class="p-3 rounded-full bg-red-500 hover:bg-red-600 transition shadow-lg flex items-center hover:-translate-y-[2px]">
-                                            <span class="material-icons text-white !text-5xl lg:text-base">chevron_right</span>
+                                            {% icon 'chevron-right' 'w-6 h-6 lg:w-4 lg:h-4 text-white' '2.5' %}
                                         </a>
                                     </div>
                                 </div>
@@ -106,62 +107,62 @@
             </div>
         </section>
 
-        <section class="py-10 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
+        <section class="py-8 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
             <div class="container m-auto grid grid-cols-1 xl:grid-cols-2 gap-0 lg:gap-2">
                 <div class="hidden xl:block lg:-mt-14">
                     <img src="{% static 'images/why-us/main.webp' %}" alt="{% trans 'почему мы ?' %}">
                 </div>
                 <div class="col-span-1 flex flex-col gap-1 lg:gap-6">
                     <div class="flex flex-col gap-2 col-span-1 mb-4 lg:mb-0">
-                        <h2 class="uppercase text-center xl:text-start font-tektur text-7xl xl:text-7xl font-bold">
+                        <h2 class="uppercase text-center xl:text-start font-tektur text-3xl md:text-5xl xl:text-7xl font-bold">
                             {% trans 'почему мы ?' %}
                         </h2>
-                        <p class="font-light text-justify text-3xl lg:text-2xl">
+                        <p class="font-light text-justify text-base lg:text-2xl">
                             {% trans 'Потому что мы ценим ваше время и бюджет, предлагаем прозрачные условия сотрудничества, четкое соблюдение сроков и оптимальное соотношение цены и качества. Доверьтесь нам и убедитесь сами!' %}
                         </p>
                     </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-0">
-                        <div class="flex flex-col gap-5 lg:gap-2 p-2 lg:p-4 lg:border-b lg:border-r lg:border-dashed border-gray-400">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-0">
+                        <div class="flex flex-col gap-3 lg:gap-2 p-2 lg:p-4 lg:border-b lg:border-r lg:border-dashed border-gray-400">
                             <div class="bg-white flex items-center rounded-2xl p-4 max-w-max mx-auto">
-                                <img src="{% static 'images/why-us/icon-1.webp' %}" alt="" class="w-32">
+                                <img src="{% static 'images/why-us/icon-1.webp' %}" alt="" class="w-16 lg:w-32">
                             </div>
-                            <h3 class="text-4xl text-center lg:text-start lg:text-3xl font-tektur font-semibold">
+                            <h3 class="text-xl text-center lg:text-start lg:text-3xl font-tektur font-semibold">
                                 {% trans 'Высокое качество' %}
                             </h3>
-                            <p class="font-light text-3xl text-center lg:text-start lg:text-base">
+                            <p class="font-light text-base text-center lg:text-start">
                                 {% trans 'Поставляем только надежное и проверенное оборудование, соответствующее высоким стандартам качества.' %}
                             </p>
                         </div>
-                        <div class="flex flex-col gap-5 lg:gap-2 p-2 lg:p-4 lg:border-b lg:border-dashed border-gray-400">
+                        <div class="flex flex-col gap-3 lg:gap-2 p-2 lg:p-4 lg:border-b lg:border-dashed border-gray-400">
                             <div class="bg-white flex items-center rounded-2xl p-4 max-w-max mx-auto">
-                                <img src="{% static 'images/why-us/icon-2.webp' %}" alt="" class="w-32">
+                                <img src="{% static 'images/why-us/icon-2.webp' %}" alt="" class="w-16 lg:w-32">
                             </div>
-                            <h3 class="text-4xl text-center lg:text-start lg:text-3xl font-tektur font-semibold">
+                            <h3 class="text-xl text-center lg:text-start lg:text-3xl font-tektur font-semibold">
                                 {% trans 'Доступные цены' %}
                             </h3>
-                            <p class="font-light text-3xl text-center lg:text-start lg:text-base">
+                            <p class="font-light text-base text-center lg:text-start">
                                 {% trans 'Предлагаем выгодные цены на все виды промышленного оборудования. Работаем напрямую с производителями!' %}
                             </p>
                         </div>
-                        <div class="flex flex-col gap-5 lg:gap-2 p-2 lg:p-4 lg:border-r lg:border-dashed border-gray-400">
+                        <div class="flex flex-col gap-3 lg:gap-2 p-2 lg:p-4 lg:border-r lg:border-dashed border-gray-400">
                             <div class="bg-white flex items-center rounded-2xl p-4 max-w-max mx-auto">
-                                <img src="{% static 'images/why-us/icon-3.webp' %}" alt="" class="w-32">
+                                <img src="{% static 'images/why-us/icon-3.webp' %}" alt="" class="w-16 lg:w-32">
                             </div>
-                            <h3 class="text-4xl text-center lg:text-start lg:text-3xl font-tektur font-semibold">
+                            <h3 class="text-xl text-center lg:text-start lg:text-3xl font-tektur font-semibold">
                                 {% trans 'Быстрая доставка' %}
                             </h3>
-                            <p class="font-light text-3xl text-center lg:text-start lg:text-base">
+                            <p class="font-light text-base text-center lg:text-start">
                                 {% trans 'Сотрудничаем с надежными транспортными компаниями и гарантируем быструю доставку!' %}
                             </p>
                         </div>
-                        <div class="flex flex-col gap-5 lg:gap-2 p-2 lg:p-4 lg:border-dashed border-gray-400">
+                        <div class="flex flex-col gap-3 lg:gap-2 p-2 lg:p-4 lg:border-dashed border-gray-400">
                             <div class="bg-white flex items-center rounded-2xl p-4 max-w-max mx-auto">
-                                <img src="{% static 'images/why-us/icon-4.webp' %}" alt="" class="w-32">
+                                <img src="{% static 'images/why-us/icon-4.webp' %}" alt="" class="w-16 lg:w-32">
                             </div>
-                            <h3 class="text-4xl text-center lg:text-start lg:text-3xl font-tektur font-semibold">
+                            <h3 class="text-xl text-center lg:text-start lg:text-3xl font-tektur font-semibold">
                                 {% trans 'Широкий ассортимент' %}
                             </h3>
-                            <p class="font-light text-3xl text-center lg:text-start lg:text-base">
+                            <p class="font-light text-base text-center lg:text-start">
                                 {% trans 'Предлагаем обширный выбор промышленного оборудования от ведущих производителей.' %}
                             </p>
                         </div>
@@ -170,49 +171,49 @@
             </div>
         </section>
 
-        <section class="py-10 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
+        <section class="py-8 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
             <div class="bg-white rounded-lg lg:rounded-2xl py-5 lg:py-20 px-3 lg:px-0">
                 <div class="container m-auto grid grid-cols-1 xl:grid-cols-2 gap-5">
                     <div class="flex flex-col justify-center gap-4 col-span-1">
-                        <h2 class="uppercase text-center xl:text-start font-tektur text-7xl xl:text-7xl font-bold">
+                        <h2 class="uppercase text-center xl:text-start font-tektur text-3xl md:text-5xl xl:text-7xl font-bold">
                             {% trans 'немного о нас' %}
                         </h2>
                         <br class="lg:hidden">
-                        <p class="font-light text-3xl lg:text-2xl">
+                        <p class="font-light text-base lg:text-2xl">
                             {{ company.description_2 }}
                         </p>
                         {% if company.is_employee_study %}
                             <br class="lg:hidden">
                             <div class="flex flex-row items-center gap-5 lg:gap-4 bg-[#f1f1f1] p-4 rounded-xl">
-                                <img class="h-16 lg:h-12" src="{% static 'images/about/icon-1.webp' %}" alt="">
+                                <img class="h-10 lg:h-12" src="{% static 'images/about/icon-1.webp' %}" alt="">
                                 <div class="flex flex-col gap-2">
-                                    <h3 class="font-tektur font-semibold text-4xl lg:text-3xl">
+                                    <h3 class="font-tektur font-semibold text-lg lg:text-3xl">
                                         {% trans 'Обучение персонала' %}
                                     </h3>
-                                    <p class="font-light text-3xl lg:text-2xl">
+                                    <p class="font-light text-base lg:text-2xl">
                                         {{ company.employee_study_description }}
                                     </p>
                                 </div>
                             </div>
                         {% endif %}
                         <br class="lg:hidden">
-                        <p class="font-light text-3xl lg:text-2xl">
+                        <p class="font-light text-base lg:text-2xl">
                             {{ company.description_3 }}
                         </p>
                         <br class="lg:hidden">
                         <div class="flex flex-col lg:flex-row items-center gap-2 lg:gap-10 mt-4 lg:mt-0">
                             <a href="{% url 'requisites' %}"
-                               class="order-2 lg:order-1 w-full lg:max-w-max text-4xl shadow-lg max-w-max block rounded-lg lg:rounded-xl bg-red-500 text-white font-semibold lg:text-3xl text-center py-3 lg:py-4 px-6 lg:px-8 hover:scale-95 transition duration-500">
+                               class="order-2 lg:order-1 w-full lg:max-w-max text-base shadow-lg block rounded-lg lg:rounded-xl bg-red-500 text-white font-semibold lg:text-3xl text-center py-3 lg:py-4 px-6 lg:px-8 hover:scale-95 transition duration-500">
                                {% trans 'Подробнее' %}
                             </a>
                             <div class="order-1 lg:order-2 flex flex-row items-center gap-0 lg:gap-2">
                                 <a href="tel:{{ company.phone_number }}"
-                                   class="w-20 lg:w-16 h-20 lg:h-16 rounded-full border-2 lg:border-2 border-red-500 text-red-500 bg-white flex items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
-                                    <span class="material-icons !text-5xl lg:!text-3xl">call</span>
+                                   class="w-12 lg:w-16 h-12 lg:h-16 rounded-full border-2 lg:border-2 border-red-500 text-red-500 bg-white flex items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
+                                    {% icon 'phone' 'w-6 h-6 lg:w-7 lg:h-7' %}
                                 </a>
                                 <div class="flex flex-col">
-                                    <p class="text-4xl lg:text-xl text-gray-600">{% trans 'Телефон:' %}</p>
-                                    <a href="tel:{{ company.phone_number }}" class="font-semibold text-5xl lg:text-3xl font-tektur">
+                                    <p class="text-sm lg:text-xl text-gray-600">{% trans 'Телефон:' %}</p>
+                                    <a href="tel:{{ company.phone_number }}" class="font-semibold text-xl lg:text-3xl font-tektur">
                                         {{ company.formatted_phone_number }}
                                     </a>
                                 </div>
@@ -226,47 +227,47 @@
             </div>
         </section>
 
-        <section class="py-10 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
+        <section class="py-8 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
             <div class="flex flex-col gap-5 container m-auto">
                 <div class="flex items-center">
                     <span class="h-1 w-1/5 lg:w-1/4 bg-red-500"></span>
-                    <h2 class="text-center font-tektur text-5xl lg:text-4xl font-bold col-span-3 w-3/4 xl:w-1/2">
+                    <h2 class="text-center font-tektur text-xl md:text-3xl lg:text-4xl font-bold col-span-3 w-3/4 xl:w-1/2">
                         {% trans 'Наши лицензии и сертификаты' %}
                     </h2>
                     <span class="h-1 w-1/5 lg:w-1/4 bg-red-500"></span>
                 </div>
                 <div id="certificates-wrapper" class="overflow-hidden w-full relative">
-                    <div id="certificates-scroll-track" class="flex flex-row gap-1 lg:gap-5 transition-all duration-500 ease-in-out">
+                    <div id="certificates-scroll-track" class="flex flex-row gap-3 lg:gap-5 transition-all duration-500 ease-in-out">
                         {% for certificate in company.certificates.all %}
-                            <img class="h-96 lg:h-100 w-72 lg:w-80" src="{{ certificate.image.url }}" alt="{{ company.name }} certificate">
+                            <img class="h-64 w-48 lg:h-100 lg:w-80 object-cover rounded-lg" src="{{ certificate.image.url }}" alt="{{ company.name }} certificate">
                         {% endfor %}
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="py-10 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
+        <section class="py-8 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
             <div class="container m-auto flex flex-col items-center lg:flex-row lg:items-start lg:justify-between gap-10">
                 <div class="flex flex-col gap-4 xl:gap-12 w-full lg:mt-10">
-                    <h2 class="uppercase text-center lg:text-start font-tektur text-7xl lg:text-5xl font-bold">
+                    <h2 class="uppercase text-center lg:text-start font-tektur text-3xl md:text-5xl font-bold">
                         {% trans 'часто задаваемые вопросы' %}
                     </h2>
-                    <p class="font-light text-justify text-3xl lg:text-2xl">
+                    <p class="font-light text-justify text-base lg:text-2xl">
                         {% trans 'Остались вопросы ? Здесь вы найдете ответы на самые частые вопросы наших клиентов. Если вы не нашли нужную информацию, свяжитесь с нами, и мы с удовольствием вам поможем!' %}
                     </p>
                     <br class="lg:hidden">
                     <div class="flex flex-col gap-4" id="faq-wrapper">
                         {% for faq in company.faq_set.all %}
-                            <div class="faq-item flex flex-col rounded-xl py-4 lg:py-4 px-5 lg:px-6 bg-white">
-                                <div class="flex flex-row items-center justify-between group cursor-pointer">
-                                    <h2 class="font-semibold text-5xl lg:text-3xl">
+                            <div class="faq-item flex flex-col rounded-xl py-3 lg:py-4 px-4 lg:px-6 bg-white">
+                                <button type="button" class="faq-toggle w-full text-left flex flex-row items-center justify-between group cursor-pointer" aria-expanded="false">
+                                    <h2 class="font-semibold text-lg lg:text-3xl">
                                         {{ faq.question }}
                                     </h2>
-                                    <div class="rounded-full flex items-center transition p-3 lg:py-2 lg:px-3 border border-slate-400 text-black group-hover:cursor-pointer group-hover:bg-red-500 group-hover:text-white group-hover:border-red-500">
-                                        <span class="material-icons !text-4xl lg:!text-3xl">keyboard_arrow_down</span>
+                                    <div class="rounded-full flex items-center justify-center shrink-0 ml-3 transition w-9 h-9 lg:w-11 lg:h-11 border border-slate-400 text-black group-hover:cursor-pointer group-hover:bg-red-500 group-hover:text-white group-hover:border-red-500">
+                                        {% icon 'chevron-down' 'w-6 h-6 lg:w-7 lg:h-7 transition-transform duration-300 faq-icon' '2.2' %}
                                     </div>
-                                </div>
-                                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out text-3xl lg:text-base">
+                                </button>
+                                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out text-base">
                                     {{ faq.answer }}
                                 </div>
                             </div>
@@ -274,56 +275,56 @@
                     </div>
                 </div>
                 <div class="w-full">
-                    <form id="contactForm" method="post" class="w-full rounded-2xl bg-white p-4 lg:p-10 flex flex-col gap-4 lg:gap-4">
+                    <form id="contactForm" method="post" data-url="{% url 'contact_request' %}" class="w-full rounded-2xl bg-white p-4 lg:p-10 flex flex-col gap-4 lg:gap-4">
                         {% csrf_token %}
-                        <h2 class="font-tektur font-semibold text-center lg:text-start text-5xl lg:text-3xl">
+                        <h2 class="font-tektur font-semibold text-center lg:text-start text-xl lg:text-3xl">
                             {% trans 'Остались вопросы ? Свяжитесь с Нами !' %}
                         </h2>
                         <div class="flex flex-col lg:flex-row items-center gap-3">
                             <input id="fullName" required name="fullName" type="text"
-                                   class="w-full p-4 lg:py-2 lg:px-4 text-3xl lg:text-xl rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black"
+                                   class="w-full p-3 lg:py-2 lg:px-4 text-base lg:text-xl rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black"
                                    placeholder="{% trans 'Ваше имя' %}" />
                             <input id="phoneNumber" required name="phoneNumber" type="text"
-                                   class="w-full p-4 lg:py-2 lg:px-4 text-3xl lg:text-xl rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black"
+                                   class="w-full p-3 lg:py-2 lg:px-4 text-base lg:text-xl rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black"
                                    placeholder="{% trans 'Ваш номер телефона' %}" />
                         </div>
                         <input id="email" required name="email" type="email"
-                               class="w-full p-4 lg:py-2 lg:px-4 text-3xl lg:text-xl rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black"
+                               class="w-full p-3 lg:py-2 lg:px-4 text-base lg:text-xl rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black"
                                placeholder="{% trans 'Ваш почтовый адрес: example@example.com' %}" />
                         <textarea id="message" required name="message" rows="5"
-                                  class="w-full p-4 lg:py-2 lg:px-4 text-3xl lg:text-xl rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black"
+                                  class="w-full p-3 lg:py-2 lg:px-4 text-base lg:text-xl rounded outline-none border border-slate-500 focus:border-black focus:ring-1 focus:ring-black"
                                   placeholder="{% trans 'Тема обращения' %}"></textarea>
                         <div class="flex flex-row items-center gap-5 lg:gap-4 px-2">
-                            <input type="checkbox" id="agree-term" required class="w-10 h-10 lg:w-5 lg:h-5">
-                            <label for="agree-term" class="font-light text-3xl lg:text-base">
+                            <input type="checkbox" id="agree-term" required class="w-5 h-5 shrink-0">
+                            <label for="agree-term" class="font-light text-sm lg:text-base">
                                 {% trans 'Я согласен(а) с обработкой персональных данных' %}
                             </label>
                         </div>
                         <button type="submit"
-                                class="hover:cursor-pointer mt-4 lg:mt-0 shadow-lg w-full lg:max-w-max block rounded bg-red-500 text-white font-semibold font-tektur text-4xl lg:text-3xl text-center py-3 lg:py-5 px-5 lg:px-10 hover:scale-95 transition duration">
+                                class="hover:cursor-pointer mt-4 lg:mt-0 shadow-lg w-full lg:max-w-max block rounded bg-red-500 text-white font-semibold font-tektur text-lg lg:text-3xl text-center py-3 lg:py-5 px-5 lg:px-10 hover:scale-95 transition duration">
                             {% trans 'Отправить' %}
                         </button>
                         <br class="lg:hidden">
-                        <div class="flex flex-row items-center justify-between gap-5 lg:gap-0 lg:justify-between">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 lg:gap-0 lg:justify-between">
                             <div class="flex flex-row items-center gap-2">
                                 <a href="tel:+998996937308"
-                                   class="hidden lg:flex w-6 lg:w-12 h-6 lg:h-12 lg:rounded-full lg:border-2 lg:border-red-500 text-red-500 bg-white items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
-                                    <span class="material-icons !text-sm lg:!text-xl hidden lg:block">call</span>
+                                   class="flex w-10 h-10 lg:w-12 lg:h-12 shrink-0 rounded-full border-2 border-red-500 text-red-500 bg-white items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
+                                    {% icon 'phone' 'w-5 h-5 lg:w-6 lg:h-6' %}
                                 </a>
                                 <div class="flex flex-col">
-                                    <p class="text-4xl lg:text-xl text-gray-600">{% trans 'Телефон' %}:</p>
-                                    <a href="tel:{{ company.phone_number }}" class="font-semibold text-3xl lg:text-xl font-tektur">{{ company.formatted_phone_number }}</a>
+                                    <p class="text-sm lg:text-xl text-gray-600">{% trans 'Телефон' %}:</p>
+                                    <a href="tel:{{ company.phone_number }}" class="font-semibold text-base lg:text-xl font-tektur">{{ company.formatted_phone_number }}</a>
                                 </div>
                             </div>
-                            <span class="h-[60px] w-[1px] bg-slate-500 block"></span>
+                            <span class="hidden sm:block h-[60px] w-[1px] bg-slate-500"></span>
                             <div class="flex flex-row items-center gap-2">
                                 <a href="mailto:{{ company.email }}"
-                                   class="hidden lg:flex w-6 lg:w-12 h-6 lg:h-12 lg:rounded-full lg:border-2 lg:border-red-500 text-red-500 bg-white items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
-                                    <span class="material-icons !text-sm lg:!text-2xl hidden lg:block">mail</span>
+                                   class="flex w-10 h-10 lg:w-12 lg:h-12 shrink-0 rounded-full border-2 border-red-500 text-red-500 bg-white items-center justify-center mr-3 hover:bg-red-500 hover:text-white hover:cursor-pointer transition">
+                                    {% icon 'mail' 'w-5 h-5 lg:w-6 lg:h-6' %}
                                 </a>
                                 <div class="flex flex-col">
-                                    <p class="text-4xl lg:text-xl text-gray-600">{% trans 'Наша почта' %}:</p>
-                                    <a href="mailto:{{ company.email }}" class="font-semibold text-3xl lg:text-xl font-tektur">{{ company.email }}</a>
+                                    <p class="text-sm lg:text-xl text-gray-600">{% trans 'Наша почта' %}:</p>
+                                    <a href="mailto:{{ company.email }}" class="font-semibold text-base lg:text-xl font-tektur break-all">{{ company.email }}</a>
                                 </div>
                             </div>
                         </div>
@@ -332,27 +333,27 @@
             </div>
         </section>
 
-        <section class="py-10 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
+        <section class="py-8 lg:py-30 bg-[#f1f1f1] px-4 lg:px-0">
             <div class="container m-auto flex flex-row items-center gap-2">
-                <div class="flex flex-col gap-5 w-full lg:w-2/3">
-                    <h2 class="uppercase font-tektur font-semibold text-center xl:text-start text-7xl xl:text-6xl">
+                <div class="flex flex-col gap-5 w-full lg:w-2/3 min-w-0">
+                    <h2 class="uppercase font-tektur font-semibold text-center xl:text-start text-3xl md:text-5xl xl:text-6xl">
                         {% trans 'отзывы' %}
                     </h2>
                     <div id="testimonial-wrapper" class="overflow-hidden w-full relative">
                         <div id="testimonial-track" class="flex gap-3 transition-all duration-500 ease-in-out">
                             {% for feedback in company.companyfeedback_set.all %}
                                 {% if feedback.is_checked %}
-                                    <div class="rounded-lg lg:rounded-3xl p-6 lg:p-4 flex flex-col gap-5 lg:gap-4 bg-white w-full lg:w-1/2 relative shrink-0">
-                                        <p class="font-light text-3xl lg:text-base">
+                                    <div class="rounded-lg lg:rounded-3xl p-4 flex flex-col gap-4 bg-white w-full lg:w-1/2 relative shrink-0">
+                                        <p class="font-light text-base">
                                             {{ feedback.text|truncatechars:"200" }}
                                         </p>
                                         <div class="py-2 px-4 rounded-full bg-gray-100 flex flex-row items-center gap-4 max-w-max">
                                             <span class="w-12 h-[2px] bg-orange-500"></span>
-                                            <span class="font-semibold text-4xl lg:text-xl">
+                                            <span class="font-semibold text-base lg:text-xl">
                                                 {{ feedback.fullname }}
                                             </span>
                                         </div>
-                                        <img class="absolute bottom-2 lg:bottom-5 right-2 lg:right-5 opacity-10 w-32 lg:w-20"
+                                        <img class="absolute bottom-2 lg:bottom-5 right-2 lg:right-5 opacity-10 w-16 lg:w-20"
                                              src="{% static 'images/reviews/quote.webp' %}" alt="">
                                     </div>
                                 {% endif %}
@@ -378,64 +379,36 @@
     </script>
 
     <script type="text/javascript">
-        document.querySelectorAll('.faq-item').forEach(item => {
-            item.querySelector('.group').addEventListener('click', () => {
-                const answer = item.querySelector('.faq-answer');
-                answer.classList.toggle('active');
-                if (answer.classList.contains('active')) {
-                    answer.style.maxHeight = answer.scrollHeight + 'px';
-                    answer.classList.add('mt-4')
-                } else {
-                    answer.style.maxHeight = '0';
-                    answer.classList.remove('mt-4')
-                }
-            });
-        });
-
         const contactForm = document.getElementById("contactForm");
 
-        function onSuccess() {
+        function notify(ok) {
             swal({
-                title: translations.successTitle,
-                text: translations.successText,
-                icon: "success",
+                title: ok ? translations.successTitle : translations.errorTitle,
+                text: ok ? translations.successText : translations.errorText,
+                icon: ok ? "success" : "error",
                 button: translations.okButton,
             });
         }
 
-        function onError() {
-            swal({
-                title: translations.errorTitle,
-                text: translations.errorText,
-                icon: "error",
-                button: translations.okButton,
-            });
-        }
-
-        (function () {
-            emailjs.init({
-                publicKey: "X5P3WOeW6EJEHcKr1",
-            });
-        })();
-
-        window.onload = function () {
-            document.getElementById('contactForm').addEventListener('submit', function (event) {
-                event.preventDefault();
-                emailjs.sendForm('service_dizz52j', 'template_o2fkul7', this)
-                    .then(() => {
-                        onSuccess();
-                        contactForm.querySelectorAll("input").forEach((input) => {
-                            input.value = "";
-                        });
-                        contactForm.querySelectorAll("textarea").forEach((input) => {
-                            input.value = "";
-                        });
-                    }, (error) => {
-                        onError();
-                        console.log(error);
-                    });
-            });
-        };
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const button = contactForm.querySelector('button[type="submit"]');
+            const payload = Object.fromEntries(new FormData(contactForm).entries());
+            button.disabled = true;
+            try {
+                const response = await fetch(contactForm.dataset.url, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json', 'X-CSRFToken': payload.csrfmiddlewaretoken},
+                    body: JSON.stringify(payload),
+                });
+                notify(response.ok);
+                if (response.ok) contactForm.reset();
+            } catch (error) {
+                notify(false);
+            } finally {
+                button.disabled = false;
+            }
+        });
     </script>
 
     {% include 'components/_footer.html' %}

@@ -1,14 +1,26 @@
+"""Public site views."""
+import json
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
+from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.http import require_POST
 
 from app_main.models import Category, CompanyFeedback, Company, Product, Service
 from .utils import get_usd_to_uzs_rate
+from .services import ContactRequest, RateLimited, client_ip, send_contact_request
 
 
 def index(request):
+    """
+    Home page with products, FAQ and the contact form.
+
+    Example:
+        GET /ru/
+    """
     context = {
         "products": Product.objects.prefetch_related('productphoto_set').order_by('-price', 'name')
     }
@@ -16,10 +28,22 @@ def index(request):
 
 
 def requisites(request):
+    """
+    Company requisites page.
+
+    Example:
+        GET /ru/requisites/
+    """
     return render(request, 'app_main/requisites.html')
 
 
 def reviews(request):
+    """
+    Reviews page; a valid POST stores a company review awaiting moderation.
+
+    Example:
+        POST /ru/reviews/ with company, fullname and text.
+    """
     if request.method == "POST":
         company_id = request.POST.get("company")
         fullname = request.POST.get("fullname")
@@ -40,6 +64,12 @@ def reviews(request):
 
 
 def services(request):
+    """
+    List of the main company services.
+
+    Example:
+        GET /ru/services/
+    """
     context = {
         'services': Service.objects.filter(
             company=Company.objects.filter(is_main_company=True).first()
@@ -49,6 +79,12 @@ def services(request):
 
 
 def service_detail(request, slug):
+    """
+    One service with its photos.
+
+    Example:
+        GET /ru/services/logistics/
+    """
     service = get_object_or_404(Service.objects.prefetch_related('servicephoto_set'), slug=slug)
     context = {
         'service': service,
@@ -57,18 +93,42 @@ def service_detail(request, slug):
 
 
 def contacts(request):
+    """
+    Contacts page with the map.
+
+    Example:
+        GET /ru/contacts/
+    """
     return render(request, 'app_main/contacts.html')
 
 
 def faq(request):
+    """
+    Questions and answers page.
+
+    Example:
+        GET /ru/faq/
+    """
     return render(request, 'app_main/faq.html')
 
 
 def gallery(request):
+    """
+    Certificate gallery page.
+
+    Example:
+        GET /ru/gallery/
+    """
     return render(request, 'app_main/gallery.html')
 
 
 def categories(request):
+    """
+    All categories with their product counts.
+
+    Example:
+        GET /ru/categories/
+    """
     context = {
         "categories": Category.objects.annotate(product_count=Count('product'))
     }
@@ -76,6 +136,12 @@ def categories(request):
 
 
 def category_products(request, slug):
+    """
+    Products of one category.
+
+    Example:
+        GET /ru/categories/ropes/
+    """
     category = get_object_or_404(Category, slug=slug)
     all_products = Product.objects.filter(category=category).prefetch_related('productphoto_set')
 
@@ -87,6 +153,12 @@ def category_products(request, slug):
 
 
 def product(request, slug):
+    """
+    One product with properties, photos and the price converted to UZS.
+
+    Example:
+        GET /ru/product/kanat-talevyj/
+    """
     product_obj = get_object_or_404(
         Product.objects.prefetch_related('productphoto_set', 'productproperty_set'),
         slug=slug,
@@ -115,6 +187,12 @@ def product(request, slug):
 
 
 def dealers(request):
+    """
+    List of dealer companies.
+
+    Example:
+        GET /ru/dealers/
+    """
     all_dealers = Company.objects.exclude(is_main_company=True)
     context = {
         "dealers": all_dealers,
@@ -124,6 +202,12 @@ def dealers(request):
 
 @login_required(login_url='login')
 def dealer_cabinet(request):
+    """
+    Dealer cabinet page; non-dealers are sent to the home page.
+
+    Example:
+        GET /ru/dealer-cabinet/
+    """
     if not request.user.is_dealer:
         return redirect('index')
     context = {
@@ -133,8 +217,40 @@ def dealer_cabinet(request):
 
 
 def dealer_detail(request, dealer_id):
+    """
+    One dealer company profile.
+
+    Example:
+        GET /ru/dealer-detail/3/
+    """
     dealer = get_object_or_404(Company, id=dealer_id)
     context = {
         'dealer': dealer,
     }
     return render(request, 'app_main/dealer_detail.html', context)
+
+
+@require_POST
+def contact_request(request):
+    """
+    Accepts the contact form as JSON and mails it to the main company; returns JSON {"ok": true}.
+
+    Example:
+        >>> client.post('/ru/contact/', payload_json, content_type='application/json').json()
+        {'ok': True}
+    """
+    try:
+        payload = json.loads(request.body or b'{}')
+    except ValueError:
+        payload = {}
+    form = ContactRequest.from_payload(payload)
+    if form.errors:
+        return JsonResponse({'ok': False, 'errors': form.errors}, status=400)
+    try:
+        send_contact_request(form, client_ip(request))
+    except RateLimited:
+        return JsonResponse({'ok': False, 'detail': str(_('Слишком много заявок, попробуйте позже'))}, status=429)
+    except Exception:
+        detail = str(_('Не удалось отправить письмо, попробуйте позже'))
+        return JsonResponse({'ok': False, 'detail': detail}, status=502)
+    return JsonResponse({'ok': True})

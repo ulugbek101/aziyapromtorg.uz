@@ -1,16 +1,17 @@
+{% load icons %}
 {% load static i18n %}
 {% block title %} {% trans 'Вход в кабинет' %} {% endblock title %}
 {% include 'components/_styles_and_fonts.html' %}
 
 <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center"
      style="background: url('{% static 'images/auth/login/main.jpg' %}'); background-repeat: repeat; background-position: center;">
-    <form action="" method="post" class="flex flex-col gap-4 w-1/4">
+    <form action="" method="post" class="flex flex-col gap-4 w-[90%] max-w-sm bg-white/90 backdrop-blur rounded-2xl p-6 shadow-xl">
         <!-- Header with back button and title -->
         <div class="flex flex-row items-center grid grid-cols-5">
-            <a href="/" class="col-span-1 max-w-max border border-gray-700 pt-0.5 pb-1 text-gray-700 active:scale-95 hover:scale-105 transition hover:cursor-pointer px-1.5 rounded-full">
-                <span class="material-icons mt-1">keyboard_arrow_left</span>
+            <a href="/" class="col-span-1 w-10 h-10 flex items-center justify-center border border-gray-700 text-gray-700 active:scale-95 hover:scale-105 transition hover:cursor-pointer rounded-full" aria-label="{% trans 'На сайт' %}">
+                {% icon 'chevron-left' 'w-6 h-6' '2.2' %}
             </a>
-            <h2 class="col-span-3 text-3xl text-center font-semibold text-gray-600">{% trans 'Вход в кабинет' %}</h2>
+            <h2 class="col-span-3 text-2xl lg:text-3xl text-center font-semibold text-gray-600">{% trans 'Вход в кабинет' %}</h2>
             <div class="col-span-1"></div>
         </div>
 
@@ -24,8 +25,7 @@
             type="text"
             required
             autocomplete="username"
-            autofocus
-            class="outline-none p-2 border border-gray-500 font-semibold rounded-lg"
+            class="outline-none p-3 text-base border border-gray-500 font-semibold rounded-lg"
             placeholder="{% trans 'Имя пользователя' %}"
         >
 
@@ -37,7 +37,7 @@
             type="password"
             required
             autocomplete="current-password"
-            class="outline-none p-2 border border-gray-500 font-semibold rounded-lg"
+            class="outline-none p-3 text-base border border-gray-500 font-semibold rounded-lg"
             placeholder="{% trans 'Пароль' %}"
         >
 
@@ -49,7 +49,7 @@
         {% endif %}
 
         <!-- Submit -->
-        <button class="focus:outline-blue-700 font-semibold bg-blue-500 text-white py-2 rounded hover:cursor-pointer hover:bg-blue-600 active:scale-95 transition">
+        <button type="submit" class="font-semibold bg-red-500 text-white py-3 rounded-xl hover:cursor-pointer hover:bg-red-600 active:scale-95 transition">
             {% trans 'Войти' %}
         </button>
     </form>

@@ -1,7 +1,9 @@
 {% load i18n static %}
 <!doctype html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     {% block meta %} {% endblock meta %}
 
@@ -29,10 +31,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Font Awesome -->
-    <script src="https://kit.fontawesome.com/2bd40b5115.js" crossorigin="anonymous"></script>
 
     <!-- Material Icons -->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Tektur:wght@400..900&display=swap" rel="stylesheet">
@@ -42,9 +42,6 @@
 
     <!-- SweetAlert -->
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
-
-    <!-- EmailJS -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <title>{% block title %} {% endblock title %}</title>
 </head>
@@ -58,10 +55,11 @@
             {% include 'components/_main_header.html' %}
         </div>
     </div>
+    {% include 'components/_mobile_drawer.html' %}
 {% endif %}
 
 <!-- Main Content Block -->
-<div id="main-block" class="transition-all duration-300 mt-[72px] md:mt-[150px] xl:mt-[182px]">
+<div id="main-block" class="transition-all duration-300 mt-16">
     {% block content %}{% endblock content %}
 </div>
 
@@ -70,14 +68,12 @@
 
 {% if not dealer_cabinet %}
     <!-- Floating Chat -->
-    <div class="fixed bottom-4 left-4 z-10">
-        {% include 'components/_chat.html' %}
-    </div>
+    {% include 'components/_chat.html' %}
 
     <!-- Scripts -->
     <script src="{% static 'js/slider.js' %}"></script>
     <script src="{% static 'js/faq.js' %}"></script>
-    <script src="{% static 'js/WebSocket.js' %}"></script>
+    <script src="{% static 'js/chat-widget.js' %}"></script>
 
     <!-- Navbar Scroll Logic -->
     <script>
@@ -130,11 +126,23 @@
             let lastScrollY = window.scrollY;
             const navbar = document.getElementById("site-nav");
             const mainHeader = document.getElementById("nav");
+                        const mainBlock = document.getElementById("main-block");
+
+            const syncOffset = () => {
+                const headerHeight = mainHeader && mainHeader.offsetParent !== null ? mainHeader.offsetHeight : 0;
+                mainBlock.style.marginTop = (navbar.offsetHeight + headerHeight) + 'px';
+            };
+            const observer = new ResizeObserver(syncOffset);
+            observer.observe(navbar);
+            if (mainHeader) observer.observe(mainHeader);
+            window.addEventListener('resize', syncOffset);
+            syncOffset();
 
             window.addEventListener('scroll', () => {
                 const currentScrollY = window.scrollY;
+                if (document.body.classList.contains('overflow-hidden')) return;
 
-                if (currentScrollY > lastScrollY) {
+                if (currentScrollY > lastScrollY && currentScrollY > 80) {
                 // Scrolling down → hide both
                 navbar.classList.remove('translate-y-0');
                 navbar.classList.add('-translate-y-full');
