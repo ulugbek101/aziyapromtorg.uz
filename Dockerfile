@@ -1,3 +1,13 @@
+FROM node:22-alpine AS tailwind
+
+WORKDIR /app
+
+COPY package.json package-lock.json tailwind.config.js ./
+RUN npm ci --no-audit --no-fund
+
+COPY . .
+RUN npm run build
+
 FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \
@@ -14,6 +24,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 COPY . .
+COPY --from=tailwind /app/static-dev/css/tailwind.css static-dev/css/tailwind.css
 
 EXPOSE 8000 8001
 

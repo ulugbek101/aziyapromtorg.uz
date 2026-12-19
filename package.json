@@ -1,0 +1,11 @@
+{
+  "name": "aziyapromtorg",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -o static-dev/css/tailwind.css --minify",
+    "watch": "tailwindcss -o static-dev/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

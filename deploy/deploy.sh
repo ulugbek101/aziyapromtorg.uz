@@ -3,7 +3,8 @@
 #
 #   bash /home/allintorg/deploy/deploy.sh main
 #
-# Steps: pull the branch into /home/allintorg, install requirements, migrate, collectstatic,
+# Steps: pull the branch into /home/allintorg, install requirements, rebuild the Tailwind stylesheet when npm is
+# installed (otherwise the committed static-dev/css/tailwind.css is served), migrate, collectstatic,
 # compile translations, install the daphne unit and the nginx site, restart gunicorn and daphne.
 set -euo pipefail
 
@@ -21,6 +22,10 @@ chown -R $APP_USER:$APP_USER .git
 chown -R $APP_USER:$APP_USER --from=root .
 
 run "$VENV/bin/pip" install -q -r requirements.txt
+if command -v npm >/dev/null; then
+  sudo -u $APP_USER -H npm ci --no-audit --no-fund >/dev/null
+  sudo -u $APP_USER -H npm run build >/dev/null
+fi
 run "$VENV/bin/python" manage.py migrate --noinput
 run "$VENV/bin/python" manage.py collectstatic --noinput --clear
 run "$VENV/bin/python" manage.py compilemessages >/dev/null

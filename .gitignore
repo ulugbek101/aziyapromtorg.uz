@@ -185,3 +185,6 @@ static/
 
 # generated client guide (contains credentials)
 docs/guide/dist/
+
+# Node (Tailwind build)
+node_modules/

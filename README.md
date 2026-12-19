@@ -102,7 +102,8 @@ docker compose exec web python manage.py createsuperuser
 
 Site: http://localhost:8080 (change `HTTP_PORT` in `.env`). Containers: `aziyapromtorg-db`, `aziyapromtorg-redis`,
 `aziyapromtorg-web` (gunicorn), `aziyapromtorg-ws` (daphne), `aziyapromtorg-nginx`. Migrations and `collectstatic`
-run on start. After changing templates or static files rebuild the image:
+run on start, and the Tailwind stylesheet is compiled in a Node build stage of the image. After changing templates
+or static files rebuild the image:
 
 ```bash
 docker compose build web && docker compose up -d web ws
@@ -129,6 +130,16 @@ http://127.0.0.1:8000/ — the site redirects to the default language prefix (`/
 
 Create the main company in the admin and tick **"Основная компания (НЕ ДИЛЕР)"**: the site header, services, FAQ,
 certificates, reviews and the contact form recipient are read from that company.
+
+### Tailwind CSS
+
+Tailwind is compiled from the templates and `static-dev/js` into `static-dev/css/tailwind.css` (config in
+`tailwind.config.js`). The built file is committed, so a server without Node serves it as is. After adding or
+changing classes rebuild it and commit the result (Node 18+):
+
+```bash
+npm ci && npm run build        # npm run watch rebuilds on every change while editing
+```
 
 ## User guide (PDF)
 
@@ -174,8 +185,9 @@ Deploy a branch with:
 bash /home/allintorg/deploy/deploy.sh main
 ```
 
-It pulls the branch, installs requirements, runs migrations, `collectstatic` and `compilemessages`, installs the
-daphne unit and the nginx site, and restarts both services. HTTPS via certbot (`certbot --nginx`).
+It pulls the branch, installs requirements, rebuilds the Tailwind stylesheet when `npm` is installed on the server,
+runs migrations, `collectstatic` and `compilemessages`, installs the daphne unit and the nginx site, and restarts both
+services. HTTPS via certbot (`certbot --nginx`).
 
 ## License
 

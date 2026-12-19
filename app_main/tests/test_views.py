@@ -37,6 +37,11 @@ class PublicPagesTests(TestCase):
         self.assertIn('name="viewport"', html)
         self.assertNotIn('material-icons', html)
         self.assertNotIn('fontawesome', html)
+        self.assertNotIn('cdn.tailwindcss.com', html)
+        self.assertIn('css/tailwind', html)
+        login_html = self.client.get(reverse('login')).content.decode()
+        self.assertNotIn('@tailwindcss/browser', login_html)
+        self.assertIn('css/tailwind', login_html)
 
     @mock.patch('app_main.views.get_usd_to_uzs_rate', return_value='12800')
     def test_product_page_converts_price(self, _rate):
