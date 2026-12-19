@@ -924,3 +924,19 @@ msgstr "Menyuni yopish"
 #: templates/components/_nav.html:99
 msgid "Навигация по сайту"
 msgstr "Sayt bo'yicha navigatsiya"
+
+msgid "промышленное оборудование и металлопрокат в Ташкенте"
+msgstr "Toshkentda sanoat uskunalari va metall prokat"
+
+msgid "купить в Ташкенте"
+msgstr "Toshkentda sotib olish"
+
+msgid "Каталог продукции"
+msgstr "Mahsulotlar katalogi"
+
+msgid "Дилеры и партнёры"
+msgstr "Dilerlar va hamkorlar"
+
+#, python-format
+msgid "Услуги компании %(name)s: логистика, монтаж, консультации и сопровождение поставок по Узбекистану."
+msgstr "%(name)s kompaniyasi xizmatlari: logistika, montaj, maslahat va O‘zbekiston bo‘ylab yetkazib berishni kuzatib borish."

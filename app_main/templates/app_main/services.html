@@ -1,7 +1,11 @@
 {% extends 'base.html' %}
 {% load i18n static %}
 
-{% block title %} {% trans 'Все услуги' %} {% endblock title %}
+{% block title %}{% trans 'Услуги' %}{% endblock title %}
+
+{% block meta %}
+<meta name="description" content="{% blocktrans with name=company.name %}Услуги компании {{ name }}: логистика, монтаж, консультации и сопровождение поставок по Узбекистану.{% endblocktrans %}">
+{% endblock meta %}
 
 
 {% block content %}
@@ -15,7 +19,7 @@
         </div>
 
         <!-- Page Title -->
-        <h2 class="font-tektur font-semibold text-2xl md:text-4xl lg:text-7xl text-center lg:text-start my-2 lg:my-0">{% trans 'Все услуги' %}</h2>
+        <h1 class="font-tektur font-semibold text-2xl md:text-4xl lg:text-7xl text-center lg:text-start my-2 lg:my-0">{% trans 'Все услуги' %}</h1>
 
         <!-- Services Grid -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 lg:gap-5">
@@ -23,7 +27,7 @@
                 <a href="{% url 'service_detail' service.slug %}" class="flex flex-col gap-2 border border-gray-300 rounded-2xl overflow-hidden bg-white lg:max-h-80 active:scale-100 hover:cursor-pointer hover:scale-105 transition">
                     <img class="h-36 lg:h-48 w-full object-cover"
                          src="{% if not service.servicephoto_set.first %}{% static 'images/product-default.png' %}{% else %}{{ service.servicephoto_set.first.image.url }}{% endif %}"
-                         alt="{{ service.name }}">
+                         alt="{{ service.name }}" loading="lazy">
                     <h2 class="text-center font-tektur font-semibold text-base lg:text-lg py-2 px-3">{{ service.name }}</h2>
                 </a>
             {% endfor %}

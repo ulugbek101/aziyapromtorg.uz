@@ -1,14 +1,23 @@
 {% extends 'base.html' %}
-{% load i18n static humanize %}
+{% load i18n static humanize seo %}
 
-{% block title %}
-    {{ product.name }} - {% trans 'Товар' %}
-{% endblock title %}
+{% block title %}{{ product.name }} — {% trans 'купить в Ташкенте' %}{% endblock title %}
 
 {% block meta %}
     <meta name="description" content="{{ product.description|truncatechars:160|default_if_none:'' }}">
-    <link rel="canonical" href="{{ request.build_absolute_uri }}">
 {% endblock meta %}
+
+{% block og_type %}product{% endblock og_type %}
+{% block og_title %}{{ product.name }} — {{ company.name }}{% endblock og_title %}
+{% block og_description %}{{ product.description|truncatechars:200 }}{% endblock og_description %}
+{% block og_image %}{% with photo=product.productphoto_set.first %}{% if photo %}{% abs_url photo.image.url %}{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock og_image %}
+{% block og_image_alt %}{{ product.name }}{% endblock og_image_alt %}
+
+{% block structured_data %}
+{% ld_product product %}
+{% url 'index' as home_url %}{% url 'categories' as categories_url %}{% url 'category_products' product.category.slug as category_url %}
+{% ld_breadcrumbs _('Главная') home_url _('Все категории') categories_url product.category.name category_url product.name '' %}
+{% endblock structured_data %}
 
 {% block content %}
 <section class="py-5 lg:py-20 bg-[#f1f1f1] px-4 lg:px-0" aria-label="{% trans 'Информация о товаре' %}">

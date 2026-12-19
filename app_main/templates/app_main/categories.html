@@ -1,13 +1,10 @@
 {% extends 'base.html' %}
 {% load i18n static %}
 
-{% block title %}
-{% trans 'Все категории товаров' %} — {{ company.name }}
-{% endblock title %}
+{% block title %}{% trans 'Каталог продукции' %}{% endblock title %}
 
 {% block meta %}
 <meta name="description" content="{% blocktrans %}Все категории товаров на сайте {{ company.name }}. Найдите нужную категорию и выберите из множества товаров.{% endblocktrans %}">
-<link rel="canonical" href="{{ request.build_absolute_uri }}">
 {% endblock meta %}
 
 {% block content %}
@@ -19,14 +16,14 @@
             <a href="#!" class="text-sm lg:text-lg font-semibold text-gray-800" aria-current="page">{% trans 'Все категории' %}</a>
         </nav>
 
-        <h2 id="all-categories-heading" class="font-tektur font-semibold text-2xl md:text-4xl lg:text-7xl text-center my-2 lg:my-0">
+        <h1 id="all-categories-heading" class="font-tektur font-semibold text-2xl md:text-4xl lg:text-7xl text-center my-2 lg:my-0">
             {% trans 'Все категории' %}
-        </h2>
+        </h1>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-5">
             {% for category in categories %}
                 <a href="{% url 'category_products' category.slug %}" class="h-64 lg:h-96 w-full flex flex-col border border-gray-300 rounded-2xl overflow-hidden bg-white active:scale-100 hover:cursor-pointer hover:scale-105 transition">
-                    <img class="h-36 lg:h-60 w-full object-cover shrink-0" src="{{ category.image.url }}" alt="{% blocktrans with name=category.name %}Изображение категории {{ name }}{% endblocktrans %}" style="background: white;">
+                    <img class="h-36 lg:h-60 w-full object-cover shrink-0" src="{{ category.image.url }}" alt="{% blocktrans with name=category.name %}Изображение категории {{ name }}{% endblocktrans %}" style="background: white;" loading="lazy">
                     <span class="flex-1 flex items-center justify-center text-center lg:text-xl text-base font-tektur font-semibold py-2 px-3 line-clamp-2">{{ category.name }}</span>
                     <span class="text-center text-xs text-gray-500 pb-2 px-2 shrink-0">
                         {% trans 'Кол-во товаров' %}: {{ category.product_count }}

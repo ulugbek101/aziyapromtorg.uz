@@ -1,31 +1,36 @@
-{% load i18n static %}
+{% load i18n static seo %}
 <!doctype html>
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    {% block meta %} {% endblock meta %}
+    <title>{% block title %}{% endblock title %}{% block title_suffix %} | {{ company.name }}{% endblock title_suffix %}</title>
+    {% block meta %}{% endblock meta %}
+    {% block robots %}{% endblock robots %}
 
     <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    {% hreflang_links %}
     <link rel="shortcut icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
 
     <!-- Open Graph / Social Media -->
-    <meta property="og:title" content="{% trans 'AZIYA PROM TORG – промышленное оборудование и металлопрокат в Ташкенте' %}">
-    <meta property="og:description" content="{% trans 'Продажа труб, арматуры, листового металла, станков и спецтехники. Доставка по Узбекистану, конкурентные цены и профессиональные консультации.' %}">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://aziyapromtorg.uz/">
-    <meta property="og:image" content="{% static 'images/share2.webp' %}">
-    <meta property="og:image:alt" content="{% trans 'Спецтехника: экскаваторы, канаты' %}">
-    <meta property="og:image" content="{% static 'images/share.webp' %}">
-    <meta property="og:image:alt" content="{% trans 'Продукция промышленного оборудования и металлопроката' %}">
-    <meta property="og:locale" content="ru_UZ">
+    <meta property="og:site_name" content="{{ company.name }}">
+    <meta property="og:type" content="{% block og_type %}website{% endblock og_type %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:title" content="{% block og_title %}{{ company.name }} – {% trans 'промышленное оборудование и металлопрокат в Ташкенте' %}{% endblock og_title %}">
+    <meta property="og:description" content="{% block og_description %}{% trans 'Продажа труб, арматуры, листового металла, станков и спецтехники. Доставка по Узбекистану, конкурентные цены и профессиональные консультации.' %}{% endblock og_description %}">
+    {% static 'images/og-default.jpg' as og_default %}
+    <meta property="og:image" content="{% block og_image %}{% abs_url og_default %}{% endblock og_image %}">
+    <meta property="og:image:alt" content="{% block og_image_alt %}{{ company.name }}{% endblock og_image_alt %}">
+    <meta property="og:locale" content="{% og_locale LANGUAGE_CODE %}">
+    {% for code, name in LANGUAGES %}{% if code != LANGUAGE_CODE %}<meta property="og:locale:alternate" content="{% og_locale code %}">
+    {% endif %}{% endfor %}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{% trans 'AZIYA PROM TORG – промоборудование и металлопродукция' %}">
-    <meta name="twitter:description" content="{% trans 'Трубы, арматура, листовой металл, станки и спецтехника с доставкой по Узбекистану.' %}">
-    <meta name="twitter:image" content="{% static 'images/share2.webp' %}">
+
+    {% ld_organization %}
+    {% block structured_data %}{% endblock structured_data %}
 
     <!-- Tailwind v4 CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -43,7 +48,6 @@
     <!-- SweetAlert -->
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 
-    <title>{% block title %} {% endblock title %}</title>
 </head>
 <body class="font-inter scroll-smooth">
 

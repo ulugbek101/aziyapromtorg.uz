@@ -4,7 +4,10 @@ import re
 
 from django.contrib.auth import get_user_model
 from django.db import models
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
+
+from app_main.seo import localized_slug
 
 User = get_user_model()
 
@@ -181,6 +184,9 @@ class Company(models.Model):
         return (f"{self.phone_number[:4]} ({self.phone_number[4:6]}) {self.phone_number[6:9]}-"
                 f"{self.phone_number[9:11]}-{self.phone_number[11:]}")
 
+    def get_absolute_url(self):
+        return reverse('dealer_detail', kwargs={'dealer_id': self.pk})
+
     class Meta:
         verbose_name = _('Компания')
         verbose_name_plural = _('Компании')
@@ -308,6 +314,9 @@ class Category(models.Model):
     def __str__(self):
         return f"{self.name}"
 
+    def get_absolute_url(self):
+        return reverse('category_products', kwargs={'slug': localized_slug(self)})
+
     class Meta:
         ordering = ['created_at']
         verbose_name = 'Категория'
@@ -414,6 +423,9 @@ class Product(models.Model):
 
     def __str__(self):
         return f"{self.company.name} - {self.name}"
+
+    def get_absolute_url(self):
+        return reverse('product', kwargs={'slug': localized_slug(self)})
 
     class Meta:
         ordering = ['created_at']
@@ -595,6 +607,9 @@ class Service(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.description}"
+
+    def get_absolute_url(self):
+        return reverse('service_detail', kwargs={'slug': localized_slug(self)})
 
     class Meta:
         ordering = ['created_at']

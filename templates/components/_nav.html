@@ -1,11 +1,6 @@
 {% load icons %}
 {% load i18n static %}
 
-{% block meta %}
-<meta name="description" content="{% blocktrans with name=company.name %}{{ name }} — официальный сайт. Адрес, контакты, соцсети, рабочие часы.{% endblocktrans %}">
-<link rel="canonical" href="{{ request.build_absolute_uri }}">
-{% endblock meta %}
-
 {% get_available_languages as LANGUAGES %}
 {% get_current_language as CURRENT_LANGUAGE %}
 

@@ -1,10 +1,5 @@
 {% load i18n %}
 
-{% block meta %}
-<meta name="description" content="{% blocktrans with name=company.name %}{{ name }} - официальный сайт. Услуги, контакты, дилеры и продукция компании.{% endblocktrans %}">
-<link rel="canonical" href="{{ request.build_absolute_uri }}">
-{% endblock meta %}
-
 <header class="fixed top-16 lg:top-[46px] 2xl:top-[66px] left-0 w-full z-40 transition-transform duration-300 translate-y-0 bg-white shadow-sm px-10 py-2.5" id="nav" role="banner">
     <div class="mx-auto px-4 py-3">
         <div class="grid grid-cols-4 flex flex-col md:flex-row justify-between items-center">
@@ -14,7 +9,7 @@
                     <img src="{{ company.logo.url }}" alt="{% blocktrans with name=company.name %}Логотип {{ name }}{% endblocktrans %}" class="w-full h-full object-contain p-0.5">
                 </div>
                 <div>
-                    <h1 class="text-md 2xl:text-2xl font-bold font-tektur">{{ company.name }}</h1>
+                    <p class="text-md 2xl:text-2xl font-bold font-tektur">{{ company.name }}</p>
                     <p class="text-gray-600 text-xs lg:text-lg">{{ company.short_description }}</p>
                 </div>
             </div>

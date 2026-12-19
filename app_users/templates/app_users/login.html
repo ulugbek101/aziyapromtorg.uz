@@ -1,8 +1,9 @@
+{% extends 'users_base.html' %}
 {% load icons %}
 {% load static i18n %}
-{% block title %} {% trans 'Вход в кабинет' %} {% endblock title %}
-{% include 'components/_styles_and_fonts.html' %}
+{% block title %}{% trans 'Вход в кабинет' %}{% endblock title %}
 
+{% block content %}
 <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center"
      style="background: url('{% static 'images/auth/login/main.jpg' %}'); background-repeat: repeat; background-position: center;">
     <form action="" method="post" class="flex flex-col gap-4 w-[90%] max-w-sm bg-white/90 backdrop-blur rounded-2xl p-6 shadow-xl">
@@ -54,3 +55,4 @@
         </button>
     </form>
 </div>
+{% endblock content %}

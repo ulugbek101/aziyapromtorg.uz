@@ -1,14 +1,21 @@
 {% extends 'base.html' %}
-{% load i18n static %}
+{% load i18n static seo %}
 
-{% block title %}
-{{ category.name }} — {% trans 'Товары' %} | {{ company.name }}
-{% endblock title %}
+{% block title %}{{ category.name }} — {% trans 'купить в Ташкенте' %}{% endblock title %}
 
 {% block meta %}
 <meta name="description" content="{% blocktrans with name=category.name %}Товары в категории {{ name }} на сайте {{ company.name }}. Просмотрите каталог и выберите нужный товар.{% endblocktrans %}">
-<link rel="canonical" href="{{ request.build_absolute_uri }}">
 {% endblock meta %}
+
+{% block og_title %}{{ category.name }} — {{ company.name }}{% endblock og_title %}
+{% block og_description %}{% blocktrans with name=category.name %}Товары в категории {{ name }} на сайте {{ company.name }}. Просмотрите каталог и выберите нужный товар.{% endblocktrans %}{% endblock og_description %}
+{% block og_image %}{% abs_url category.image.url %}{% endblock og_image %}
+{% block og_image_alt %}{{ category.name }}{% endblock og_image_alt %}
+
+{% block structured_data %}
+{% url 'index' as home_url %}{% url 'categories' as categories_url %}
+{% ld_breadcrumbs _('Главная') home_url _('Все категории') categories_url category.name '' %}
+{% endblock structured_data %}
 
 {% block content %}
 <section class="py-5 lg:py-20 bg-[#f1f1f1] px-4 lg:px-0" role="region" aria-labelledby="products-heading">
@@ -21,9 +28,9 @@
             <a href="#!" class="text-sm lg:text-lg font-semibold text-gray-800" aria-current="page">{{ category.name|truncatechars:"15" }}</a>
         </nav>
 
-        <h2 id="products-heading" class="font-tektur font-semibold text-2xl md:text-4xl lg:text-7xl text-center my-2 lg:my-0">
+        <h1 id="products-heading" class="font-tektur font-semibold text-2xl md:text-4xl lg:text-7xl text-center my-2 lg:my-0">
             {{ category.name }} — {% trans 'Товары' %}
-        </h2>
+        </h1>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-5">
             {% for product in products %}
@@ -35,7 +42,7 @@
                                 {% static 'images/product-default.png' %}
                              {% endif %}"
                         alt="{% blocktrans with name=product.name %}Фото товара {{ name }}{% endblocktrans %}"
-                        style="background: white;">
+                        style="background: white;" loading="lazy">
                     <h2 class="h-1/3 overflow-y-auto text-center font-tektur font-semibold text-sm lg:text-lg py-2 px-3">{{ product.name }}</h2>
                 </a>
             {% empty %}

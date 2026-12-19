@@ -1,14 +1,16 @@
 {% extends 'base.html' %}
-{% load i18n static %}
+{% load i18n static seo %}
 
-{% block title %}
-{% trans 'Дилер' %}: {{ dealer.name }}
-{% endblock title %}
+{% block title %}{{ dealer.name }} — {% trans 'Дилер' %}{% endblock title %}
 
 {% block meta %}
 <meta name="description" content="{% blocktrans with name=dealer.name %}Информация о дилере {{ name }}: график работы, ИНН, описание услуг.{% endblocktrans %}">
-<link rel="canonical" href="{{ request.build_absolute_uri }}">
 {% endblock meta %}
+
+{% block og_title %}{{ dealer.name }} — {% trans 'Дилер' %} {{ company.name }}{% endblock og_title %}
+{% block og_description %}{% blocktrans with name=dealer.name %}Информация о дилере {{ name }}: график работы, ИНН, описание услуг.{% endblocktrans %}{% endblock og_description %}
+{% block og_image %}{% if dealer.logo %}{% abs_url dealer.logo.url %}{% else %}{{ block.super }}{% endif %}{% endblock og_image %}
+{% block og_image_alt %}{{ dealer.name }}{% endblock og_image_alt %}
 
 {% block content %}
 <section class="py-5 lg:py-20 bg-[#f1f1f1] px-4 lg:px-0">

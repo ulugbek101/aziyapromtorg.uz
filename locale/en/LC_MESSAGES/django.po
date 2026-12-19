@@ -1081,3 +1081,19 @@ msgstr "For general inquiries"
 
 msgid "Все права защищены"
 msgstr "All rights reserved"
+
+msgid "промышленное оборудование и металлопрокат в Ташкенте"
+msgstr "industrial equipment and rolled metal in Tashkent"
+
+msgid "купить в Ташкенте"
+msgstr "buy in Tashkent"
+
+msgid "Каталог продукции"
+msgstr "Product catalog"
+
+msgid "Дилеры и партнёры"
+msgstr "Dealers and partners"
+
+#, python-format
+msgid "Услуги компании %(name)s: логистика, монтаж, консультации и сопровождение поставок по Узбекистану."
+msgstr "%(name)s services: logistics, installation, consulting and delivery support across Uzbekistan."

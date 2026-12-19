@@ -10,6 +10,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
 from app_main.models import Category, CompanyFeedback, Company, Product, Service
+from .seo import localized_slug, slug_lookup
 from .utils import get_usd_to_uzs_rate
 from .services import ContactRequest, RateLimited, client_ip, send_contact_request
 
@@ -85,7 +86,9 @@ def service_detail(request, slug):
     Example:
         GET /ru/services/logistics/
     """
-    service = get_object_or_404(Service.objects.prefetch_related('servicephoto_set'), slug=slug)
+    service = get_object_or_404(Service.objects.prefetch_related('servicephoto_set'), slug_lookup(slug))
+    if localized_slug(service) != slug:
+        return redirect(service, permanent=True)
     context = {
         'service': service,
     }
@@ -142,7 +145,9 @@ def category_products(request, slug):
     Example:
         GET /ru/categories/ropes/
     """
-    category = get_object_or_404(Category, slug=slug)
+    category = get_object_or_404(Category, slug_lookup(slug))
+    if localized_slug(category) != slug:
+        return redirect(category, permanent=True)
     all_products = Product.objects.filter(category=category).prefetch_related('productphoto_set')
 
     context = {
@@ -154,15 +159,18 @@ def category_products(request, slug):
 
 def product(request, slug):
     """
-    One product with properties, photos and the price converted to UZS.
+    One product with properties, photos and the price converted to UZS; a slug from another
+    language redirects to the current one.
 
     Example:
         GET /ru/product/kanat-talevyj/
     """
     product_obj = get_object_or_404(
         Product.objects.prefetch_related('productphoto_set', 'productproperty_set'),
-        slug=slug,
+        slug_lookup(slug),
     )
+    if localized_slug(product_obj) != slug:
+        return redirect(product_obj, permanent=True)
 
     try:
         exchange_rate = get_usd_to_uzs_rate()
